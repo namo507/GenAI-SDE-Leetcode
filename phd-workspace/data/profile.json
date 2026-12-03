@@ -1,0 +1,248 @@
+{
+  "name": "Namit Shrivastava",
+  "headline": "Data Scientist II · Survey methodology, trustworthy AI, and health data science",
+  "summary": "Namit builds research data systems and studies how measurement, missingness, and model evaluation affect conclusions drawn from health and social data. His training in survey and data science at the University of Maryland and civil engineering at BITS Pilani informs his current developmental research work at the University of South Carolina.",
+  "themes": [
+    {
+      "id": "survey",
+      "label": "Survey measurement and missing data",
+      "description": "Survey design, instrument quality, applied sampling, item nonresponse, and the validity of statistical conclusions."
+    },
+    {
+      "id": "causal",
+      "label": "Applied statistics and causal inference",
+      "description": "Research design, experimental methods, geospatial epidemiology, heterogeneous data, and uncertainty."
+    },
+    {
+      "id": "health",
+      "label": "Health data science and informatics",
+      "description": "Longitudinal and multimodal developmental data, behavioral measurement, population health, and research informatics."
+    },
+    {
+      "id": "responsible-ai",
+      "label": "Trustworthy machine learning",
+      "description": "Model evaluation, subgroup performance, privacy-preserving research, and language models for measurement."
+    },
+    {
+      "id": "social",
+      "label": "Computational social science",
+      "description": "Public opinion, survey text, NLP, human-centered measurement, and social data."
+    },
+    {
+      "id": "data-systems",
+      "label": "Research data systems",
+      "description": "Data harmonization, metadata governance, reproducible pipelines, and researcher-facing workflows."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "usc-developmental-data",
+      "title": "Developmental research data science at USC",
+      "kind": "Experience",
+      "summary": "Data Scientist II at the University of South Carolina's Institute for Mind and Brain, working with the Early Social Development Lab.",
+      "details": "Developed reproducible Python and R data pipelines to align clinical research records with longitudinal biosignal and other study streams. Added schema validation and audit logging so researchers could trace integrated data back through the pipeline.",
+      "themeIds": [
+        "health",
+        "data-systems",
+        "survey"
+      ],
+      "sourceUrl": "https://namo507.github.io/cv/",
+      "year": 2026,
+      "applicationLine": "At the University of South Carolina, I built Python and R pipelines that aligned clinical research records with longitudinal study streams. Schema checks and audit logs let our collaborators trace how records had been processed."
+    },
+    {
+      "id": "usc-developmental-ml",
+      "title": "Multimodal machine learning for developmental research",
+      "kind": "Experience",
+      "summary": "Developed and evaluated sequence-modeling approaches for multimodal developmental data at USC.",
+      "details": "Compared CNN-LSTM and transformer approaches and evaluated performance with ablations, subgroup checks, precision-recall and ROC metrics, and bootstrap intervals.",
+      "themeIds": [
+        "health",
+        "responsible-ai",
+        "causal"
+      ],
+      "sourceUrl": "https://namo507.github.io/cv/",
+      "year": 2026,
+      "applicationLine": "I compared CNN-LSTM and transformer models and used ablations, subgroup checks, and bootstrap intervals to examine how performance changed across conditions."
+    },
+    {
+      "id": "usc-metadata-governance",
+      "title": "Research metadata governance dashboard",
+      "kind": "Project",
+      "summary": "Built a read-only REDCap metadata dashboard for the Early Social Development Lab.",
+      "details": "Created a researcher-facing workflow for inspecting study instrument metadata and tracking changes across projects. The public code repository documents the metadata monitoring tool.",
+      "themeIds": [
+        "data-systems",
+        "survey",
+        "health"
+      ],
+      "sourceUrl": "https://github.com/namo507/esd-redcap-metadata-watcher",
+      "year": 2026,
+      "applicationLine": "I built a workflow that lets researchers inspect and compare study instrument metadata as it changes across projects."
+    },
+    {
+      "id": "umd-ckan",
+      "title": "Open data catalog automation at Maryland",
+      "kind": "Experience",
+      "summary": "Automated metadata maintenance and organized an open data catalog at the University of Maryland's Social Data Science Center.",
+      "details": "Used Python and the CKAN API to perform schema-checked bulk updates and replaced a flat catalog taxonomy with topical groups. The work connected data stewardship with discoverability for researchers.",
+      "themeIds": [
+        "data-systems",
+        "social"
+      ],
+      "sourceUrl": "https://namo507.github.io/cv/",
+      "year": 2026,
+      "applicationLine": "At Maryland, I used Python and the CKAN API to make schema-checked catalog updates and organized research datasets into topical groups so they were easier to find."
+    },
+    {
+      "id": "michigan-geospatial",
+      "title": "Geospatial epidemiology at Michigan",
+      "kind": "Experience",
+      "summary": "Integrated broadband and social determinant measures for a geospatial epidemiology project at Michigan's Institute for Social Research.",
+      "details": "Standardized tract-level sources into a reproducible analytic dataset, assessed missingness and temporal completeness, and accounted for variation across rural and urban settings.",
+      "themeIds": [
+        "health",
+        "causal",
+        "survey",
+        "data-systems"
+      ],
+      "sourceUrl": "https://namo507.github.io/cv/",
+      "year": 2025,
+      "applicationLine": "In a University of Michigan project, I combined census-tract data into a reproducible dataset and examined how missingness and temporal coverage differed across rural and urban settings."
+    },
+    {
+      "id": "umd-survey-ms",
+      "title": "M.S. in Survey and Data Science",
+      "kind": "Education",
+      "summary": "Completed the M.S. in Survey and Data Science at the University of Maryland, College Park.",
+      "details": "The data science track covered statistical modeling, machine learning for social science, experimental design and causal inference, sampling, and total survey error. Received a Dean's Fellowship for 2025–26.",
+      "themeIds": [
+        "survey",
+        "causal",
+        "social"
+      ],
+      "sourceUrl": "https://namo507.github.io/cv/",
+      "year": 2026,
+      "applicationLine": "My graduate training at the University of Maryland covered sampling, total survey error, statistical modeling, and experimental design. It gave me a vocabulary for investigating how collection and measurement decisions shape an analysis."
+    },
+    {
+      "id": "bits-engineering",
+      "title": "Civil engineering and data science at BITS Pilani",
+      "kind": "Education",
+      "summary": "Completed a B.E. (Honours) in Civil Engineering with a minor in Data Science at BITS Pilani.",
+      "details": "Combined engineering training with coursework in applied statistics, data mining, machine learning, probability, and visualization.",
+      "themeIds": [
+        "causal",
+        "data-systems",
+        "responsible-ai"
+      ],
+      "sourceUrl": "https://www.esdlabsc.com/our-team",
+      "year": 2024,
+      "applicationLine": "My engineering training at BITS Pilani combined applied statistics, probability, data mining, and machine learning with a civil engineering curriculum."
+    },
+    {
+      "id": "nonresponse-simulation",
+      "title": "In-context learning for survey item nonresponse",
+      "kind": "Working paper",
+      "summary": "Designed a simulation study benchmarking in-context learning against chained equations for item nonresponse adjustment.",
+      "details": "The comparison places an LLM-based approach alongside a standard statistical imputation method. The public ORCID record identifies the study as a working paper.",
+      "themeIds": [
+        "survey",
+        "causal",
+        "responsible-ai"
+      ],
+      "sourceUrl": "https://orcid.org/0009-0005-7920-8350",
+      "year": 2026,
+      "applicationLine": "In a working paper on item nonresponse, I compared a language-model approach with a statistical imputation method in a simulation. The comparison gave me a way to study the consequences of choosing one approach over another."
+    },
+    {
+      "id": "psid-question-selection",
+      "title": "Survey question selection for the PSID crisis module",
+      "kind": "Research output",
+      "summary": "Explored NLP methods for balancing the utility of survey questions with respondent burden.",
+      "details": "The project addressed question selection for the Panel Study of Income Dynamics Generic Crisis Module. It connects language-model methods with practical decisions about survey instrument design.",
+      "themeIds": [
+        "survey",
+        "social",
+        "responsible-ai"
+      ],
+      "sourceUrl": "https://orcid.org/0009-0005-7920-8350",
+      "year": 2026,
+      "applicationLine": "In work on the Panel Study of Income Dynamics Generic Crisis Module, I studied question selection and its consequences for survey design."
+    },
+    {
+      "id": "detroit-sampling",
+      "title": "Detroit transportation survey design",
+      "kind": "Working paper",
+      "summary": "Designed a multistage area probability sample for the Detroit Transportation Security Survey.",
+      "details": "Used a stratified cluster design to weigh precision against collection cost and account for constraints in the sampling frame.",
+      "themeIds": [
+        "survey",
+        "causal",
+        "social"
+      ],
+      "sourceUrl": "https://orcid.org/0009-0005-7920-8350",
+      "year": 2026,
+      "applicationLine": "In a Detroit-area sampling project, I used a stratified cluster design to balance precision, collection costs, and constraints in the sampling frame."
+    },
+    {
+      "id": "aapor-sentiment",
+      "title": "Electric vehicle sentiment at AAPOR",
+      "kind": "Conference presentation",
+      "summary": "Co-authored research on public sentiment toward electric vehicles for the 80th Annual AAPOR Conference.",
+      "details": "Built a transformer-based analysis of social media text and compared language-model outputs with public discourse to study differences in measured sentiment.",
+      "themeIds": [
+        "social",
+        "responsible-ai",
+        "survey"
+      ],
+      "sourceUrl": "https://aapor.confex.com/aapor/2025/meetingapp.cgi/Paper/3714",
+      "year": 2025,
+      "applicationLine": "For an AAPOR presentation, I used transformer-based text analysis to compare sentiment in social media with language-model outputs and examine what the two sources measured differently."
+    },
+    {
+      "id": "privacy-instruction",
+      "title": "Graduate teaching in data privacy and confidentiality",
+      "kind": "Teaching",
+      "summary": "Supported graduate instruction in data privacy and confidentiality in Maryland's Joint Program in Survey Methodology.",
+      "details": "Instruction covered statistical disclosure control, differential privacy, synthetic data, and methods for handling confidential research data.",
+      "themeIds": [
+        "responsible-ai",
+        "survey",
+        "data-systems"
+      ],
+      "sourceUrl": "https://namo507.github.io/teaching/",
+      "year": 2025,
+      "applicationLine": "In teaching statistical disclosure control, I covered differential privacy, synthetic data, and methods for handling confidential research data."
+    },
+    {
+      "id": "springer-supply-chain",
+      "title": "Industry 4.0 and sustainable supply chains",
+      "kind": "Publication",
+      "summary": "Co-authored a Springer proceedings chapter on green supply-chain practices during disruption.",
+      "details": "Used a qualitative expert survey, fuzzy analytic hierarchy process, and interpretive structural modeling to study links between Industry 4.0 technologies and greener practices in the automotive sector.",
+      "themeIds": [
+        "survey",
+        "social",
+        "causal"
+      ],
+      "sourceUrl": "https://doi.org/10.1007/978-981-99-9521-9_19",
+      "year": 2024,
+      "applicationLine": "In a published study of automotive supply chains, I worked with expert survey responses and structured decision methods to examine links between Industry 4.0 technologies and sustainability practices."
+    },
+    {
+      "id": "football-multilevel",
+      "title": "Multilevel modeling of football player market values",
+      "kind": "Project",
+      "summary": "Collaborated on an R analysis of professional football market values in a multilevel framework.",
+      "details": "Examined player, club, and league sources of variation in a cross-classified data setting. The public repository links to the team's analysis.",
+      "themeIds": [
+        "causal",
+        "social"
+      ],
+      "sourceUrl": "https://github.com/namo507/Project_Moneyball_FC",
+      "year": 2025,
+      "applicationLine": "In a public multilevel modeling project, I examined variation at the player, club, and league levels in a cross-classified dataset."
+    }
+  ]
+}

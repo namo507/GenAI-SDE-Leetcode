@@ -1,0 +1,724 @@
+[
+  {
+    "id": "cheng-kai-hsu",
+    "programId": "asu-gis",
+    "name": "Cheng-Kai Hsu",
+    "title": "Assistant Professor, School of Geographical Sciences and Urban Planning",
+    "url": "https://search.asu.edu/profile/5831100",
+    "research": "Spatial data science in urban climate, travel behavior, traffic safety and public health. He uses mobility analytics and causal inference to examine the health implications of how people move through cities.",
+    "themeIds": [
+      "causal",
+      "health",
+      "social"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://sgsup.asu.edu/PGA",
+    "recruitingEvidence": "ASU names Hsu as a recruiting mentor for Fall 2027 housing and transportation assistantships. Geographic Information Science is among the supported PhD routes, with a December 15 deadline.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "daoqin-tong",
+    "programId": "asu-gis",
+    "name": "Daoqin Tong",
+    "title": "Professor, School of Geographical Sciences and Urban Planning",
+    "url": "https://search.asu.edu/profile/3174976",
+    "research": "Spatial optimization, GIS, and urban informatics for food accessibility, hazard resilience, sustainability and equitable transportation. Her research bridges engineered systems and applied data science.",
+    "themeIds": [
+      "data-systems",
+      "causal",
+      "social"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://sgsup.asu.edu/PGA",
+    "recruitingEvidence": "ASU names Tong among Fall 2027 recruiting mentors in both GeoAI and housing and transportation. Geographic Information Science is among the supported routes, with a December 15 deadline.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "david-jurgens-cse",
+    "programId": "umich-cse",
+    "name": "David Jurgens",
+    "title": "Associate Professor of Information and EECS",
+    "url": "https://www.jurgens.people.si.umich.edu/index.html",
+    "research": "Computational social science and natural language processing for human behavior, social reasoning and differences between human and language-model judgments. His Fall 2027 focus is social intelligence.",
+    "themeIds": [
+      "social",
+      "responsible-ai",
+      "survey"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://www.jurgens.people.si.umich.edu/index.html",
+    "recruitingEvidence": "Jurgens explicitly lists Fall 2027 social intelligence recruiting and names both the School of Information and CSE application routes.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "dylan-connor",
+    "programId": "asu-gis",
+    "name": "Dylan Connor",
+    "title": "Associate Professor, School of Geographical Sciences and Urban Planning",
+    "url": "https://search.asu.edu/profile/1887290",
+    "research": "Causal inference and large-scale spatial social data to examine opportunity, environmental change and community vulnerability. This could extend applied geospatial methods into long-term population and policy studies.",
+    "themeIds": [
+      "causal",
+      "social",
+      "data-systems"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://sgsup.asu.edu/PGA",
+    "recruitingEvidence": "ASU names Connor as a Fall 2027 recruiting mentor in GeoAI. Geographic Information Science is among the supported PhD routes, with a December 15 deadline.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "haiyi-zhu",
+    "programId": "cmu-hci",
+    "name": "Haiyi Zhu",
+    "title": "Associate Professor of Human-Computer Interaction",
+    "url": "https://hcii.cmu.edu/people/haiyi-zhu",
+    "research": "Participatory design for AI, human-centered evaluation and sociotechnical interventions. Her research asks how to bring stakeholder values and real-world practice into the design of decision-support systems.",
+    "themeIds": [
+      "responsible-ai",
+      "social",
+      "data-systems"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://haiyizhu.com/",
+    "recruitingEvidence": "Zhu explicitly invites Fall 2027 PhD applicants to name her in their Carnegie Mellon HCI application.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "han-shao",
+    "programId": "umd-cs",
+    "name": "Han Shao",
+    "title": "Assistant Professor of Computer Science",
+    "url": "https://www.cs.umd.edu/~hanshao/",
+    "research": "Theoretical foundations of machine learning and AI evaluation, with work on human–AI interaction and incentives for collaboration and data sharing.",
+    "themeIds": [
+      "responsible-ai",
+      "social",
+      "data-systems"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://www.cs.umd.edu/~hanshao/",
+    "recruitingEvidence": "Shao explicitly advertises Fall 2027 PhD recruiting through UMD Computer Science, which sets a December 4 deadline.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "jurgen-hackl",
+    "programId": "princeton-cee",
+    "name": "Jürgen Hackl",
+    "title": "Assistant Professor of Civil and Environmental Engineering",
+    "url": "https://cee.princeton.edu/people/j%C3%BCrgen-hackl",
+    "research": "Spatiotemporal data science and machine learning for complex infrastructure systems. The advertised project uses higher-order networks and event graphs to learn causality-aware paths through evolving systems.",
+    "themeIds": [
+      "causal",
+      "data-systems"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://cis.scholar.princeton.edu/join-lab",
+    "recruitingEvidence": "The lab advertises a Fall 2027 doctoral position in causality-aware path learning through Civil and Environmental Engineering, with a December 21, 2026 deadline.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "lin-ma",
+    "programId": "umich-cse",
+    "name": "Lin Ma",
+    "title": "Assistant Professor of Computer Science and Engineering",
+    "url": "https://cse.engin.umich.edu/stories/get-to-know-lin-ma/",
+    "research": "Agentic data analysis, machine-learning-enhanced database systems and robustness across changing workloads. His data infrastructure research fits an interest in reproducible workflows and validation across systems.",
+    "themeIds": [
+      "data-systems",
+      "responsible-ai"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://web.eecs.umich.edu/~linmacse/",
+    "recruitingEvidence": "Ma's university-hosted page advertises one PhD opening starting Fall 2027 for agentic data analysis.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "ruishan-liu",
+    "programId": "usc-cs",
+    "name": "Ruishan Liu",
+    "title": "WiSE Gabilan Assistant Professor of Computer Science",
+    "url": "https://viterbi-web.usc.edu/~ruishanl/index",
+    "research": "Reliable machine learning and interactive AI for clinical trials, biomedical discovery and mental health. Trial Pathfinder explores how data-driven criteria could make clinical trials more inclusive.",
+    "themeIds": [
+      "responsible-ai",
+      "health",
+      "causal"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://viterbi-web.usc.edu/~ruishanl/index",
+    "recruitingEvidence": "Liu's USC page says her lab plans to recruit two or three Fall 2027 PhD students in machine learning and biomedical AI.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "xuhai-xu",
+    "programId": "columbia-cs",
+    "name": "Xuhai Xu",
+    "title": "Assistant Professor of Biomedical Informatics and courtesy Computer Science faculty",
+    "url": "https://www.dbmi.columbia.edu/profile/orson-xu/",
+    "research": "Human-computer interaction and machine learning for health, including clinical decision support, human–AI collaboration, and sensing for behavior and wellbeing. The lab studies how these systems perform in actual clinical and behavioral contexts.",
+    "themeIds": [
+      "health",
+      "social",
+      "responsible-ai"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://sea-lab.space/joinus/",
+    "recruitingEvidence": "The SEA Lab advertises one or two Fall 2027 PhD openings and explicitly names Computer Science and Biomedical Informatics as entry routes.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "yifan-peng",
+    "programId": "cornell-systems",
+    "name": "Yifan Peng",
+    "title": "Associate Professor of Population Health Sciences",
+    "url": "https://penglab.weill.cornell.edu/",
+    "research": "Biomedical natural language processing, text mining and medical image analysis for clinical research. His Systems Engineering advising route connects applied AI with clinical data and study design.",
+    "themeIds": [
+      "health",
+      "responsible-ai",
+      "data-systems"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://penglab.weill.cornell.edu/news/phd-opportunities-fall-2027",
+    "recruitingEvidence": "The Weill Cornell lab advertises one Fall 2027 doctoral position through Cornell Systems Engineering and gives January 15, 2027 as the application deadline.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "yuanyuan-lei",
+    "programId": "uf-cs",
+    "name": "Yuanyuan Lei",
+    "title": "Assistant Professor of Computer Science",
+    "url": "https://cise.ufl.edu/people/faculty/faculty-profiles/name/yuanyuan-lei/",
+    "research": "Trustworthy language models, safety alignment and mitigation of hallucinations. The advertised research would suit an applicant interested in evaluation methods for AI assistants.",
+    "themeIds": [
+      "responsible-ai",
+      "data-systems"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://sites.google.com/view/yuanyuan-lei/recruiting",
+    "recruitingEvidence": "The university directory links the faculty website, where Lei advertises funded Fall 2027 Computer Science PhD openings. The PhD application deadline is December 5.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "andrea-grimes-parker",
+    "programId": "gatech-hcc",
+    "name": "Andrea Grimes Parker",
+    "title": "Associate Professor, School of Interactive Computing",
+    "url": "https://ic.gatech.edu/people/andrea-grimes-parker",
+    "research": "Human-centered computing for digital health equity. The Wellness Technology Lab uses participatory approaches to design technology that improves access to health and wellness resources.",
+    "themeIds": [
+      "health",
+      "social",
+      "data-systems"
+    ],
+    "recruiting": "general",
+    "recruitingUrl": "https://faculty.cc.gatech.edu/~andrea/openings.html",
+    "recruitingEvidence": "The faculty page invites PhD applicants to the lab through Georgia Tech doctoral programs. It does not identify a cycle.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "rose-yu",
+    "programId": "ucsd-cse",
+    "name": "Rose Yu",
+    "title": "Associate Professor of Computer Science and Engineering",
+    "url": "https://datascience.ucsd.edu/people/rose-yu/",
+    "research": "Machine learning for large spatiotemporal data and dynamical systems, with applications in health and physical sciences. Her group combines scientific domain knowledge with scalable prediction.",
+    "themeIds": [
+      "data-systems",
+      "health",
+      "responsible-ai"
+    ],
+    "recruiting": "general",
+    "recruitingUrl": "https://roseyu.com/prospective.html",
+    "recruitingEvidence": "The lab invites applications from prospective PhD students interested in machine learning without specifying a cycle.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "shreya-shankar",
+    "programId": "cmu-cs",
+    "name": "Shreya Shankar",
+    "title": "Assistant Professor of Computer Science, incoming Fall 2027",
+    "url": "https://csd.cs.cmu.edu/people/faculty/shreya-shankar",
+    "research": "Databases and human-centered AI for reliable data-processing workflows. Her DocETL work uses language models for document processing and studies how users can evaluate the outputs of these pipelines.",
+    "themeIds": [
+      "data-systems",
+      "responsible-ai"
+    ],
+    "recruiting": "general",
+    "recruitingUrl": "https://fsdatalab.github.io/join/",
+    "recruitingEvidence": "The lab advertises PhD hiring through Carnegie Mellon's CSD or HCII programs. Fall 2027 is the faculty appointment start; the lab page does not give a separate doctoral intake explicitly.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "shreya-shankar-hci",
+    "programId": "cmu-hci",
+    "name": "Shreya Shankar",
+    "title": "Assistant Professor of Computer Science, incoming Fall 2027",
+    "url": "https://csd.cs.cmu.edu/people/faculty/shreya-shankar",
+    "research": "Databases and human-centered AI for reliable data-processing workflows. Her DocETL work uses language models for document processing and studies how users can evaluate the outputs of these pipelines.",
+    "themeIds": [
+      "data-systems",
+      "responsible-ai"
+    ],
+    "recruiting": "general",
+    "recruitingUrl": "https://fsdatalab.github.io/join/",
+    "recruitingEvidence": "The lab advertises PhD hiring through Carnegie Mellon's CSD or HCII programs. Fall 2027 is the faculty appointment start; the lab page does not give a separate doctoral intake explicitly.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "chenhao-tan",
+    "programId": "uchicago-cs",
+    "name": "Chenhao Tan",
+    "title": "Associate Professor of Computer Science and Data Science",
+    "url": "https://cs-www.uchicago.edu/people/chenhao-tan/",
+    "research": "Human-centered AI, natural language processing, and computational social science. His research asks how AI systems can be designed and evaluated to support human decision-making.",
+    "themeIds": [
+      "social",
+      "responsible-ai"
+    ],
+    "recruiting": "unknown",
+    "recruitingUrl": "https://cs-www.uchicago.edu/people/chenhao-tan/",
+    "recruitingEvidence": "Departmental materials verify the appointment. The pre-doctoral master's advising list does not establish a PhD opening.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "deirdre-mulligan",
+    "programId": "berkeley-info",
+    "name": "Deirdre Mulligan",
+    "title": "Professor, School of Information",
+    "url": "https://www.ischool.berkeley.edu/people/deirdre-mulligan",
+    "research": "Privacy and fairness in information systems, including how institutional governance and technical design jointly shape AI risk.",
+    "themeIds": [
+      "responsible-ai",
+      "data-systems",
+      "social"
+    ],
+    "recruiting": "unknown",
+    "recruitingUrl": "https://www.ischool.berkeley.edu/people/deirdre-mulligan",
+    "recruitingEvidence": "The official school profile verifies the appointment and lists advised doctoral students. A current-cycle opening was not verified.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "fotini-christia",
+    "programId": "mit-ses",
+    "name": "Fotini Christia",
+    "title": "Ford International Professor of the Social Sciences and Director of IDSS",
+    "url": "https://idss.mit.edu/staff/fotini-christia-2-3/",
+    "research": "Data-intensive political science and social behavior, including measurement of public attitudes, social networks, and the effects of interventions and institutions.",
+    "themeIds": [
+      "social",
+      "causal",
+      "survey"
+    ],
+    "recruiting": "unknown",
+    "recruitingUrl": "https://idss.mit.edu/staff/fotini-christia-2-3/",
+    "recruitingEvidence": "The MIT IDSS directory verifies the appointment. A current-cycle PhD opening was not verified.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "jianxin-xie",
+    "programId": "uva-ds",
+    "name": "Jianxin Xie",
+    "title": "Assistant Professor of Data Science",
+    "url": "https://datascience.virginia.edu/people/jianxin-xie",
+    "research": "Data-driven and mechanistic models for digital health. The lab integrates clinical measurements, imaging and physiological time series to support better prediction in health applications.",
+    "themeIds": [
+      "health",
+      "responsible-ai",
+      "data-systems"
+    ],
+    "recruiting": "unknown",
+    "recruitingUrl": "https://datascience.virginia.edu/labs/xies-lab",
+    "recruitingEvidence": "The School of Data Science hosts the lab. A current-cycle faculty opening was not verified.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "lyle-ungar",
+    "programId": "penn-cis",
+    "name": "Lyle Ungar",
+    "title": "Professor of Computer and Information Science",
+    "url": "https://www.cis.upenn.edu/~ungar/",
+    "research": "Natural language processing and computational social science for measuring well-being, behavior, and health. His interdisciplinary work brings language-derived signals together with psychological and survey constructs.",
+    "themeIds": [
+      "social",
+      "health",
+      "survey"
+    ],
+    "recruiting": "unknown",
+    "recruitingUrl": "https://nlp.cis.upenn.edu/",
+    "recruitingEvidence": "Penn lists Ungar as NLP faculty. A current-cycle opening was not verified.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "munmun-de-choudhury",
+    "programId": "gatech-hcc",
+    "name": "Munmun De Choudhury",
+    "title": "Professor, School of Interactive Computing",
+    "url": "https://www.cc.gatech.edu/people/munmun-de-choudhury",
+    "research": "Computational social science and human-centered AI for mental health. Her group studies how language and behavior online can inform mental health research and the design of interventions.",
+    "themeIds": [
+      "health",
+      "social",
+      "responsible-ai"
+    ],
+    "recruiting": "unknown",
+    "recruitingUrl": "https://hcc.cc.gatech.edu/faculty",
+    "recruitingEvidence": "Georgia Tech lists De Choudhury as HCC faculty. A cycle-specific opening was not verified.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "rajesh-ranganath",
+    "programId": "nyu-ds",
+    "name": "Rajesh Ranganath",
+    "title": "Assistant Professor of Computer Science and Data Science",
+    "url": "https://cds.nyu.edu/team/rajesh-ranganath/",
+    "research": "Probabilistic and causal inference, out-of-distribution detection, and healthcare machine learning. His group has studied how to identify comparable cohorts in observational health records and use heterogeneous electronic health record data for prediction.",
+    "themeIds": [
+      "health",
+      "causal",
+      "responsible-ai"
+    ],
+    "recruiting": "unknown",
+    "recruitingUrl": "https://cds.nyu.edu/phd-areas-faculty/",
+    "recruitingEvidence": "The NYU program's December 3 deadline falls on the verification date. An individual opening was not verified.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "vasant-honavar",
+    "programId": "psu-informatics",
+    "name": "Vasant Honavar",
+    "title": "Professor of Information Sciences and Technology",
+    "url": "https://www.ist.psu.edu/directory/vuh14",
+    "research": "Causal inference across disparate studies, machine learning for structured and longitudinal data, and health and behavioral informatics. His work spans research workflows for collaborative science.",
+    "themeIds": [
+      "causal",
+      "health",
+      "data-systems"
+    ],
+    "recruiting": "unknown",
+    "recruitingUrl": "https://faculty.ist.psu.edu/vhonavar/affiliations.html",
+    "recruitingEvidence": "Honavar identifies himself as a professor in Penn State's Informatics PhD program. An individual Fall 2027 opening was not verified.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "yannis-paschalidis",
+    "programId": "bu-ds",
+    "name": "Yannis Paschalidis",
+    "title": "Distinguished Professor and Founding Professor of Computing & Data Sciences",
+    "url": "https://www.bu.edu/cds-faculty/profile/yannisp/",
+    "research": "Robust learning, optimization, and stochastic systems for computational medicine. His work on health informatics fits a research direction in validated predictions from clinical and longitudinal records.",
+    "themeIds": [
+      "health",
+      "responsible-ai",
+      "causal"
+    ],
+    "recruiting": "unknown",
+    "recruitingUrl": "https://www.bu.edu/cds-faculty/profile/yannisp/",
+    "recruitingEvidence": "Boston University lists Paschalidis on its Computing & Data Sciences faculty. A current-cycle opening was not verified.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "alex-endert",
+    "programId": "gatech-hcc",
+    "name": "Alex Endert",
+    "title": "Associate Professor, School of Interactive Computing",
+    "url": "https://www.ic.gatech.edu/people/alex-endert",
+    "research": "Visual analytics, human-centered AI, and interaction techniques that let analysts steer models as they examine data.",
+    "themeIds": [
+      "data-systems",
+      "responsible-ai"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://va.gatech.edu/endert/",
+    "recruitingEvidence": "Endert advertised openings through CS and Human-Centered Computing, with a December 1 cutoff on his faculty page. The HCC program lists a separate general deadline.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "allison-koenecke",
+    "programId": "cornell-info",
+    "name": "Allison Koenecke",
+    "title": "Assistant Professor of Information Science",
+    "url": "https://koenecke.infosci.cornell.edu/",
+    "research": "Algorithmic audits, causal inference and fairness, especially disparities in speech recognition and inequities in public services and health. Her lab applies computational social science to evaluate impacts on differently represented populations.",
+    "themeIds": [
+      "social",
+      "responsible-ai",
+      "causal",
+      "health"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://infosci.cornell.edu/phd-information-science/apply",
+    "recruitingEvidence": "The lab shows current Information Science doctoral advisees. The program's December 1 Fall 2027 deadline has passed.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "aylin-caliskan",
+    "programId": "uw-info",
+    "name": "Aylin Caliskan",
+    "title": "Associate Professor, Information School",
+    "url": "https://ischool.uw.edu/people/faculty/profile/aylin",
+    "research": "Algorithmic bias and societal impacts of artificial intelligence, with an emphasis on measuring bias in machine learning and natural language processing systems.",
+    "themeIds": [
+      "responsible-ai",
+      "social",
+      "survey"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://ischool.uw.edu/programs/phd/people/faculty",
+    "recruitingEvidence": "The iSchool identified Caliskan as seeking doctoral students. Its December 2 Fall 2027 application deadline has passed.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "benjamin-goldstein",
+    "programId": "duke-biostat",
+    "name": "Benjamin Goldstein",
+    "title": "Professor of Biostatistics and Bioinformatics",
+    "url": "https://biostat.duke.edu/goldstein-lab",
+    "research": "Causal inference and risk prediction with electronic health records, including the limitations of records collected during routine care. The lab connects clinical informatics to study design and statistical learning.",
+    "themeIds": [
+      "health",
+      "causal",
+      "data-systems"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://biostat.duke.edu/education-and-training/biostatistics-phd/biostatistics-phd-admissions",
+    "recruitingEvidence": "The lab describes graduate mentorship. An individual opening was not verified, and Duke's Fall 2027 December 1 deadline has passed.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "david-jurgens",
+    "programId": "umich-info",
+    "name": "David Jurgens",
+    "title": "Associate Professor, School of Information",
+    "url": "https://www.jurgens.people.si.umich.edu/index.html",
+    "research": "Computational social science and natural language processing for human behavior, social reasoning and differences between human and language-model judgments. His Fall 2027 focus is social intelligence.",
+    "themeIds": [
+      "social",
+      "responsible-ai",
+      "survey"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://www.jurgens.people.si.umich.edu/index.html",
+    "recruitingEvidence": "Jurgens advertised Fall 2027 recruiting via the School of Information and CSE. The Information deadline passed December 1; the separate CSE route has a later deadline.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "elizabeth-ogburn",
+    "programId": "jhu-biostat",
+    "name": "Elizabeth Ogburn",
+    "title": "Professor of Biostatistics",
+    "url": "https://publichealth.jhu.edu/faculty/2877/elizabeth-l-ogburn",
+    "research": "Causal inference with complex observational data, including social-network dependence, interference, and unmeasured confounding. This offers a methodological direction for studying health and social outcomes across linked cohorts.",
+    "themeIds": [
+      "causal",
+      "social",
+      "health"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://publichealth.jhu.edu/faculty/2877/elizabeth-l-ogburn",
+    "recruitingEvidence": "Johns Hopkins verifies the biostatistics appointment. An individual Fall 2027 opening was not verified. The Biostatistics PhD's December 1 application deadline has passed.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "emma-pierson",
+    "programId": "berkeley-cph",
+    "name": "Emma Pierson",
+    "title": "Assistant Professor of Electrical Engineering and Computer Sciences",
+    "url": "https://www2.eecs.berkeley.edu/Faculty/Homepages/emmap.html",
+    "research": "Machine learning and causal methods for identifying inequities in health and society, including how medical data and decision processes affect patient groups differently.",
+    "themeIds": [
+      "health",
+      "causal",
+      "responsible-ai"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://computationalhealth.ucsf.edu/2026-recruitment-page/",
+    "recruitingEvidence": "The joint Berkeley/UCSF program listed Pierson as recruiting for Fall 2027. Its December 1 application deadline has passed.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "emma-pierson-eecs",
+    "programId": "berkeley-eecs",
+    "name": "Emma Pierson",
+    "title": "Assistant Professor of Electrical Engineering and Computer Sciences",
+    "url": "https://people.eecs.berkeley.edu/~emmapierson/",
+    "research": "Machine learning and causal methods for identifying inequities in health and society, including how medical data and decision processes affect patient groups differently.",
+    "themeIds": [
+      "health",
+      "causal",
+      "responsible-ai"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://people.eecs.berkeley.edu/~emmapierson/joining_our_group.html",
+    "recruitingEvidence": "Pierson advertised Fall 2027 recruiting through EECS and Computational Precision Health. The Berkeley EECS application deadline passed December 1.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "hyunseung-kang",
+    "programId": "wisc-stats",
+    "name": "Hyunseung Kang",
+    "title": "Associate Professor of Statistics",
+    "url": "https://stat.wisc.edu/staff/kang-hyunseung/",
+    "research": "Causal inference for large observational studies, especially instrumental variables, unmeasured confounding, and dependence. His work develops methods for estimating effects when clean experimental comparisons are unavailable.",
+    "themeIds": [
+      "causal",
+      "survey"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://stat.wisc.edu/staff/kang-hyunseung/",
+    "recruitingEvidence": "Wisconsin verifies the statistics appointment. A faculty opening was not verified and the Fall 2027 Statistics PhD deadline has passed.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "ida-sim",
+    "programId": "berkeley-cph",
+    "name": "Ida Sim",
+    "title": "Professor of Medicine and Computational Precision Health",
+    "url": "https://medicine.ucsf.edu/people/ida-sim",
+    "research": "Digital health, clinical research informatics, and data interoperability, with an emphasis on open architectures and sharing data across research and health systems.",
+    "themeIds": [
+      "health",
+      "data-systems"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://computationalhealth.ucsf.edu/2026-recruitment-page/",
+    "recruitingEvidence": "The joint program listed Sim as recruiting for Fall 2027. Its December 1 application deadline has passed.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "jason-lucas",
+    "programId": "colorado-info",
+    "name": "Jason Lucas",
+    "title": "Assistant Professor of Information Science",
+    "url": "https://www.colorado.edu/cmdi/jason-lucas",
+    "research": "Low-resource and multilingual natural language processing, information integrity and trustworthy AI. A central research question is how safety evaluation changes across languages and dialects.",
+    "themeIds": [
+      "responsible-ai",
+      "social"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://www.colorado.edu/cmdi/phd-information-science",
+    "recruitingEvidence": "The program listed Lucas as recruiting for Fall 2027. Its published December 1 application deadline has passed.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "jenna-burrell",
+    "programId": "berkeley-info",
+    "name": "Jenna Burrell",
+    "title": "Affiliated faculty, School of Information",
+    "url": "https://www.ischool.berkeley.edu/people/jenna-burrell",
+    "research": "Algorithmic fairness, opacity, and social dimensions of technical infrastructure. Her work is a useful research reference for AI governance.",
+    "themeIds": [
+      "responsible-ai",
+      "social"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://www.ischool.berkeley.edu/people/jenna-burrell",
+    "recruitingEvidence": "Her official Berkeley profile explicitly says she is unavailable to advise new doctoral students.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "jonathan-zong",
+    "programId": "colorado-info",
+    "name": "Jonathan Zong",
+    "title": "Assistant Professor of Information Science",
+    "url": "https://www.colorado.edu/cmdi/people/information-science/jonathan-zong",
+    "research": "Accessible data visualization and ethics in technology. The Data & Design Group builds interactive data systems that give people more agency in the way information is presented and interpreted.",
+    "themeIds": [
+      "data-systems",
+      "responsible-ai",
+      "social"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://www.colorado.edu/cmdi/phd-information-science",
+    "recruitingEvidence": "The program listed Zong as recruiting for Fall 2027. Its published December 1 application deadline has passed.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "joyce-yan-ran-wang",
+    "programId": "umich-bme",
+    "name": "Joyce Yan-Ran Wang",
+    "title": "Assistant Professor of Biomedical Engineering",
+    "url": "https://bme.umich.edu/people/joyce-yan-ran-wang-ph-d/",
+    "research": "Multimodal AI for clinical imaging, text, structured electronic health records and longitudinal patient timelines. Her lab builds and evaluates models for clinically grounded reasoning and patient retrieval.",
+    "themeIds": [
+      "health",
+      "responsible-ai",
+      "data-systems"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://pixail.engin.umich.edu/opening.html",
+    "recruitingEvidence": "The lab advertised funded Fall 2027 openings via Biomedical Engineering and ECE. Michigan BME's December 1 application deadline has passed.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "lan-luo",
+    "programId": "rutgers-biostat",
+    "name": "Lan Luo",
+    "title": "Assistant Professor of Biostatistics and Epidemiology",
+    "url": "https://sph.rutgers.edu/directory/lan-luo",
+    "research": "Online statistical inference for streaming and mobile health data, adaptive designs and longitudinal mediation. Her work could connect repeated behavioral measurements with analysis that remains valid as new observations arrive.",
+    "themeIds": [
+      "causal",
+      "health",
+      "survey"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://sph.rutgers.edu/directory/lan-luo",
+    "recruitingEvidence": "The Rutgers directory identified Luo as accepting doctoral students for Fall 2027. The School of Public Health's December 1 application deadline has passed.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "serina-chang",
+    "programId": "berkeley-cph",
+    "name": "Serina Chang",
+    "title": "Computational Precision Health faculty",
+    "url": "https://serinachang5.github.io/",
+    "research": "Human behavior and decisions about health advice from AI, and population behavior modeling for public health policy. Her research connects real-world behavior measurement with computational models.",
+    "themeIds": [
+      "health",
+      "social",
+      "survey",
+      "responsible-ai"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://computationalhealth.ucsf.edu/2026-recruitment-page/",
+    "recruitingEvidence": "The joint program named Chang as recruiting for Fall 2027 in AI, health, and human behavior. Its December 1 application deadline has passed.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "wanda-pratt",
+    "programId": "uw-info",
+    "name": "Wanda Pratt",
+    "title": "Professor, Information School",
+    "url": "https://ischool.uw.edu/people/faculty/profile/wpratt",
+    "research": "Personal and mental health informatics, emphasizing the work patients do to manage their health. Her group designs technologies that reduce the effort required to manage and use health information.",
+    "themeIds": [
+      "health",
+      "data-systems",
+      "social"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://ischool.uw.edu/programs/phd/people/faculty",
+    "recruitingEvidence": "The iSchool identified Pratt as seeking doctoral students. Its December 2 Fall 2027 application deadline has passed.",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "xuhai-xu-bmi",
+    "programId": "columbia-bmi",
+    "name": "Xuhai Xu",
+    "title": "Assistant Professor of Biomedical Informatics and courtesy Computer Science faculty",
+    "url": "https://www.dbmi.columbia.edu/profile/orson-xu/",
+    "research": "Human-computer interaction and machine learning for health, including clinical decision support, human–AI collaboration, and sensing for behavior and wellbeing. The lab studies how these systems perform in actual clinical and behavioral contexts.",
+    "themeIds": [
+      "health",
+      "social",
+      "responsible-ai"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://sea-lab.space/joinus/",
+    "recruitingEvidence": "The SEA Lab advertised Fall 2027 openings through Biomedical Informatics or CS. The Biomedical Informatics PhD deadline passed December 1; the Computer Science route has a later deadline.",
+    "checkedAt": "2026-12-03"
+  }
+]

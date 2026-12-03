@@ -1,0 +1,259 @@
+{
+  "name": "EduRank U.S. Data Science research rankings",
+  "url": "https://edurank.org/cs/data-science/us/",
+  "edition": "March 15, 2026",
+  "checkedAt": "2026-12-03",
+  "methodology": "Institution-level ranking based on Data Science research publications and citations.",
+  "universities": [
+    {
+      "id": "stanford",
+      "name": "Stanford University",
+      "rank": 1
+    },
+    {
+      "id": "harvard",
+      "name": "Harvard University",
+      "rank": 2
+    },
+    {
+      "id": "uiuc",
+      "name": "University of Illinois Urbana-Champaign",
+      "rank": 3
+    },
+    {
+      "id": "mit",
+      "name": "Massachusetts Institute of Technology",
+      "rank": 4
+    },
+    {
+      "id": "umich",
+      "name": "University of Michigan–Ann Arbor",
+      "rank": 5
+    },
+    {
+      "id": "berkeley",
+      "name": "University of California, Berkeley",
+      "rank": 6
+    },
+    {
+      "id": "uw",
+      "name": "University of Washington–Seattle",
+      "rank": 7
+    },
+    {
+      "id": "wisc",
+      "name": "University of Wisconsin–Madison",
+      "rank": 8
+    },
+    {
+      "id": "ucsd",
+      "name": "University of California San Diego",
+      "rank": 9
+    },
+    {
+      "id": "cornell",
+      "name": "Cornell University",
+      "rank": 10
+    },
+    {
+      "id": "cmu",
+      "name": "Carnegie Mellon University",
+      "rank": 11
+    },
+    {
+      "id": "psu",
+      "name": "Pennsylvania State University",
+      "rank": 12
+    },
+    {
+      "id": "jhu",
+      "name": "Johns Hopkins University",
+      "rank": 13
+    },
+    {
+      "id": "ucla",
+      "name": "University of California, Los Angeles",
+      "rank": 14
+    },
+    {
+      "id": "umd",
+      "name": "University of Maryland, College Park",
+      "rank": 15
+    },
+    {
+      "id": "gatech",
+      "name": "Georgia Institute of Technology",
+      "rank": 16
+    },
+    {
+      "id": "umn",
+      "name": "University of Minnesota Twin Cities",
+      "rank": 17
+    },
+    {
+      "id": "columbia",
+      "name": "Columbia University",
+      "rank": 18
+    },
+    {
+      "id": "asu",
+      "name": "Arizona State University–Tempe",
+      "rank": 19
+    },
+    {
+      "id": "nyu",
+      "name": "New York University",
+      "rank": 20
+    },
+    {
+      "id": "usc",
+      "name": "University of Southern California",
+      "rank": 21
+    },
+    {
+      "id": "yale",
+      "name": "Yale University",
+      "rank": 22
+    },
+    {
+      "id": "penn",
+      "name": "University of Pennsylvania",
+      "rank": 23
+    },
+    {
+      "id": "northwestern",
+      "name": "Northwestern University",
+      "rank": 24
+    },
+    {
+      "id": "utexas",
+      "name": "University of Texas at Austin",
+      "rank": 25
+    },
+    {
+      "id": "unc",
+      "name": "University of North Carolina at Chapel Hill",
+      "rank": 26
+    },
+    {
+      "id": "uchicago",
+      "name": "University of Chicago",
+      "rank": 27
+    },
+    {
+      "id": "purdue",
+      "name": "Purdue University",
+      "rank": 28
+    },
+    {
+      "id": "rutgers",
+      "name": "Rutgers University–New Brunswick",
+      "rank": 29
+    },
+    {
+      "id": "pitt",
+      "name": "University of Pittsburgh",
+      "rank": 30
+    },
+    {
+      "id": "princeton",
+      "name": "Princeton University",
+      "rank": 31
+    },
+    {
+      "id": "osu",
+      "name": "Ohio State University",
+      "rank": 32
+    },
+    {
+      "id": "ucsf",
+      "name": "University of California, San Francisco",
+      "rank": 33
+    },
+    {
+      "id": "uci",
+      "name": "University of California, Irvine",
+      "rank": 34
+    },
+    {
+      "id": "arizona",
+      "name": "University of Arizona",
+      "rank": 35
+    },
+    {
+      "id": "duke",
+      "name": "Duke University",
+      "rank": 36
+    },
+    {
+      "id": "tamu",
+      "name": "Texas A&M University–College Station",
+      "rank": 37
+    },
+    {
+      "id": "ucd",
+      "name": "University of California, Davis",
+      "rank": 38
+    },
+    {
+      "id": "uf",
+      "name": "University of Florida",
+      "rank": 39
+    },
+    {
+      "id": "ucsb",
+      "name": "University of California, Santa Barbara",
+      "rank": 40
+    },
+    {
+      "id": "uic",
+      "name": "University of Illinois Chicago",
+      "rank": 41
+    },
+    {
+      "id": "uva",
+      "name": "University of Virginia",
+      "rank": 42
+    },
+    {
+      "id": "utah",
+      "name": "University of Utah",
+      "rank": 43
+    },
+    {
+      "id": "msu",
+      "name": "Michigan State University",
+      "rank": 44
+    },
+    {
+      "id": "vanderbilt",
+      "name": "Vanderbilt University",
+      "rank": 45
+    },
+    {
+      "id": "cuboulder",
+      "name": "University of Colorado Boulder",
+      "rank": 46
+    },
+    {
+      "id": "vt",
+      "name": "Virginia Polytechnic Institute and State University",
+      "rank": 47
+    },
+    {
+      "id": "bu",
+      "name": "Boston University",
+      "rank": 48
+    },
+    {
+      "id": "iastate",
+      "name": "Iowa State University",
+      "rank": 49
+    },
+    {
+      "id": "drexel",
+      "name": "Drexel University",
+      "rank": 50
+    }
+  ]
+}
