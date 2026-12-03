@@ -7,6 +7,15 @@ import { compileDraft, countWords, defaults, docTypes, matchesFor, starterState 
 import { monitorStatus, readLimitedText, runSweep } from './watch.mjs';
 
 const catalog = { faculty, profile, programs, ranking };
+const encodedAssets = new Map(Object.entries(assets).map(([path, asset]) => [
+  path,
+  {
+    contentType: asset.contentType,
+    compressed: Uint8Array.fromBase64
+      ? Uint8Array.fromBase64(asset.base64)
+      : Uint8Array.from(atob(asset.base64), character => character.charCodeAt(0)),
+  },
+]));
 const docs = new Set(docTypes.map(doc => doc.id));
 const tones = new Set(['Direct', 'Scholarly', 'Reflective']);
 const depths = new Set(['Concise', 'Balanced', 'Technical']);
@@ -129,7 +138,7 @@ function acceptsGzip(header = '') {
 }
 
 function assetResponse(request, path) {
-  const asset = Object.hasOwn(assets, path) ? assets[path] : null;
+  const asset = encodedAssets.get(path);
   if (!asset) return new Response('Not found', { status: 404, headers: { ...securityHeaders, 'Cache-Control': 'no-store' } });
   const gzip = acceptsGzip(request.cf?.clientAcceptEncoding ?? request.headers.get('accept-encoding') ?? '');
   const headers = {
@@ -140,9 +149,8 @@ function assetResponse(request, path) {
     ...(gzip ? { 'Content-Encoding': 'gzip' } : {}),
   };
   if (request.method === 'HEAD') return new Response(null, { headers, encodeBody: 'manual' });
-  const compressed = Uint8Array.from(atob(asset.base64), character => character.charCodeAt(0));
-  if (gzip) return new Response(compressed, { headers, encodeBody: 'manual' });
-  return new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip')), { headers });
+  if (gzip) return new Response(asset.compressed, { headers, encodeBody: 'manual' });
+  return new Response(new Blob([asset.compressed]).stream().pipeThrough(new DecompressionStream('gzip')), { headers });
 }
 
 async function handle(request, env = {}, ctx) {
