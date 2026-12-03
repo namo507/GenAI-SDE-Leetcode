@@ -23,7 +23,7 @@ The tracker uses [progressive disclosure](https://www.nngroup.com/articles/progr
 
 ## Drafts and evidence
 
-Select an eligible faculty member or program and choose **Tailor application**. The Studio creates editable drafts by target and document type. The settings control emphasis, voice, evidence, and document length. Generation preserves past edits as versions. Text export downloads the currently displayed draft. Personal statements and supplements use placeholders until you supply the relevant story or response.
+Select an eligible faculty member or program and choose **Tailor application**. The Studio creates editable drafts by target and document type. The settings control emphasis, voice, evidence, and document length. Generation preserves past edits as versions. Download the displayed draft as text or use **Print / PDF** for a formatted copy. Personal statements and supplements use placeholders until you supply the relevant story or response.
 
 Use **Evidence Library → Import evidence** to review a JSON array before saving it on this device. Items require `title` and `summary`, with optional `kind`, `details`, `themeIds`, and `year`. Shortlists, notes, private evidence, and drafts are browser-local and browser-specific. Optional Cloudflare AI polish reconstructs the template from public evidence and selected settings. Imported facts, document edits, and personal input stay on the device.
 

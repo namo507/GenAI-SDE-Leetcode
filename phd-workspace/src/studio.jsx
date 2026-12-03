@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import {
   ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, Clipboard, Download, FileText, History, PencilLine,
-  Plus, RotateCcw, SlidersHorizontal, Sparkles, Upload,
+  Plus, Printer, RotateCcw, SlidersHorizontal, Sparkles, Upload,
 } from 'lucide-react';
 import { compileDraft, countPending, countWords, defaults, docTypes, draftContext, targetName } from './model.mjs';
 import { EvidenceItem, formatDate, Section, SourceLink, Status } from './ui.jsx';
@@ -111,6 +111,7 @@ export function Studio({ profile, state, update, target, go, canPolish }) {
           <button type="button" className="btn blank-btn" onClick={() => {
             downloadDraft(`Namit-Shrivastava-${type}-${target?.id || 'master'}`, draft); setNotice('Text draft downloaded.');
           }}><Download size={16} /> Download</button>
+          <button type="button" className="btn blank-btn" onClick={() => window.print()}><Printer size={16} /> Print / PDF</button>
         </div>
         {history && <div className="history-box"><strong>Version history</strong>
           {!record?.versions?.length && <p>No previous versions yet. Generating a new draft will preserve your current edits here.</p>}
@@ -138,6 +139,7 @@ export function Studio({ profile, state, update, target, go, canPolish }) {
           }}><Check size={15} /> Mark reviewed</button>
         </div>
         {notice && <div className="notice" role="status">{notice}</div>}
+        <div className="print-document" aria-hidden="true">{draft}</div>
       </section>
       <aside className="studio-controls" aria-label="Draft customization">
         {target?.program.applicationNotes && <Section title="Program instructions">
