@@ -1,0 +1,61 @@
+name: PhD tracker refresh
+
+# Daily scrape for the PhD workspace tracker: official GRE, recruiting and faculty-directory pages, recent papers from
+# OpenAlex, and new faculty leads scored against the candidate profile. Results are committed to phd-workspace/data/live
+# on the workspace branch.
+# GitHub runs scheduled workflows only from the default branch, so this file also lives on main while the workspace
+# itself lives on WORKSPACE_BRANCH below. To refresh a different branch (for example main, once the workspace is merged
+# there), set the repository variable PHD_WORKSPACE_BRANCH to that branch name.
+
+on:
+  schedule:
+    - cron: '17 11 * * *' # every day at 06:17 US Eastern (standard time)
+  workflow_dispatch:
+    inputs:
+      quick:
+        description: Read a small sample only
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: phd-refresh
+  cancel-in-progress: false
+
+env:
+  WORKSPACE_BRANCH: ${{ vars.PHD_WORKSPACE_BRANCH || 'codex/interactive-learning-studio' }}
+
+jobs:
+  scrape:
+    name: Scrape admissions, recruiting and papers
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.WORKSPACE_BRANCH }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Scrape official sources and OpenAlex
+        run: node phd-workspace/scripts/scrape.mjs ${{ inputs.quick && '--quick' || '' }}
+      - name: Check the catalog and tailoring engine
+        run: node phd-workspace/scripts/verify.mjs
+      - name: Commit refreshed live data
+        run: |
+          if git diff --quiet -- phd-workspace/data/live && [ -z "$(git ls-files --others --exclude-standard phd-workspace/data/live)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add phd-workspace/data/live
+          git commit -m "Refresh PhD tracker live data"
+          # Someone may have pushed to the workspace branch while the scrape ran: replay this commit on top of it.
+          git pull --rebase origin "$WORKSPACE_BRANCH"
+          git push origin "HEAD:$WORKSPACE_BRANCH"
+      - name: Write the run summary
+        if: always()
+        run: cat phd-workspace/data/live/CHANGES.md >> "$GITHUB_STEP_SUMMARY" || true
