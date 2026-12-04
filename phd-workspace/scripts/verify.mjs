@@ -5,7 +5,10 @@ import {
   buildBrief, compileDraft, countPending, countWords, defaults, docTypes, draftContext, eligibleGRE,
   matchesFor, peersFor, starterState, targetName,
 } from '../src/model.mjs';
-import { bodySections, inspectGre, inspectRecruiting, monitorStatus, recruitingSignal, runSweep } from '../src/watch.mjs';
+import {
+  academicTitle, bodySections, inspectDirectory, inspectGre, inspectRecruiting, looksLikePersonName, monitorStatus,
+  recruitingSignal, runSweep,
+} from '../src/watch.mjs';
 import { computeFit, fitWeights } from '../src/fit.mjs';
 
 function loadData(name) {
@@ -336,4 +339,19 @@ test('scraper helpers classify recruiting language and isolate page text', () =>
   assert.equal(recruitingSignal(['Our lab studies survey measurement.']), '');
   const sections = bodySections('<nav><p>Menu</p></nav><main><p>Research interests: survey methodology.</p></main>', true);
   assert.deepEqual(sections, ['Research interests: survey methodology.']);
+});
+
+test('directory leads are people with an academic rank, not program or event pages', () => {
+  for (const name of ['Irfan Essa', 'Mary Ann Smith', 'Juan Carlos de la Cruz', 'Seán O\'Brien', 'Yann LeCun', 'Kristin Hall']) {
+    assert.ok(looksLikePersonName(name), name);
+  }
+  for (const label of ['PhD Program', 'Events Archive', 'News And Events', 'Data Science Institute', 'CPH Core Faculty', 'Meet Our People']) {
+    assert.ok(!looksLikePersonName(label), label);
+  }
+  assert.equal(academicTitle(['Menu', 'Distinguished Professor']), 'Distinguished Professor');
+  assert.equal(academicTitle(['The QE Committee Chair must be a core member of the CPH AGG and from the same home campus as the student.']), '');
+  assert.equal(academicTitle(['02/28/2025 – Distinguished Lecturer Dan Weld University of Washington “Intelligence Augmentation for Scientific Researchers”']), '');
+  const html = ['/phd-program">PhD Program', '/events/events-archive">Events Archive', '/people/irfan-essa">Irfan Essa'].map(link => `<a href="${link}</a>`).join('');
+  const found = [...inspectDirectory(html, new URL('https://ic.gatech.edu/people')).values()];
+  assert.deepEqual(found, [{ label: 'Irfan Essa', url: 'https://ic.gatech.edu/people/irfan-essa' }]);
 });

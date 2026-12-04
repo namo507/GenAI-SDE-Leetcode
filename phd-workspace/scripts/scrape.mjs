@@ -7,7 +7,7 @@
 //   node phd-workspace/scripts/scrape.mjs --quick    small sample for local testing
 //   node phd-workspace/scripts/scrape.mjs --no-works skip OpenAlex
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { bodySections, fetchOfficial, inspectDirectory, inspectGre, inspectRecruiting, recruitingSignal } from '../src/watch.mjs';
+import { academicTitle, bodySections, fetchOfficial, inspectDirectory, inspectGre, inspectRecruiting, looksLikePersonName, recruitingSignal } from '../src/watch.mjs';
 import { computeFit, themeAffinity } from '../src/fit.mjs';
 
 const args = new Set(process.argv.slice(2));
@@ -201,11 +201,12 @@ async function profileLead(candidate, program) {
   const sections = bodySections(page.html, true);
   const research = summarize(sections);
   const signal = recruitingSignal(sections);
-  const title = sections.find(section => section.length < 140 && /\b(?:Professor|Lecturer|Scientist|Faculty|Chair)\b/.test(section)) ?? '';
+  // A lead must be a person with an academic rank on their own page, not a program, event or news page.
+  const title = academicTitle(sections);
   const keywords = Object.values(themeAffinity(research).matched ?? {}).flat().map(term => String(term).replace(/\*/g, '')).slice(0, 8);
   const fit = research ? computeFit({ themes: data.profile.themes, evidence: data.profile.evidence, faculty: { id: `lead:${candidate.url}`, research, keywords }, program }) : null;
   profiled[candidate.url] = { at: nowIso, score: fit?.score ?? 0 };
-  if (!fit || signal === 'closed' || fit.score < 55) return null;
+  if (!fit || !title || signal === 'closed' || fit.score < 55) return null;
   return {
     id: `lead:${program.id}:${candidate.url.replace(/^https:\/\//, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase().slice(0, 80)}`,
     name: candidate.label, url: candidate.url, programId: program.id, title: clip(title, 140), research, keywords,
@@ -306,8 +307,9 @@ for (const list of perProgram.values()) {
 }
 const leadResults = await Promise.all(queue.slice(0, limits.profiles).map(item => profileLead(item.candidate, item.program)));
 const freshLeads = leadResults.filter(Boolean);
+// Saved leads pass the same person and rank checks, so entries saved under looser rules drop out.
 const keptLeads = (previous.leads ?? []).filter(lead => !knownNames.has(normalizeName(lead.name)) && !freshLeads.some(fresh => fresh.url === lead.url)
-  && (now - new Date(lead.seenAt)) / 86_400_000 < 90);
+  && looksLikePersonName(lead.name) && academicTitle([lead.title ?? '']) && (now - new Date(lead.seenAt)) / 86_400_000 < 90);
 const leads = [...freshLeads, ...keptLeads].sort((a, b) => (b.recruitingSignal === 'open') - (a.recruitingSignal === 'open') || b.score - a.score).slice(0, limits.leads);
 
 if (!args.has('--no-works')) {

@@ -207,6 +207,45 @@ export function asCanonicalUrl(value) {
   return url.href.replace(/\/$/, '');
 }
 
+// Navigation and page words that pass the capitalized-words test but never appear in a person's name. Real surnames
+// that double as page words (Hall, Dean, Press, More, Read) are deliberately absent.
+const notNameWords = new RegExp(`\\b(?:${[
+  'Faculty', 'Staff', 'Directory', 'Research', 'Researchers?', 'Students?', 'Admissions?', 'Contact', 'Alumni', 'Sciences?',
+  'Departments?', 'Professors?', 'Schools?', 'Learn', 'View', 'Programs?', 'Programme', 'Ph\\.?D', 'Doctoral', 'Masters?',
+  'Degrees?', 'Graduate', 'Undergraduate', 'Postdocs?', 'Postdoctoral', 'Events?', 'Archives?', 'News', 'Newsletter',
+  'Seminars?', 'Colloqui(?:um|a)', 'Lectures?', 'Talks', 'Calendar', 'Courses?', 'Curriculum', 'Cent(?:er|re)s?', 'Institutes?',
+  'Labs?', 'Laborator(?:y|ies)', 'Groups?', 'About', 'Home', 'Overview', 'Resources?', 'Apply', 'Application', 'Giving',
+  'Donate', 'Support', 'Jobs?', 'Careers?', 'Positions', 'Opportunities', 'Openings', 'Publications', 'Projects?',
+  'Initiatives?', 'Partners', 'Offices?', 'Services', 'Polic(?:y|ies)', 'Handbook', 'Requirements', 'Funding',
+  'Fellowships?', 'Fellows', 'Awards?', 'Prospective', 'Current', 'Leadership', 'Committees?', 'Council', 'Board',
+  'Affiliates?', 'Affiliated', 'Emerit(?:us|i|a)', 'Adjunct', 'Visiting', 'Scholars', 'Instructors', 'Lecturers', 'Members',
+  'Team', 'People', 'Profiles?', 'Biography', 'Privacy', 'Accessibility', 'Login', 'Search', 'Maps?', 'Directions', 'Stories',
+  'Spotlights?', 'Highlights', 'Diversity', 'Inclusion', 'Equity', 'Community', 'Engineering', 'Statistics', 'Mathematics',
+  'Computing', 'Studies', 'University', 'College', 'Campus', 'Online', 'Information', 'Forms', 'FAQs?', 'Blog', 'Podcasts?',
+  'Videos?', 'Media', 'Magazine', 'Reports?', 'Annual', 'Strategic', 'Mission', 'History', 'Welcome', 'Message', 'Meet',
+  'Our', 'The', 'Of', 'And', 'For', 'With', 'Visit', 'Visitors', 'Schedule', 'Teaching', 'Learning', 'Health', 'Medicine',
+  'Data', 'Public', 'Analytics', 'Computational', 'Network', 'Consortium',
+].join('|')})\\b`);
+const nameParticles = new Set(['de', 'del', 'della', 'der', 'den', 'da', 'di', 'du', 'la', 'le', 'van', 'von', 'bin', 'al', 'el']);
+
+// True when a link label reads as a person's name: 2-5 words, first and last capitalized, no page or navigation words.
+export function looksLikePersonName(label) {
+  const words = String(label ?? '').trim().split(/\s+/);
+  if (words.length < 2 || words.length > 5 || notNameWords.test(label)) return false;
+  const capitalized = word => /^\p{Lu}[\p{L}.'’‐-―-]*$/u.test(word);
+  if (!capitalized(words[0]) || !capitalized(words.at(-1))) return false;
+  if (!words.every(word => capitalized(word) || nameParticles.has(word))) return false;
+  // Acronyms ("CPH", "AI") mark units and pages, unless the whole label is set in capitals.
+  const acronym = word => /^\p{Lu}{2,}$/u.test(word);
+  return !words.some(acronym) || words.every(word => !/\p{Ll}/u.test(word));
+}
+
+// The short line on a profile page that states an academic rank, such as "Associate Professor of Statistics".
+export function academicTitle(sections) {
+  return sections.find(section => section.length <= 100 && !/^\d/.test(section) && !/[.!?]\s*$/.test(section)
+    && /\b(?:Professor|Scientist)\b/.test(section)) ?? '';
+}
+
 export function inspectDirectory(html, pageUrl) {
   const candidates = new Map();
   const htmlLinks = /<a\b[^>]*?\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))[^>]*>([\s\S]*?)<\/a\s*>/gi;
@@ -221,8 +260,7 @@ export function inspectDirectory(html, pageUrl) {
     }
     if (!destination || !sameInstitution(pageUrl.hostname, destination.hostname)) continue;
     const label = plainText(match[4]).replace(/\s+(?:profile|bio)\s*$/i, '').replace(/^dr\.\s+/i, '');
-    if (!/^(?:\p{Lu}[\p{L}.'’\u2010-\u2015-]*\s+){1,5}\p{Lu}[\p{L}.'’\u2010-\u2015-]*$/u.test(label)
-        || /\b(?:Faculty|Staff|Directory|Research|Students|Admissions|Contact|Alumni|Science|Department|Professor|School|Learn|View)\b/.test(label)) continue;
+    if (!looksLikePersonName(label)) continue;
     const href = asCanonicalUrl(destination.href);
     const profilePath = /\/(?:people|faculty|directory|staff|bio|person|team|profiles?|members|our-people)(?:\/|\?|$)/i
       .test(destination.pathname);
