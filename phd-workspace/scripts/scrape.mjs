@@ -7,7 +7,10 @@
 //   node phd-workspace/scripts/scrape.mjs --quick    small sample for local testing
 //   node phd-workspace/scripts/scrape.mjs --no-works skip OpenAlex
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { academicTitle, bodySections, fetchOfficial, inspectDirectory, inspectGre, inspectRecruiting, looksLikePersonName, recruitingSignal } from '../src/watch.mjs';
+import {
+  academicTitle, bodySections, fetchOfficial, inspectDirectory, inspectGre, inspectRecruiting, isSectionPath, looksLikePersonName,
+  recruitingSignal,
+} from '../src/watch.mjs';
 import { computeFit, themeAffinity } from '../src/fit.mjs';
 
 const args = new Set(process.argv.slice(2));
@@ -309,7 +312,8 @@ const leadResults = await Promise.all(queue.slice(0, limits.profiles).map(item =
 const freshLeads = leadResults.filter(Boolean);
 // Saved leads pass the same person and rank checks, so entries saved under looser rules drop out.
 const keptLeads = (previous.leads ?? []).filter(lead => !knownNames.has(normalizeName(lead.name)) && !freshLeads.some(fresh => fresh.url === lead.url)
-  && looksLikePersonName(lead.name) && academicTitle([lead.title ?? '']) && (now - new Date(lead.seenAt)) / 86_400_000 < 90);
+  && looksLikePersonName(lead.name) && academicTitle([lead.title ?? '']) && URL.canParse(lead.url) && !isSectionPath(new URL(lead.url).pathname)
+  && (now - new Date(lead.seenAt)) / 86_400_000 < 90);
 const leads = [...freshLeads, ...keptLeads].sort((a, b) => (b.recruitingSignal === 'open') - (a.recruitingSignal === 'open') || b.score - a.score).slice(0, limits.leads);
 
 if (!args.has('--no-works')) {

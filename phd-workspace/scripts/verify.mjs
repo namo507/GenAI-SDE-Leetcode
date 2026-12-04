@@ -6,8 +6,8 @@ import {
   matchesFor, peersFor, starterState, targetName,
 } from '../src/model.mjs';
 import {
-  academicTitle, bodySections, inspectDirectory, inspectGre, inspectRecruiting, looksLikePersonName, monitorStatus,
-  recruitingSignal, runSweep,
+  academicTitle, bodySections, inspectDirectory, inspectGre, inspectRecruiting, isSectionPath, looksLikePersonName,
+  monitorStatus, recruitingSignal, runSweep,
 } from '../src/watch.mjs';
 import { computeFit, fitWeights } from '../src/fit.mjs';
 
@@ -342,16 +342,22 @@ test('scraper helpers classify recruiting language and isolate page text', () =>
 });
 
 test('directory leads are people with an academic rank, not program or event pages', () => {
-  for (const name of ['Irfan Essa', 'Mary Ann Smith', 'Juan Carlos de la Cruz', 'Seán O\'Brien', 'Yann LeCun', 'Kristin Hall']) {
+  for (const name of ['Irfan Essa', 'Naveena Karusala', 'Mary Ann Smith', 'Juan Carlos de la Cruz', 'Seán O\'Brien', 'Yann LeCun', 'Kristin Hall']) {
     assert.ok(looksLikePersonName(name), name);
   }
-  for (const label of ['PhD Program', 'Events Archive', 'News And Events', 'Data Science Institute', 'CPH Core Faculty', 'Meet Our People']) {
+  for (const label of ['PhD Program', 'Events Archive', 'News And Events', 'Data Science Institute', 'CPH Core Faculty', 'Meet Our People',
+    'Human Computer Interaction', 'Artificial Intelligence']) {
     assert.ok(!looksLikePersonName(label), label);
   }
   assert.equal(academicTitle(['Menu', 'Distinguished Professor']), 'Distinguished Professor');
   assert.equal(academicTitle(['The QE Committee Chair must be a core member of the CPH AGG and from the same home campus as the student.']), '');
   assert.equal(academicTitle(['02/28/2025 – Distinguished Lecturer Dan Weld University of Washington “Intelligence Augmentation for Scientific Researchers”']), '');
-  const html = ['/phd-program">PhD Program', '/events/events-archive">Events Archive', '/people/irfan-essa">Irfan Essa'].map(link => `<a href="${link}</a>`).join('');
+  const listing = ['Professor of Computer Science', 'Associate Professor of Statistics', 'Assistant Professor of Sociology', 'Max Palevsky Professor of Sociology; Director, Knowledge Lab'];
+  assert.equal(academicTitle(listing), '', 'a page listing several ranked people is not a profile');
+  assert.ok(isSectionPath('/research/human-computer-interaction') && isSectionPath('/events/events-archive'));
+  assert.ok(!isSectionPath('/people/irfan-essa') && !isSectionPath('/research/faculty/jane-doe') && !isSectionPath('/~jdoe'));
+  const html = ['/phd-program">PhD Program', '/events/events-archive">Events Archive', '/events/jane-doe-lecture">Jane Doe',
+    '/research/human-computer-interaction">Human Computer Interaction', '/people/irfan-essa">Irfan Essa'].map(link => `<a href="${link}</a>`).join('');
   const found = [...inspectDirectory(html, new URL('https://ic.gatech.edu/people')).values()];
   assert.deepEqual(found, [{ label: 'Irfan Essa', url: 'https://ic.gatech.edu/people/irfan-essa' }]);
 });

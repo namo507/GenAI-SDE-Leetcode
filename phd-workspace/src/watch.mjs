@@ -225,6 +225,12 @@ const notNameWords = new RegExp(`\\b(?:${[
   'Videos?', 'Media', 'Magazine', 'Reports?', 'Annual', 'Strategic', 'Mission', 'History', 'Welcome', 'Message', 'Meet',
   'Our', 'The', 'Of', 'And', 'For', 'With', 'Visit', 'Visitors', 'Schedule', 'Teaching', 'Learning', 'Health', 'Medicine',
   'Data', 'Public', 'Analytics', 'Computational', 'Network', 'Consortium',
+  // Research areas listed as links on department pages ("Human Computer Interaction", "Artificial Intelligence").
+  'Human', 'Computer', 'Interaction', 'Artificial', 'Intelligence', 'Machine', 'Vision', 'Language', 'Processing',
+  'Systems', 'Networks', 'Security', 'Theory', 'Robotics', 'Graphics', 'Algorithms', 'Economics', 'Sociology',
+  'Psychology', 'Biology', 'Physics', 'Chemistry', 'Informatics', 'Biostatistics', 'Epidemiology', 'Neuroscience',
+  'Visualization', 'Optimization', 'Inference', 'Methodology', 'Management', 'Humanities', 'Ethics', 'Fairness',
+  'Cognitive', 'Quantum', 'Genomics', 'Bioinformatics', 'Linguistics', 'Philosophy',
 ].join('|')})\\b`);
 const nameParticles = new Set(['de', 'del', 'della', 'der', 'den', 'da', 'di', 'du', 'la', 'le', 'van', 'von', 'bin', 'al', 'el']);
 
@@ -240,10 +246,22 @@ export function looksLikePersonName(label) {
   return !words.some(acronym) || words.every(word => !/\p{Ll}/u.test(word));
 }
 
-// The short line on a profile page that states an academic rank, such as "Associate Professor of Statistics".
+const isRankLine = section => section.length <= 100 && !/^\d/.test(section) && !/[.!?]\s*$/.test(section)
+  && /\b(?:Professor|Scientist)\b/.test(section);
+
+// The short line on a profile page that states an academic rank, such as "Associate Professor of Statistics". A page
+// with four or more distinct rank lines lists several people (a research area or directory), so it has no single title.
 export function academicTitle(sections) {
-  return sections.find(section => section.length <= 100 && !/^\d/.test(section) && !/[.!?]\s*$/.test(section)
-    && /\b(?:Professor|Scientist)\b/.test(section)) ?? '';
+  const ranks = [...new Set(sections.filter(isRankLine))];
+  return ranks.length && ranks.length < 4 ? ranks[0] : '';
+}
+
+const profileSegment = /\/(?:people|faculty|directory|staff|bio|person|team|profiles?|members|our-people)(?:\/|\?|$)/i;
+const sectionSegment = /\/(?:research|programs?|events?|news|academics?|admissions?|courses?|about|areas?|topics?|themes?|centers?|institutes?|initiatives?|seminars?|resources?|degrees?|graduate|undergraduate|phd|masters?|projects?|publications?|groups?|labs?)(?:\/|$)/i;
+
+// True for site sections (research areas, programs, events) that are not a person's profile.
+export function isSectionPath(pathname) {
+  return sectionSegment.test(pathname) && !profileSegment.test(pathname);
 }
 
 export function inspectDirectory(html, pageUrl) {
@@ -260,10 +278,9 @@ export function inspectDirectory(html, pageUrl) {
     }
     if (!destination || !sameInstitution(pageUrl.hostname, destination.hostname)) continue;
     const label = plainText(match[4]).replace(/\s+(?:profile|bio)\s*$/i, '').replace(/^dr\.\s+/i, '');
-    if (!looksLikePersonName(label)) continue;
+    if (!looksLikePersonName(label) || isSectionPath(destination.pathname)) continue;
     const href = asCanonicalUrl(destination.href);
-    const profilePath = /\/(?:people|faculty|directory|staff|bio|person|team|profiles?|members|our-people)(?:\/|\?|$)/i
-      .test(destination.pathname);
+    const profilePath = profileSegment.test(destination.pathname);
     const lastName = normalizeSignal(label.split(' ').at(-1)).replace(/[^a-z]/g, '');
     const slug = destination.pathname.toLowerCase().replace(/[^a-z]/g, '');
     if (!(profilePath || lastName.length >= 3 && slug.includes(lastName)) || href === asCanonicalUrl(pageUrl.href)) continue;
