@@ -21,7 +21,7 @@ function decodeEntities(text) {
   });
 }
 
-function plainText(html) {
+export function plainText(html) {
   return decodeEntities(html.replace(/<[^>]*>/g, ' ')).replace(/[\t\r\n ]+/g, ' ').trim();
 }
 
@@ -29,7 +29,7 @@ function filterMarkup(html) {
   return html.replace(/<!--[\s\S]*?-->|<(script|style|template|svg|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
 }
 
-function bodySections(html, preferMain) {
+export function bodySections(html, preferMain) {
   const main = preferMain && /<main\b[^>]*>([\s\S]*?)<\/main\s*>/i.exec(html)?.[1];
   const body = main || html;
   return body
@@ -83,6 +83,13 @@ export function inspectGre(sections, expected) {
       : mismatch ? 'The GRE wording may conflict with the catalog. Confirm the policy for this specific doctoral route.' : '',
     message: snippets.length ? 'GRE-related wording was found on the official source.' : 'Source reached. The monitor could not isolate a clear GRE policy.',
   };
+}
+
+/** Classify recruiting language on a page: closed wins over open, open over a general invitation. */
+export function recruitingSignal(sections) {
+  if (sourceSnippets(sections, closedSignals).length) return 'closed';
+  if (sourceSnippets(sections.map(withoutClosedSignals), openSignals).length) return 'open';
+  return sourceSnippets(sections, generalSignals).length ? 'general' : '';
 }
 
 function withoutClosedSignals(section) {
@@ -148,7 +155,7 @@ export async function readLimitedText(body, limit, allowPartial = false) {
   }
 }
 
-async function fetchOfficial(rawUrl, fetchPage) {
+export async function fetchOfficial(rawUrl, fetchPage) {
   const original = parseOfficialUrl(rawUrl);
   if (!original) throw new Error('The catalog URL is invalid.');
   const signal = AbortSignal.timeout(9_000);
@@ -193,14 +200,14 @@ async function fetchOfficial(rawUrl, fetchPage) {
   throw new Error('Source returned unresolved redirects.');
 }
 
-function asCanonicalUrl(value) {
+export function asCanonicalUrl(value) {
   const url = parseOfficialUrl(value);
   if (!url) return '';
   url.search = '';
   return url.href.replace(/\/$/, '');
 }
 
-function inspectDirectory(html, pageUrl) {
+export function inspectDirectory(html, pageUrl) {
   const candidates = new Map();
   const htmlLinks = /<a\b[^>]*?\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))[^>]*>([\s\S]*?)<\/a\s*>/gi;
   for (const match of html.matchAll(htmlLinks)) {

@@ -19,7 +19,7 @@ const nav = {
   tracker: { label: 'PI & Program Tracker', icon: LayoutGrid },
   studio: { label: 'Application Studio', icon: PencilLine },
   library: { label: 'Evidence Library', icon: BookOpen },
-  sources: { label: 'Source Monitoring', icon: Radar },
+  sources: { label: 'Live Monitoring', icon: Radar },
 };
 
 function readState() {
@@ -32,7 +32,14 @@ function route() {
   return Object.hasOwn(nav, hash) ? hash : 'tracker';
 }
 
-function Monitoring({ refresh, monitor, connection }) {
+function normalizePrivate(value) {
+  if (!value || typeof value !== 'object') return null;
+  const evidence = (Array.isArray(value.evidence) ? value.evidence : []).filter(item => item?.title && item?.summary)
+    .map((item, index) => ({ ...item, id: item.id || `lab-${index + 1}`, kind: item.kind || 'Experience', themeIds: Array.isArray(item.themeIds) ? item.themeIds : [], private: true }));
+  return { evidence, insights: value.insights && typeof value.insights === 'object' ? value.insights : null };
+}
+
+function Monitoring({ refresh, monitor, connection, live }) {
   const checks = Object.values(monitor?.checks ?? {});
   const count = checks.filter(item => item.status === 'review').length;
   const candidates = monitor?.discoveries ?? [];
@@ -42,13 +49,26 @@ function Monitoring({ refresh, monitor, connection }) {
       <button type="button" className="btn outline" onClick={refresh} disabled={connection === 'loading'}><RefreshCw size={15} />{connection === 'loading' ? 'Checking…' : 'Reload results'}</button></section>
     <div className="monitor-grid">
       <Section title="Scheduled checks">
-        <div className="monitor-line"><span>Connection</span><strong>{connection === 'live' ? 'Connected to Cloudflare' : connection === 'loading' ? 'Connecting' : 'Seed research available'}</strong></div>
+        <div className="monitor-line"><span>Connection</span><strong>{connection === 'live' ? 'Source monitor active' : connection === 'loading' ? 'Connecting' : 'Seed research available'}</strong></div>
         <div className="monitor-line"><span>Latest scheduled run</span><strong>{monitor?.lastRun ? formatDate(monitor.lastRun) : 'Awaiting first run'}</strong></div>
         <div className="monitor-line"><span>Records checked</span><strong>{checks.length}</strong></div>
         <div className="monitor-line"><span>Changes to review</span><strong>{count}</strong></div>
         {monitor?.cadence && <div className="monitor-line"><span>Batch cadence</span><strong>{monitor.cadence}</strong></div>}
         <p className="muted">If a page changes around its admissions or recruiting language, open the official source before relying on the previous finding.</p>
       </Section>
+      <Section title="Scheduled scraper (GitHub Actions)">
+        <div className="monitor-line"><span>Latest scrape</span><strong>{live?.generatedAt ? formatDate(live.generatedAt) : 'Not run yet'}</strong></div>
+        <div className="monitor-line"><span>Pages read</span><strong>{live?.run?.pagesRead ?? 0}</strong></div>
+        <div className="monitor-line"><span>Unreachable pages</span><strong>{live?.run?.failures ?? 0}</strong></div>
+        <div className="monitor-line"><span>Faculty with recent papers</span><strong>{Object.keys(live?.works ?? {}).length}</strong></div>
+        <div className="monitor-line"><span>New faculty leads</span><strong>{live?.leads?.length ?? 0}</strong></div>
+        <p className="muted">The daily workflow reads official GRE, recruiting, and directory pages, pulls recent papers from OpenAlex, scores new faculty against your profile, and commits the results. Run it locally with <code>node phd-workspace/scripts/scrape.mjs</code>.</p>
+      </Section>
+      {live?.observations && Object.values(live.observations).some(item => item.status !== 'ok') && <Section title="Scraper findings to review">
+        <div className="alert-list">{Object.values(live.observations).filter(item => item.status === 'review').slice(0, 30).map(item =>
+          <article key={item.key}><strong>{item.label}</strong><p>{item.message}</p>{item.snippet && <p className="snippet">“{item.snippet}”</p>}
+            <a className="source-link" href={item.url} rel="noreferrer" target="_blank">Open source <ArrowRight size={13} /></a></article>)}</div>
+      </Section>}
       <Section title="Review queue">
         {!checks.some(item => item.status === 'review' || item.status === 'unreachable') ? <p className="muted">No alerts in the completed checks.</p> :
           <div className="alert-list">{checks.filter(item => item.status === 'review' || item.status === 'unreachable').map(item =>
@@ -68,7 +88,23 @@ function App() {
   const [connection, setConnection] = useState('loading');
   const [mobile, setMobile] = useState(false);
   const [storageError, setStorageError] = useState(false);
-  const rows = useMemo(() => matchesFor(data, state, monitor?.checks), [state, monitor]);
+  const [live, setLive] = useState(null);
+  const [privateData, setPrivateData] = useState(null);
+  const usePrivate = Boolean(state.prefs?.usePrivateEvidence);
+  // Private lab evidence stays out of tailoring until the user opts in from the Evidence Library.
+  const catalog = useMemo(() => ({ ...data, privateEvidence: usePrivate ? privateData?.evidence ?? [] : [] }), [privateData, usePrivate]);
+  const trackerState = useMemo(() => ({
+    saved: state.saved, localEvidence: state.localEvidence, customTargets: state.customTargets ?? [], preferredCycle: state.preferredCycle,
+  }), [state.saved, state.localEvidence, state.customTargets, state.preferredCycle]);
+  const rows = useMemo(() => matchesFor(catalog, trackerState, monitor?.checks, new Date(), live ?? {}), [catalog, trackerState, monitor, live]);
+  const leads = useMemo(() => {
+    const scraped = live?.leads ?? [];
+    const known = new Set(scraped.map(lead => lead.url));
+    const discovered = (monitor?.discoveries ?? []).filter(item => !known.has(item.url)).map(item => ({
+      id: item.id, name: item.label, url: item.url, programId: item.id.split(':')[1], message: item.message, seenAt: monitor.lastRun,
+    }));
+    return [...scraped, ...discovered];
+  }, [live, monitor]);
   const target = rows.find(row => row.id === state.targetId);
   const eligible = rows.filter(row => eligibleGRE.has(row.gre));
   const refresh = useCallback(async () => {
@@ -85,6 +121,21 @@ function App() {
     const pending = window.setTimeout(() => { void refresh(); }, 0);
     return () => window.clearTimeout(pending);
   }, [refresh]);
+  useEffect(() => {
+    let active = true;
+    const load = async (path, apply) => {
+      try {
+        const res = await fetch(path, { cache: 'no-store' });
+        if (res.ok && res.headers.get('content-type')?.includes('application/json')) {
+          const value = await res.json();
+          if (active) apply(value);
+        }
+      } catch { /* Optional data: the workspace works without it. */ }
+    };
+    void load('/api/live', value => setLive(value && typeof value === 'object' ? value : null));
+    void load('/api/private', value => setPrivateData(normalizePrivate(value)));
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     try { localStorage.setItem(storeKey, JSON.stringify(state)); }
     catch { queueMicrotask(() => setStorageError(true)); }
@@ -147,11 +198,12 @@ function App() {
       </header>
       <main id="main" className="page" tabIndex="-1">
         {storageError && <p role="alert" className="alert">Browser storage is unavailable. Download your work before closing this page.</p>}
-        <div hidden={tab !== 'tracker'}><Tracker data={data} rows={rows} state={state} update={update} openStudio={openStudio}
+        <div hidden={tab !== 'tracker'}><Tracker data={catalog} rows={rows} leads={leads} live={live} state={state} update={update} openStudio={openStudio}
           toggleSave={toggleSave} refreshInfo={monitor} checkSources={() => go('sources')} /></div>
-        {tab === 'studio' && <Studio key={state.targetId} profile={profile} state={state} update={update} target={target} go={go} canPolish={Boolean(monitor?.aiConfigured)} />}
-        {tab === 'library' && <Library profile={profile} localEvidence={state.localEvidence} update={update} />}
-        {tab === 'sources' && <Monitoring refresh={() => { setConnection('loading'); void refresh(); }} monitor={monitor} connection={connection} />}
+        {tab === 'studio' && <Studio key={state.targetId} profile={profile} rows={rows} state={state} update={update} target={target} go={go}
+          canPolish={Boolean(monitor?.aiConfigured)} privateData={privateData} />}
+        {tab === 'library' && <Library profile={profile} localEvidence={state.localEvidence} update={update} privateData={privateData} usePrivate={usePrivate} />}
+        {tab === 'sources' && <Monitoring refresh={() => { setConnection('loading'); void refresh(); }} monitor={monitor} connection={connection} live={live} />}
       </main>
     </div>
   </div>;

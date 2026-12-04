@@ -12,3 +12,8 @@ playwright-report/
 test-results/
 .fixtures-cache/
 .DS_Store
+
+# PhD workspace: private research notes, Slack-derived evidence and local reports never go to the public repo
+research_notes/
+reports/
+phd-workspace/private/

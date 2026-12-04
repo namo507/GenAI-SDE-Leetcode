@@ -166,6 +166,8 @@ async function handle(request, env = {}, ctx) {
       return problem('Source monitor data is temporarily unavailable.', 503);
     }
   }
+  if (url.pathname === '/api/live') return assetResponse(request, '/live.json');
+  if (url.pathname === '/api/private') return problem('Private lab evidence is available only in the local workspace.', 404);
   if (url.pathname === '/robots.txt') {
     return new Response(request.method === 'HEAD' ? null : 'User-agent: *\nDisallow: /\n', {
       headers: { ...securityHeaders, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },

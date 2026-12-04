@@ -17,6 +17,7 @@ const assets = {
   '/favicon.svg': ['image/svg+xml', await readFile(source('favicon.svg'))],
   '/style.css': ['text/css; charset=utf-8', await readFile(source('style.css'))],
   '/app.js': ['text/javascript; charset=utf-8', browser.outputFiles[0].contents],
+  '/live.json': ['application/json; charset=utf-8', await readFile(path.join(root, 'data', 'live', 'live.json')).catch(() => Buffer.from('{}'))],
 };
 
 await mkdir(output(), { recursive: true });

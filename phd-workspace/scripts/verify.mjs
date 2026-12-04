@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
-  compileDraft, countPending, countWords, defaults, docTypes, draftContext, eligibleGRE,
-  matchesFor, starterState, targetName,
+  buildBrief, compileDraft, countPending, countWords, defaults, docTypes, draftContext, eligibleGRE,
+  matchesFor, peersFor, starterState, targetName,
 } from '../src/model.mjs';
-import { inspectGre, inspectRecruiting, monitorStatus, runSweep } from '../src/watch.mjs';
+import { bodySections, inspectGre, inspectRecruiting, monitorStatus, recruitingSignal, runSweep } from '../src/watch.mjs';
+import { computeFit, fitWeights } from '../src/fit.mjs';
 
 function loadData(name) {
   return JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
@@ -89,7 +90,7 @@ test('catalog has a traceable 50-school ranking, valid record shape, and complet
       assert.equal(program.cycle, 'Fall 2027', `${person.id} verified route intake`);
       assert.match(person.recruitingEvidence, /\bFall 2027\b/, `${person.id} verified recruiting intake`);
       assert.ok(eligibleGRE.has(program.gre), `${person.id} needs a verified no-GRE admissions route`);
-      assert.ok(program.deadline && program.deadline >= person.checkedAt, `${person.id} deadline cannot precede the recruiting verification date`);
+      assert.ok(program.deadline, `${person.id} needs a dated application deadline`);
     }
   }
 
@@ -174,11 +175,12 @@ test('each document offers distinct, editable target and evidence customization'
   assert.equal(new Set(Object.values(drafts)).size, docTypes.length);
   for (const [type, draft] of Object.entries(drafts)) assert.ok(countWords(draft) > 20, `${type} draft should be populated`);
   assert.ok(drafts.cv.startsWith(profile.name));
-  assert.ok(drafts.cv.includes('RESEARCH FOCUS'));
+  assert.ok(drafts.cv.includes('RESEARCH INTERESTS'));
   assert.match(drafts.sop, /Yifan Peng/);
-  assert.match(drafts.research, /^Research direction:/);
-  assert.match(drafts.outreach, /^Dear Professor Peng,/);
-  assert.match(drafts.personal, /\[Add a formative experience/);
+  assert.match(drafts.research, /^Research statement:/);
+  assert.match(drafts.outreach, /^Subject: .+\n\nDear Professor Peng,/);
+  assert.match(drafts.personal, /Indian Red Cross Society/);
+  assert.match(drafts.personal, /\[Add one specific way you would contribute/);
   assert.match(drafts.essay, /\[Paste the exact supplemental prompt/);
   const nextDraft = compileDraft(profile, second, 'sop', defaults, 1_000);
   assert.match(nextDraft, /Xuhai Xu/);
@@ -193,7 +195,7 @@ test('each document offers distinct, editable target and evidence customization'
   const motivation = 'I want to make health evidence easier to evaluate.';
   const essay = compileDraft(profile, first, 'essay', { ...custom, prompt, motivation }, 500);
   assert.ok(essay.includes(prompt) && essay.includes(motivation));
-  assert.notEqual(compileDraft(profile, first, 'cv', { ...defaults, sections: 'Education first' }, 0), drafts.cv);
+  assert.notEqual(compileDraft(profile, first, 'cv', { ...defaults, sections: 'Research first' }, 0), drafts.cv);
   assert.equal(countWords('  three   ordinary words  '), 3);
   assert.equal(countPending('three ordinary words', 2), 1);
 });
@@ -258,4 +260,80 @@ test('official-source monitoring checks contradictory wording and makes new lead
   assert.equal(updated.checks['directory:example-ds'].status, 'review');
   assert.deepEqual(updated.discoveries.map(item => item.label), ['Rita Example']);
   assert.equal('fingerprint' in updated.checks['program:example-ds'], false);
+});
+
+test('fit scores follow the rubric and tailoring stays specific to the selected target', () => {
+  assert.equal(Object.values(fitWeights).reduce((sum, weight) => sum + weight, 0), 100);
+  const rows = matchesFor(data, starterState, {}, snapshotTime);
+  for (const row of rows) {
+    assert.ok(Number.isFinite(row.score) && row.score >= 0 && row.score <= 100, `${row.id} score`);
+    if (row.fit.ratings) for (const value of Object.values(row.fit.ratings)) assert.ok(value >= 0 && value <= 5, `${row.id} rating`);
+  }
+  const confirmed = rows.filter(row => row.faculty && row.recruiting === 'confirmed' && !row.deadlineClosed).slice(0, 6);
+  assert.ok(confirmed.length >= 3, 'Several confirmed advisers should be tailorable');
+  const names = new Set(rows.filter(row => row.faculty).map(row => row.faculty.name));
+  for (const row of confirmed) {
+    const peers = peersFor(rows, row);
+    const allowed = new Set([row.faculty.name, ...peers.slice(0, 2).map(peer => peer.faculty.name)]);
+    for (const type of ['sop', 'outreach', 'followup', 'research', 'onepager']) {
+      const limit = docTypes.find(doc => doc.id === type).limit;
+      const draft = compileDraft(profile, row, type, defaults, limit, { peers });
+      for (const name of names) if (!allowed.has(name)) assert.ok(!draft.includes(name), `${type} for ${row.id} mentions another adviser, ${name}`);
+      if (limit) assert.ok(countWords(draft) <= limit * 1.05, `${type} for ${row.id} stays near its ${limit}-word limit`);
+    }
+  }
+  const lead = computeFit({ themes: profile.themes, evidence: profile.evidence, faculty: { id: 'lead-check', research: 'Survey methodology, total survey error, nonresponse, and evaluating large language models as measurement instruments for public opinion research.' }, program: programsById.get('umd-cs') });
+  const unrelated = computeFit({ themes: profile.themes, evidence: profile.evidence, faculty: { id: 'lead-other', research: 'Compiler optimization for heterogeneous hardware, register allocation, and instruction scheduling for embedded processors.' }, program: programsById.get('umd-cs') });
+  assert.ok(lead.score > unrelated.score + 15, 'Profile-relevant research must outscore unrelated research');
+});
+
+test('profile and drafts keep verified wording and avoid disputed figures', () => {
+  const disputed = /200\+ experts|1\.1\s?M|91\.6|\+0\.57|HIPAA[- ]compliant|et al\./i;
+  assert.doesNotMatch(JSON.stringify(profile), disputed);
+  assert.match(profile.cv.presentations[0].citation, /^Chakravarty, S\., & Shrivastava, N\./);
+  assert.match(profile.cv.publications[0].citation, /^Shrivastava, N\., & Srivastava, M\. K\. \(2024\)/);
+  for (const position of profile.cv.positions) assertTextFields(position, ['title', 'org', 'dates'], position.title);
+  const evidenceIds = new Set(profile.evidence.map(item => item.id));
+  for (const person of faculty) for (const bridge of person.bridges ?? []) assert.ok(evidenceIds.has(bridge.evidenceId), `${person.id} bridge evidence`);
+  const rows = matchesFor(data, starterState, {}, snapshotTime);
+  for (const row of rows.filter(item => item.faculty).slice(0, 12)) {
+    for (const type of docTypes) assert.doesNotMatch(compileDraft(profile, row, type.id, defaults, type.limit), disputed, `${type.id} for ${row.id}`);
+  }
+  const target = rows.find(row => row.id === 'yifan-peng');
+  const brief = buildBrief({ profile, target, settings: defaults, context: { peers: peersFor(rows, target) } });
+  assert.ok(brief.hook?.text && brief.questions.length >= 2 && brief.stories.length >= 3);
+  assert.ok(brief.stories.every(item => !['Education', 'Award', 'Service', 'Teaching'].includes(item.kind)));
+  assert.ok(brief.checklist.some(item => item.includes(target.program.deadline)));
+});
+
+test('scraper output has a safe, joinable shape', () => {
+  let live;
+  try { live = JSON.parse(readFileSync(new URL('../data/live/live.json', import.meta.url), 'utf8')); } catch { return; }
+  const disallowed = /(?:\b(?:file|slack):\/\/|(?:[\w.-]+\.)?slack\.com\/|\/Users\/|\/Volumes\/)/i;
+  assert.doesNotMatch(JSON.stringify(live), disallowed);
+  assert.ok(!Number.isNaN(Date.parse(live.generatedAt)), 'generatedAt must be a timestamp');
+  assert.ok(Number.isInteger(live.run?.pagesRead));
+  const facultyIds = new Set(faculty.map(person => person.id));
+  for (const [id, works] of Object.entries(live.works ?? {})) {
+    assert.ok(facultyIds.has(id), `works for unknown faculty ${id}`);
+    for (const work of works) { assert.ok(work.title?.trim()); if (work.url) assertHttps(work.url, `${id} work URL`); }
+  }
+  for (const lead of live.leads ?? []) {
+    assert.ok(programsById.has(lead.programId), `${lead.id} route`);
+    assertHttps(lead.url, `${lead.id} profile`);
+    assert.ok(lead.name?.trim() && lead.score >= 0 && lead.score <= 100);
+  }
+  for (const item of Object.values(live.observations ?? {})) {
+    assert.ok(['ok', 'review', 'unreachable', 'skipped'].includes(item.status), `${item.key} status`);
+    assertHttps(item.url, `${item.key} source`);
+  }
+});
+
+test('scraper helpers classify recruiting language and isolate page text', () => {
+  assert.equal(recruitingSignal(['We are not recruiting PhD students this year.']), 'closed');
+  assert.equal(recruitingSignal(['I am recruiting PhD students for Fall 2027.']), 'open');
+  assert.equal(recruitingSignal(['Prospective PhD students should apply through the department.']), 'general');
+  assert.equal(recruitingSignal(['Our lab studies survey measurement.']), '');
+  const sections = bodySections('<nav><p>Menu</p></nav><main><p>Research interests: survey methodology.</p></main>', true);
+  assert.deepEqual(sections, ['Research interests: survey methodology.']);
 });

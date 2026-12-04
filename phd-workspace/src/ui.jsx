@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowUpRight, Check, CircleHelp, Clock3, SearchX, ShieldCheck } from 'lucide-react';
-import { greLabels, recruitingLabels, eligibleGRE } from './model.mjs';
+import { ArrowUpRight, Check, CircleHelp, Clock3, Hourglass, SearchX, ShieldCheck } from 'lucide-react';
+import { daysLeft, eligibleGRE, fitLabels, fitWeights, greLabels, recruitingLabels } from './model.mjs';
 
 export function SourceLink({ url, children }) {
   if (!url) return null;
@@ -58,4 +58,35 @@ export function CheckNote({ check, date }) {
   if (check?.status === 'review') return <div className="check-note caution"><CircleHelp size={14} />{check.message}</div>;
   if (check?.status === 'unreachable') return <div className="check-note caution"><Clock3 size={14} />{check.message}</div>;
   return <div className="check-note"><ShieldCheck size={14} />{check?.checkedAt ? `Source checked ${formatDate(check.checkedAt)}` : date ? `Reviewed ${formatDate(date)}` : 'Check official source'}</div>;
+}
+
+export function fitTone(score) {
+  return score >= 75 ? 'strong' : score >= 60 ? 'good' : score >= 45 ? 'fair' : 'weak';
+}
+
+export function FitBadge({ fit, compact = false }) {
+  if (!fit || !Number.isFinite(fit.score)) return null;
+  const label = fit.source === 'reviewed' ? 'Researched fit' : 'Estimated fit';
+  return <span className={`fit-badge ${fitTone(fit.score)}`} title={`${label}: ${fit.score} of 100`}>
+    <strong>{fit.score}</strong>{!compact && <span>fit</span>}
+  </span>;
+}
+
+export function FitBreakdown({ fit }) {
+  if (!fit?.ratings) return null;
+  return <div className="fit-bars" role="list" aria-label="Fit by rubric dimension">
+    {Object.entries(fitWeights).map(([key, weight]) => <div className="fit-bar" role="listitem" key={key}>
+      <span>{fitLabels[key]}<small>{weight}%</small></span>
+      <span className="bar-track" aria-hidden="true"><span style={{ width: `${(fit.ratings[key] / 5) * 100}%` }} /></span>
+      <strong>{fit.ratings[key].toFixed(1)}</strong>
+    </div>)}
+  </div>;
+}
+
+export function DeadlinePill({ deadline, closed }) {
+  const days = daysLeft(deadline);
+  if (closed) return <span className="status red"><span className="status-dot" />Deadline passed</span>;
+  if (days === null || days < 0 || days > 30) return null;
+  const tone = days <= 7 ? 'red' : days <= 14 ? 'amber' : 'neutral';
+  return <span className={`status ${tone}`}><Hourglass size={11} />{days === 0 ? 'Due today' : `Due in ${days} ${days === 1 ? 'day' : 'days'}`}</span>;
 }

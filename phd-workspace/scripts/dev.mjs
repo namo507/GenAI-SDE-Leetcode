@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
@@ -17,6 +18,23 @@ const { default: worker } = await import(bundle).catch(error => {
 });
 
 const watch = process.argv.includes('--watch');
+const workspace = new URL('../', import.meta.url);
+
+async function readOptionalJson(relative) {
+  try { return JSON.parse(await readFile(new URL(relative, workspace), 'utf8')); } catch { return null; }
+}
+
+/** Local-only data: the latest scraper output and private lab evidence, read from disk on every request. */
+async function localData(pathname) {
+  if (pathname === '/api/live') return readOptionalJson('data/live/live.json');
+  if (pathname === '/api/private') {
+    const evidence = await readOptionalJson('private/slack-evidence.json');
+    const insights = await readOptionalJson('private/slack-insights.json');
+    if (!evidence && !insights) return null;
+    return { evidence: Array.isArray(evidence) ? evidence : evidence?.evidence ?? [], insights: insights ?? evidence?.insights ?? null };
+  }
+  return undefined;
+}
 const snapshot = new Map();
 const env = watch ? {
   UPDATES: {
@@ -37,6 +55,13 @@ const server = createServer(async (incoming, outgoing) => {
   }
   try {
     const requestUrl = new URL(`http://${incoming.headers.host}${incoming.url ?? '/'}`);
+    const local = ['GET', 'HEAD'].includes(incoming.method) ? await localData(requestUrl.pathname) : undefined;
+    if (local !== undefined) {
+      const body = local === null ? JSON.stringify({ error: 'Not available in this workspace.' }) : JSON.stringify(local);
+      outgoing.writeHead(local === null ? 404 : 200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      outgoing.end(incoming.method === 'HEAD' ? undefined : body);
+      return;
+    }
     const request = new Request(requestUrl, {
       method: incoming.method,
       headers: incoming.headers,

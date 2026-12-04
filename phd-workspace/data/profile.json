@@ -1,46 +1,708 @@
 {
   "name": "Namit Shrivastava",
-  "headline": "Data Scientist II · Survey methodology, trustworthy AI, and health data science",
-  "summary": "Namit builds research data systems and studies how measurement, missingness, and model evaluation affect conclusions drawn from health and social data. His training in survey and data science at the University of Maryland and civil engineering at BITS Pilani informs his current developmental research work at the University of South Carolina.",
+  "headline": "Data Scientist II · Survey methodology, language models as measurement instruments, and trustworthy health data systems",
+  "summary": "Namit builds research data systems and studies how measurement, missingness, and model evaluation shape the conclusions drawn from health and social data. He is a Data Scientist II at the University of South Carolina’s Institute for Mind and Brain, holds an M.S. in Survey and Data Science from the University of Maryland’s Joint Program in Survey Methodology, and trained first as a civil engineer at BITS Pilani.",
+  "introduction": "I am a Data Scientist II at the University of South Carolina's Institute for Mind and Brain, where I work with the Early Social Development Lab, and I recently completed an M.S. in Survey and Data Science at the University of Maryland.",
+  "links": {
+    "portfolio": "https://namo507.github.io/",
+    "orcid": "https://orcid.org/0009-0005-7920-8350",
+    "github": "https://github.com/namo507"
+  },
   "themes": [
     {
       "id": "survey",
-      "label": "Survey measurement and missing data",
-      "description": "Survey design, instrument quality, applied sampling, item nonresponse, and the validity of statistical conclusions."
+      "label": "Survey measurement, data quality, and missing data",
+      "description": "Total survey error, sample design, questionnaire and burden trade-offs, item nonresponse, and imputation for valid inference."
     },
     {
       "id": "causal",
-      "label": "Applied statistics and causal inference",
-      "description": "Research design, experimental methods, geospatial epidemiology, heterogeneous data, and uncertainty."
+      "label": "Applied statistics, data integration, and uncertainty",
+      "description": "Combining designed and found data, multilevel and longitudinal models, small-area ideas, and honest uncertainty; causal inference at the coursework level."
     },
     {
       "id": "health",
-      "label": "Health data science and informatics",
-      "description": "Longitudinal and multimodal developmental data, behavioral measurement, population health, and research informatics."
+      "label": "Health and developmental research data science",
+      "description": "Longitudinal multimodal infant data, early autism screening research context, and population-health data such as broadband and COVID-19 incidence."
     },
     {
       "id": "responsible-ai",
-      "label": "Trustworthy machine learning",
-      "description": "Model evaluation, subgroup performance, privacy-preserving research, and language models for measurement."
+      "label": "Language models as measurement instruments",
+      "description": "Evaluating LLM and ML outputs against human benchmarks, measurement error of model-based instruments, prompt sensitivity, subgroup evaluation, and privacy-preserving methods."
     },
     {
       "id": "social",
-      "label": "Computational social science",
-      "description": "Public opinion, survey text, NLP, human-centered measurement, and social data."
+      "label": "Computational social science and public opinion",
+      "description": "Public opinion from social media and news text, text-as-data, and social applications of survey and NLP methods."
     },
     {
       "id": "data-systems",
-      "label": "Research data systems",
-      "description": "Data harmonization, metadata governance, reproducible pipelines, and researcher-facing workflows."
+      "label": "Trustworthy research data systems",
+      "description": "Reproducible pipelines, metadata governance, audit logging, de-identified data products, and researcher-facing tools."
     }
   ],
+  "skills": [
+    {
+      "name": "Survey sample design",
+      "category": "method"
+    },
+    {
+      "name": "Total survey error",
+      "category": "method"
+    },
+    {
+      "name": "Multiple imputation",
+      "category": "method"
+    },
+    {
+      "name": "Monte Carlo simulation",
+      "category": "method"
+    },
+    {
+      "name": "Questionnaire design",
+      "category": "method"
+    },
+    {
+      "name": "Data integration",
+      "category": "method"
+    },
+    {
+      "name": "Multilevel models",
+      "category": "method"
+    },
+    {
+      "name": "Longitudinal models",
+      "category": "method"
+    },
+    {
+      "name": "Spatial diagnostics",
+      "category": "method"
+    },
+    {
+      "name": "Model evaluation",
+      "category": "method"
+    },
+    {
+      "name": "Subgroup analysis",
+      "category": "method"
+    },
+    {
+      "name": "LLM evaluation",
+      "category": "method"
+    },
+    {
+      "name": "Text as data",
+      "category": "method"
+    },
+    {
+      "name": "Sentiment analysis",
+      "category": "method"
+    },
+    {
+      "name": "Statistical disclosure control",
+      "category": "method"
+    },
+    {
+      "name": "Synthetic data",
+      "category": "method"
+    },
+    {
+      "name": "Time-series forecasting",
+      "category": "method"
+    },
+    {
+      "name": "Conformal prediction",
+      "category": "method"
+    },
+    {
+      "name": "Deep learning",
+      "category": "method"
+    },
+    {
+      "name": "Computer vision",
+      "category": "method"
+    },
+    {
+      "name": "Fuzzy AHP and ISM",
+      "category": "method"
+    },
+    {
+      "name": "Experimental design",
+      "category": "method"
+    },
+    {
+      "name": "Python",
+      "category": "tool"
+    },
+    {
+      "name": "R",
+      "category": "tool"
+    },
+    {
+      "name": "SQL",
+      "category": "tool"
+    },
+    {
+      "name": "PyTorch",
+      "category": "tool"
+    },
+    {
+      "name": "scikit-learn",
+      "category": "tool"
+    },
+    {
+      "name": "Hugging Face Transformers",
+      "category": "tool"
+    },
+    {
+      "name": "TabPFN",
+      "category": "tool"
+    },
+    {
+      "name": "REDCap API",
+      "category": "tool"
+    },
+    {
+      "name": "Streamlit",
+      "category": "tool"
+    },
+    {
+      "name": "Parquet",
+      "category": "tool"
+    },
+    {
+      "name": "Docker and Kubernetes",
+      "category": "tool"
+    },
+    {
+      "name": "GitHub Actions",
+      "category": "tool"
+    },
+    {
+      "name": "Playwright",
+      "category": "tool"
+    },
+    {
+      "name": "CKAN",
+      "category": "tool"
+    },
+    {
+      "name": "FastAPI",
+      "category": "tool"
+    },
+    {
+      "name": "React and TypeScript",
+      "category": "tool"
+    },
+    {
+      "name": "Qualtrics",
+      "category": "tool"
+    },
+    {
+      "name": "Quarto",
+      "category": "tool"
+    },
+    {
+      "name": "Survey methodology",
+      "category": "domain"
+    },
+    {
+      "name": "Public opinion research",
+      "category": "domain"
+    },
+    {
+      "name": "Developmental health research",
+      "category": "domain"
+    },
+    {
+      "name": "Geospatial epidemiology",
+      "category": "domain"
+    },
+    {
+      "name": "Research data governance",
+      "category": "domain"
+    },
+    {
+      "name": "Data privacy and confidentiality",
+      "category": "domain"
+    }
+  ],
+  "narratives": {
+    "hooks": [
+      {
+        "text": "The data that social science and public health depend on are changing faster than the methods we use to judge them. Survey response rates keep falling and collection costs keep rising, while researchers reach for web traces, wearable sensors, and large language models without a principled way of asking the question survey methodologists have spent seventy years refining: how much can we trust this measurement?",
+        "themeIds": [
+          "survey",
+          "responsible-ai",
+          "social"
+        ],
+        "source": "SOP master"
+      },
+      {
+        "text": "Language models can annotate, code, and even simulate respondents, but their measurement properties have to be estimated, not assumed. When my collaborators and I compared sentiment from ten hosted language models with Reddit discussions and New York Times coverage of electric vehicles, the models were significantly more positive than either human source. They were not neutral instruments.",
+        "themeIds": [
+          "responsible-ai",
+          "survey",
+          "social"
+        ],
+        "evidenceId": "aapor-sentiment",
+        "source": "SOP master"
+      },
+      {
+        "text": "Data integration is where inference is won or lost. At the University of Michigan’s Institute for Social Research, aligning broadband, census, and public health records across 129,572 census tracts taught me that alignment choices, missingness models, and stratification decisions can carry more weight than any downstream estimator.",
+        "themeIds": [
+          "causal",
+          "survey",
+          "health"
+        ],
+        "evidenceId": "michigan-geospatial",
+        "source": "SOP master"
+      },
+      {
+        "text": "Behind every row in our longitudinal infant cohort is a family that showed up, month after month, so that researchers could learn something about early development. Building the platform that protects their data while keeping it usable for science has made one standard concrete for me: trust in a research system has to be earned rather than assumed.",
+        "themeIds": [
+          "health",
+          "data-systems"
+        ],
+        "evidenceId": "usc-developmental-data",
+        "source": "Personal statement"
+      },
+      {
+        "text": "I came to data science through concrete and steel. My bachelor’s degree at BITS Pilani was in civil engineering, and it gave me the habit I still work by: anything load-bearing should be inspected, tested, and signed off before people rely on it. I now apply that standard to data instead of bridges.",
+        "themeIds": [
+          "data-systems",
+          "survey"
+        ],
+        "source": "Personal statement"
+      }
+    ],
+    "researchQuestions": [
+      {
+        "text": "When is a language model a valid measurement instrument?",
+        "short": "language models as measurement instruments",
+        "approach": "Develop calibration and evaluation frameworks that compare model annotations and simulated responses against human response distributions, decompose the divergence into components analogous to measurement and representation error, and make prompt sensitivity estimable rather than anecdotal.",
+        "stakes": "Researchers already use language models to annotate, code, and simulate respondents, but their measurement properties have to be estimated, not assumed.",
+        "themeIds": [
+          "responsible-ai",
+          "survey",
+          "social"
+        ],
+        "source": "SOP master"
+      },
+      {
+        "text": "How should designed and organic data be combined?",
+        "short": "combining designed and organic data",
+        "approach": "Build on the data integration literature in survey statistics to fuse probability samples with sensor streams, administrative records, and web data while propagating uncertainty honestly, including small-area applications where auxiliary data carry most of the information.",
+        "stakes": "Health and social science already run on fused survey, sensor, and administrative data, and conclusions depend on alignment, missingness, and weighting decisions that are rarely reported.",
+        "themeIds": [
+          "survey",
+          "causal",
+          "health"
+        ],
+        "source": "SOP master"
+      },
+      {
+        "text": "How do we make research data pipelines trustworthy end to end?",
+        "short": "trustworthy research data pipelines",
+        "approach": "Study privacy-preserving computation, synthetic data with measurable utility and disclosure risk, and audit and reproducibility standards built into the workflow rather than bolted on afterward.",
+        "stakes": "Collaborators can only check and reuse results when privacy protection, provenance, and reproducibility are designed into the pipeline itself.",
+        "themeIds": [
+          "data-systems",
+          "responsible-ai",
+          "health"
+        ],
+        "source": "SOP master"
+      }
+    ],
+    "reflections": [
+      {
+        "evidenceId": "aapor-sentiment",
+        "text": "The models were not neutral instruments. They imposed their own error structure on the measurement, and no amount of scale would have revealed that without a designed comparison."
+      },
+      {
+        "evidenceId": "michigan-geospatial",
+        "text": "The experience taught me that data integration is where inference is won or lost. Alignment choices, missingness models, and stratification decisions carried more weight than any downstream estimator."
+      },
+      {
+        "evidenceId": "usc-developmental-data",
+        "text": "This role convinced me that the methods I want to study are not hypothetical. Health science already runs on fused survey, sensor, and administrative data, and the field needs people who can make that fusion trustworthy."
+      },
+      {
+        "evidenceId": "usc-developmental-ml",
+        "text": "A model that looks strong on average can still fail the children a study most needs to understand, so I now treat subgroup checks and honest intervals as part of the result rather than an appendix."
+      }
+    ],
+    "whyPhd": [
+      {
+        "text": "I do not see machine learning and measurement theory as separate fields. Every model I build now comes with the questions a methodologist would ask: what population does this represent, what errors does the instrument introduce, and how would I know? I want to spend my doctorate building that bridge.",
+        "source": "SOP master"
+      }
+    ],
+    "careerGoals": [
+      {
+        "text": "After the PhD I want a research career at the intersection of official statistics, academia, and industry research, building the measurement infrastructure that AI-era data collection needs. The federal statistical system, survey organizations, and health research consortia are all wrestling with the same question my work addresses: how to keep inference honest when the instruments are new.",
+        "source": "SOP master"
+      }
+    ],
+    "trajectory": [
+      {
+        "text": "My bachelor’s degree at BITS Pilani was in civil engineering, and for two years I studied structures, fluid mechanics, and construction planning. What pulled me sideways was a minor in data science and a simple observation: every discipline I touched was drowning in numbers it did not fully trust. Moving from India to the University of Maryland’s Joint Program in Survey Methodology was the largest bet I have made on myself, and it is where I learned to treat every dataset as the output of an instrument.",
+        "source": "Personal statement"
+      }
+    ],
+    "formative": [
+      {
+        "text": "The first time I saw what data work means for actual people was at the Indian Red Cross Society in Bangalore, where I worked as a web developer in the summer of 2022. I built a Drupal system for volunteer and donor records and localized the website into Hindi and Kannada, because the people the organization served did not fill out forms in English. That project taught me that inclusion is often an infrastructure decision. Who gets counted depends on what the system was built to accept.",
+        "source": "Personal statement"
+      }
+    ],
+    "community": [
+      {
+        "text": "I bring the perspective of someone who crossed disciplines, countries, and industries to get here, and who has been the person translating between statisticians, engineers, and domain scientists on every team I have joined. I intend to mentor students who arrive, as I did, from unconventional paths.",
+        "source": "Personal statement"
+      }
+    ]
+  },
+  "cv": {
+    "education": [
+      {
+        "degree": "M.S., Survey and Data Science (Data Science Track)",
+        "institution": "Joint Program in Survey Methodology, University of Maryland, College Park",
+        "dates": "Aug 2024 – May 2026",
+        "details": [
+          "Dean’s Fellowship, AY 2025–26",
+          "Coursework: Total Survey Error and Data Quality I–II; Applied Sampling; Analysis of Complex Sample Data; Experimental Design and Causal Inference; Statistical Modeling and Machine Learning I–II; Machine Learning for Social Science; Long-Context Language Models (CMSC848O)"
+        ]
+      },
+      {
+        "degree": "B.E. (Honours), Civil Engineering, Minor in Data Science",
+        "institution": "Birla Institute of Technology and Science (BITS), Pilani",
+        "dates": "Nov 2020 – Jul 2024",
+        "details": [
+          "Thesis: Air Pollution Abatement and Modeling"
+        ]
+      }
+    ],
+    "positions": [
+      {
+        "title": "Data Scientist II",
+        "org": "Institute for Mind and Brain, University of South Carolina (Early Social Development Lab), Columbia, SC",
+        "dates": "May 2026 – present",
+        "bullets": [
+          {
+            "text": "Build Python and R pipelines that integrate REDCap exports, ECG and interbeat-interval signals, temperature streams, behavioral coding, and clinical records into de-identified Parquet datasets with schema validation, quality checks, and audit logging for an NIH-funded longitudinal infant study.",
+            "themeIds": [
+              "data-systems",
+              "health"
+            ]
+          },
+          {
+            "text": "Model longitudinal biomarkers with multiple imputation, mixed-effects models, latent growth curves, and continuous-time Markov chains.",
+            "themeIds": [
+              "health",
+              "causal",
+              "survey"
+            ]
+          },
+          {
+            "text": "Benchmark early risk-stratification models, from scikit-learn pipelines to PyTorch CNN-LSTM and Transformer models, with AUROC, AUPRC, bootstrap confidence intervals, ablations, and subgroup sensitivity analyses.",
+            "themeIds": [
+              "responsible-ai",
+              "health"
+            ]
+          },
+          {
+            "text": "Built a read-only REDCap metadata workspace that compares instruments across studies, produces recruitment tables for NIH reporting, and keeps participant-level data out of every dashboard.",
+            "themeIds": [
+              "data-systems",
+              "survey"
+            ]
+          },
+          {
+            "text": "Built a React, TypeScript, and Python cohort analytics platform with a grounded local LLM assistant, deployed with Docker and Kubernetes.",
+            "themeIds": [
+              "data-systems",
+              "responsible-ai"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Graduate Research Assistant",
+        "org": "Social Data Science Center, University of Maryland",
+        "dates": "Jan – May 2026",
+        "bullets": [
+          {
+            "text": "Automated maintenance of a CKAN-based university data repository through its API: schema-checked bulk metadata updates, a topical catalog taxonomy, and release validation.",
+            "themeIds": [
+              "data-systems",
+              "social"
+            ]
+          },
+          {
+            "text": "Built scheduled GitHub Actions monitoring and Playwright checks of the repository’s public site.",
+            "themeIds": [
+              "data-systems"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Research Assistant",
+        "org": "Institute for Social Research, University of Michigan",
+        "dates": "May – Dec 2025",
+        "bullets": [
+          {
+            "text": "Built a reproducible pipeline integrating FCC broadband, American Community Survey, and CDC data across 129,572 census tracts in three rural-urban strata.",
+            "themeIds": [
+              "data-systems",
+              "health",
+              "survey"
+            ]
+          },
+          {
+            "text": "Fit stratified models of COVID-19 incidence that showed nonlinear rural broadband effects varying by urbanicity.",
+            "themeIds": [
+              "health",
+              "causal"
+            ]
+          },
+          {
+            "text": "Designed quality checks for spatial autocorrelation (Moran’s I), temporal coverage, and stratified missingness.",
+            "themeIds": [
+              "survey",
+              "causal"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teaching and Graduate Assistant",
+        "org": "Joint Program in Survey Methodology, University of Maryland",
+        "dates": "Feb 2025 – May 2026",
+        "bullets": [
+          {
+            "text": "Supported the 2026 launch of SURV 603 (Benchmarking AI Models Using Surveys) and SURV 605 (AI-Assisted Surveys): Qualtrics configuration, Canvas modules, syllabi, and accessibility reviews.",
+            "themeIds": [
+              "survey",
+              "responsible-ai"
+            ]
+          },
+          {
+            "text": "Maintained program course sites and Qualtrics registration workflows.",
+            "themeIds": [
+              "data-systems"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Machine Learning Engineer",
+        "org": "Legistify Services, Gurugram, India",
+        "dates": "Jan – Jun 2024",
+        "bullets": [
+          {
+            "text": "Built a FastAPI image-similarity service using perceptual hashing, SIFT features, and Faiss nearest-neighbor search over 2.4 million trademark images.",
+            "themeIds": [
+              "data-systems"
+            ]
+          },
+          {
+            "text": "Built phonetic trademark matching and bilingual English and Hindi OCR for legal filings.",
+            "themeIds": [
+              "data-systems",
+              "social"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Advanced Application Engineering Analyst (Cybersecurity)",
+        "org": "Accenture, Bangalore, India",
+        "dates": "Jun – Aug 2023",
+        "bullets": [
+          {
+            "text": "Wrote Python and KQL automation for incident-response log analysis in Azure Sentinel over more than ten million daily events.",
+            "themeIds": [
+              "data-systems"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Web Developer",
+        "org": "Indian Red Cross Society, Bangalore, India",
+        "dates": "May – Jul 2022",
+        "bullets": [
+          {
+            "text": "Built a Drupal system for volunteer and donor records and localized the website into Hindi and Kannada.",
+            "themeIds": [
+              "social",
+              "data-systems"
+            ]
+          }
+        ]
+      }
+    ],
+    "publications": [
+      {
+        "citation": "Shrivastava, N., & Srivastava, M. K. (2024). Achieving sustainability in supply chain during disruption times: Role of Industry 4.0. In Advances in Data-Driven Computing and Intelligent Systems (ADCIS 2023), Lecture Notes in Networks and Systems (pp. 239–250). Springer. https://doi.org/10.1007/978-981-99-9521-9_19"
+      },
+      {
+        "citation": "Shrivastava, N. (2026). Benchmarking in-context learning against chained equations: A simulation study on item nonresponse adjustment. Working paper, University of Maryland.",
+        "status": "Working paper"
+      }
+    ],
+    "presentations": [
+      {
+        "citation": "Chakravarty, S., & Shrivastava, N. (2025, May). Analyzing public perceptions and sentiments of EVs in the era of sustainable transformation. 80th Annual Conference of the American Association for Public Opinion Research, St. Louis, MO. [Confirm title against the AAPOR 2025 program.]"
+      }
+    ],
+    "projects": [
+      {
+        "title": "PSID crisis module question selection (team client project, 2026)",
+        "summary": "Helped build an NLP pipeline that ranked 52 candidate crisis-module questions from five historical instruments by utility and respondent burden for the Panel Study of Income Dynamics.",
+        "themeIds": [
+          "survey",
+          "social",
+          "responsible-ai"
+        ]
+      },
+      {
+        "title": "Detroit transportation security survey design (team course project, 2026)",
+        "summary": "Multistage area probability sample with PPS selection of tracts and block groups, 250 targeted completes per age domain, and self-weighting within domains.",
+        "themeIds": [
+          "survey",
+          "causal"
+        ]
+      },
+      {
+        "title": "CTtransit rider satisfaction survey proposal (course project, 2026)",
+        "summary": "Six-language, mixed-mode design targeting 9,000 completes across 10 service areas, with a field cost model.",
+        "themeIds": [
+          "survey",
+          "social"
+        ]
+      },
+      {
+        "title": "Human, machine-learning, and LLM text coding (2025)",
+        "summary": "Compared hand-coded stance labels on Reddit posts with supervised classifiers and language-model labels, using the human coding as the reference standard.",
+        "themeIds": [
+          "social",
+          "responsible-ai",
+          "survey"
+        ]
+      },
+      {
+        "title": "Player market value in European football (collaborative project, 2025)",
+        "summary": "Cross-classified multilevel models separating player-, club-, and league-level variation in market values.",
+        "themeIds": [
+          "causal",
+          "social"
+        ]
+      },
+      {
+        "title": "Cherry blossom peak-bloom prediction (team competition entry, 2026)",
+        "summary": "Blended trend and pooled nonlinear models with rolling-origin backtests and split-conformal prediction intervals.",
+        "themeIds": [
+          "causal"
+        ]
+      },
+      {
+        "title": "Premier League spending and forecasting (course project, 2025)",
+        "summary": "Compared random forest, ARIMA, Prophet, LSTM, and SVR models for long-horizon forecasts over 30 seasons.",
+        "themeIds": [
+          "causal"
+        ]
+      },
+      {
+        "title": "Office document redactor (2025)",
+        "summary": "TypeScript Word add-in that redacts emails, phone numbers, and Social Security numbers and records each change with Track Changes.",
+        "themeIds": [
+          "responsible-ai",
+          "data-systems"
+        ]
+      },
+      {
+        "title": "Air pollution abatement and modeling (undergraduate thesis, 2023)",
+        "summary": "Measured ambient particulate matter in Pilani and compared machine-learning forecasts with a Gaussian plume dispersion model across emission-reduction scenarios.",
+        "themeIds": [
+          "health",
+          "causal"
+        ]
+      },
+      {
+        "title": "LEXNet: explainable traffic classification (undergraduate research, 2023)",
+        "summary": "Lightweight convolutional network with prototype-based explanations for classifying internet traffic on resource-constrained routers.",
+        "themeIds": [
+          "responsible-ai"
+        ]
+      },
+      {
+        "title": "Road distress detection (undergraduate research, 2023)",
+        "summary": "ResNet-based multilabel classifiers for five categories of road-surface distress.",
+        "themeIds": [
+          "data-systems"
+        ]
+      }
+    ],
+    "teaching": [
+      "Teaching Assistant, SURV735 Data Privacy and Confidentiality (with Dr. Jörg Drechsler), University of Maryland, Spring 2025"
+    ],
+    "awards": [
+      "Dean’s Fellowship, Joint Program in Survey Methodology, University of Maryland, AY 2025–26"
+    ],
+    "service": [
+      "Executive Committee and Blood Donation Camp Core Team, National Service Scheme, BITS Pilani, 2022–2023",
+      "Peer Mentor, BITS Pilani Peer Mentorship Program, 2021–2023",
+      "Member, Terrapin Leadership Institute, University of Maryland, 2024–2025"
+    ],
+    "skills": {
+      "Survey and statistics": [
+        "Survey sample design (PPS, stratification)",
+        "Total survey error",
+        "Multiple imputation (MICE, Rubin’s rules)",
+        "Monte Carlo simulation",
+        "Multilevel and mixed-effects models",
+        "Latent growth curves",
+        "Spatial diagnostics (Moran’s I)",
+        "Questionnaire design",
+        "Statistical disclosure control",
+        "Conformal prediction"
+      ],
+      "Machine learning and language models": [
+        "Model evaluation (AUROC, AUPRC, bootstrap intervals, subgroup analysis)",
+        "PyTorch",
+        "scikit-learn",
+        "Hugging Face Transformers",
+        "LLM evaluation against human benchmarks",
+        "TabPFN",
+        "Text as data"
+      ],
+      "Research data systems": [
+        "Python",
+        "R (Quarto, R Markdown)",
+        "SQL",
+        "REDCap API",
+        "Parquet",
+        "Streamlit",
+        "Docker",
+        "Kubernetes",
+        "GitHub Actions",
+        "Playwright",
+        "CKAN",
+        "FastAPI",
+        "React and TypeScript",
+        "Qualtrics"
+      ]
+    }
+  },
   "evidence": [
     {
       "id": "usc-developmental-data",
-      "title": "Developmental research data science at USC",
+      "title": "Research data pipelines for a longitudinal infant study",
       "kind": "Experience",
-      "summary": "Data Scientist II at the University of South Carolina's Institute for Mind and Brain, working with the Early Social Development Lab.",
-      "details": "Developed reproducible Python and R data pipelines to align clinical research records with longitudinal biosignal and other study streams. Added schema validation and audit logging so researchers could trace integrated data back through the pipeline.",
+      "summary": "Data Scientist II at the University of South Carolina's Institute for Mind and Brain (May 2026 to present), working with the Early Social Development (ESD) Lab on an NIH-funded longitudinal infant cohort.",
+      "details": "The pipelines combine REDCap API exports, ECG and interbeat-interval signals, temperature streams, behavioral coding, and clinical records. I also built ECG preprocessing, heart-rate variability and respiratory sinus arrhythmia extraction, and behavior-physiology synchronization workflows.",
       "themeIds": [
         "health",
         "data-systems",
@@ -48,14 +710,15 @@
       ],
       "sourceUrl": "https://namo507.github.io/cv/",
       "year": 2026,
-      "applicationLine": "At the University of South Carolina, I built Python and R pipelines that aligned clinical research records with longitudinal study streams. Schema checks and audit logs let our collaborators trace how records had been processed."
+      "applicationLine": "At the University of South Carolina's Institute for Mind and Brain, I built Python and R pipelines that integrate REDCap exports, ECG and temperature signals, behavioral coding, and clinical records into de-identified datasets with schema validation and audit logging.",
+      "phrase": "my research data pipelines at the Early Social Development Lab"
     },
     {
       "id": "usc-developmental-ml",
-      "title": "Multimodal machine learning for developmental research",
+      "title": "Longitudinal biomarker modeling and model evaluation for developmental research",
       "kind": "Experience",
-      "summary": "Developed and evaluated sequence-modeling approaches for multimodal developmental data at USC.",
-      "details": "Compared CNN-LSTM and transformer approaches and evaluated performance with ablations, subgroup checks, precision-recall and ROC metrics, and bootstrap intervals.",
+      "summary": "At USC, modeled longitudinal multimodal infant data and benchmarked machine-learning and deep-learning models for early risk stratification.",
+      "details": "Longitudinal biomarker work used multiple imputation, mixed-effects models, latent growth curves, and continuous-time Markov chains. Evaluation combined stratified cross-validation, recursive feature elimination, permutation importance, and ablation studies.",
       "themeIds": [
         "health",
         "responsible-ai",
@@ -63,14 +726,31 @@
       ],
       "sourceUrl": "https://namo507.github.io/cv/",
       "year": 2026,
-      "applicationLine": "I compared CNN-LSTM and transformer models and used ablations, subgroup checks, and bootstrap intervals to examine how performance changed across conditions."
+      "applicationLine": "For a longitudinal infant study, I benchmarked early risk-stratification models, from scikit-learn pipelines to PyTorch CNN-LSTM and Transformer models, using AUROC, AUPRC, bootstrap confidence intervals, ablations, and subgroup sensitivity analyses.",
+      "phrase": "my evaluation of multimodal sequence models for developmental data"
+    },
+    {
+      "id": "usc-cohort-analytics-platform",
+      "title": "Cohort analytics platform with a grounded local LLM assistant",
+      "kind": "Project",
+      "summary": "Built a React, TypeScript, and Python analytics platform for the infant cohort with a grounded local LLM assistant.",
+      "details": "The platform tracks cohort indicators, enrollment trends, visit completion, attrition funnels, geospatial profiles, and model leaderboards. It is containerized with Docker and deployed with Kubernetes and Helm.",
+      "themeIds": [
+        "data-systems",
+        "health",
+        "responsible-ai"
+      ],
+      "sourceUrl": "https://namo507.github.io/cv/",
+      "year": 2026,
+      "applicationLine": "I built a React, TypeScript, and Python analytics platform for the cohort, with a grounded local LLM assistant, that tracks enrollment, visit completion, attrition, and model results and is deployed with Docker and Kubernetes.",
+      "phrase": "the cohort analytics platform I built for the lab"
     },
     {
       "id": "usc-metadata-governance",
-      "title": "Research metadata governance dashboard",
+      "title": "Read-only REDCap metadata and reporting workspace for the ESD Lab",
       "kind": "Project",
-      "summary": "Built a read-only REDCap metadata dashboard for the Early Social Development Lab.",
-      "details": "Created a researcher-facing workflow for inspecting study instrument metadata and tracking changes across projects. The public code repository documents the metadata monitoring tool.",
+      "summary": "Public repository of read-only REDCap tooling for the Early Social Development Lab: a cross-study metadata dashboard plus reporting and analysis projects.",
+      "details": "Every REDCap call is a read-only PyCap export. A Streamlit dashboard compares completion and instruments across studies, and the workspace adds visit-volume forecasting with backtests, shared modules with unit tests, and counts-only rendering so participant rows never reach a chart.",
       "themeIds": [
         "data-systems",
         "survey",
@@ -78,28 +758,30 @@
       ],
       "sourceUrl": "https://github.com/namo507/esd-redcap-metadata-watcher",
       "year": 2026,
-      "applicationLine": "I built a workflow that lets researchers inspect and compare study instrument metadata as it changes across projects."
+      "applicationLine": "I built a read-only REDCap workspace for my lab that compares study instruments and metadata across projects, produces recruitment tables for NIH reporting, and keeps participant-level data out of every dashboard.",
+      "phrase": "the metadata governance dashboard I built for the lab"
     },
     {
       "id": "umd-ckan",
-      "title": "Open data catalog automation at Maryland",
+      "title": "Data repository automation at Maryland's Social Data Science Center",
       "kind": "Experience",
-      "summary": "Automated metadata maintenance and organized an open data catalog at the University of Maryland's Social Data Science Center.",
-      "details": "Used Python and the CKAN API to perform schema-checked bulk updates and replaced a flat catalog taxonomy with topical groups. The work connected data stewardship with discoverability for researchers.",
+      "summary": "Graduate Research Assistant, Social Data Science Center, University of Maryland (Jan to May 2026), automating maintenance and quality checks for the BSOS CKAN data repository.",
+      "details": "The work combined Python automation against the CKAN API, Playwright checks of the public site, and scheduled GitHub Actions monitoring with self-healing restarts.",
       "themeIds": [
         "data-systems",
         "social"
       ],
       "sourceUrl": "https://namo507.github.io/cv/",
       "year": 2026,
-      "applicationLine": "At Maryland, I used Python and the CKAN API to make schema-checked catalog updates and organized research datasets into topical groups so they were easier to find."
+      "applicationLine": "At Maryland's Social Data Science Center, I automated maintenance of a CKAN-based university data repository, including schema-checked bulk metadata updates, a topical catalog taxonomy, release validation, and scheduled monitoring of the public site.",
+      "phrase": "my open data catalog work at Maryland's Social Data Science Center"
     },
     {
       "id": "michigan-geospatial",
-      "title": "Geospatial epidemiology at Michigan",
+      "title": "Census-tract data integration for geospatial epidemiology (Michigan ISR)",
       "kind": "Experience",
-      "summary": "Integrated broadband and social determinant measures for a geospatial epidemiology project at Michigan's Institute for Social Research.",
-      "details": "Standardized tract-level sources into a reproducible analytic dataset, assessed missingness and temporal completeness, and accounted for variation across rural and urban settings.",
+      "summary": "Research Assistant, Institute for Social Research, University of Michigan (May to Dec 2025), with the Social, Behavioral, and Economic COVID Coordinating Center.",
+      "details": "Quality checks covered Moran’s I spatial autocorrelation, temporal coverage, and missingness by rural-urban stratum. Stratified models of COVID-19 incidence showed broadband effects that varied by urbanicity.",
       "themeIds": [
         "health",
         "causal",
@@ -108,89 +790,31 @@
       ],
       "sourceUrl": "https://namo507.github.io/cv/",
       "year": 2025,
-      "applicationLine": "In a University of Michigan project, I combined census-tract data into a reproducible dataset and examined how missingness and temporal coverage differed across rural and urban settings."
-    },
-    {
-      "id": "umd-survey-ms",
-      "title": "M.S. in Survey and Data Science",
-      "kind": "Education",
-      "summary": "Completed the M.S. in Survey and Data Science at the University of Maryland, College Park.",
-      "details": "The data science track covered statistical modeling, machine learning for social science, experimental design and causal inference, sampling, and total survey error. Received a Dean's Fellowship for 2025–26.",
-      "themeIds": [
-        "survey",
-        "causal",
-        "social"
-      ],
-      "sourceUrl": "https://namo507.github.io/cv/",
-      "year": 2026,
-      "applicationLine": "My graduate training at the University of Maryland covered sampling, total survey error, statistical modeling, and experimental design. It gave me a vocabulary for investigating how collection and measurement decisions shape an analysis."
-    },
-    {
-      "id": "bits-engineering",
-      "title": "Civil engineering and data science at BITS Pilani",
-      "kind": "Education",
-      "summary": "Completed a B.E. (Honours) in Civil Engineering with a minor in Data Science at BITS Pilani.",
-      "details": "Combined engineering training with coursework in applied statistics, data mining, machine learning, probability, and visualization.",
-      "themeIds": [
-        "causal",
-        "data-systems",
-        "responsible-ai"
-      ],
-      "sourceUrl": "https://www.esdlabsc.com/our-team",
-      "year": 2024,
-      "applicationLine": "My engineering training at BITS Pilani combined applied statistics, probability, data mining, and machine learning with a civil engineering curriculum."
+      "applicationLine": "As a research assistant at Michigan's Institute for Social Research, I integrated FCC broadband, American Community Survey, and CDC data across 129,572 census tracts and diagnosed missingness and spatial clustering across rural and urban strata.",
+      "phrase": "my geospatial epidemiology work at Michigan's Institute for Social Research"
     },
     {
       "id": "nonresponse-simulation",
-      "title": "In-context learning for survey item nonresponse",
+      "title": "Benchmarking In-Context Learning against Chained Equations: A Simulation Study on Item Nonresponse Adjustment",
       "kind": "Working paper",
-      "summary": "Designed a simulation study benchmarking in-context learning against chained equations for item nonresponse adjustment.",
-      "details": "The comparison places an LLM-based approach alongside a standard statistical imputation method. The public ORCID record identifies the study as a working paper.",
+      "summary": "Working paper (University of Maryland, 2026) benchmarking chained-equation imputation against TabPFN-based in-context learning for item nonresponse.",
+      "details": "The Monte Carlo design spans 24 MCAR and MAR conditions with up to 30 percent missingness, framed through total survey error, and compares MICE with predictive mean matching, LASSO, and random forests against in-context learning.",
       "themeIds": [
         "survey",
         "causal",
         "responsible-ai"
       ],
-      "sourceUrl": "https://orcid.org/0009-0005-7920-8350",
+      "sourceUrl": "https://namo507.github.io/portfolio/portfolio-18-imputation-benchmarking/",
       "year": 2026,
-      "applicationLine": "In a working paper on item nonresponse, I compared a language-model approach with a statistical imputation method in a simulation. The comparison gave me a way to study the consequences of choosing one approach over another."
-    },
-    {
-      "id": "psid-question-selection",
-      "title": "Survey question selection for the PSID crisis module",
-      "kind": "Research output",
-      "summary": "Explored NLP methods for balancing the utility of survey questions with respondent burden.",
-      "details": "The project addressed question selection for the Panel Study of Income Dynamics Generic Crisis Module. It connects language-model methods with practical decisions about survey instrument design.",
-      "themeIds": [
-        "survey",
-        "social",
-        "responsible-ai"
-      ],
-      "sourceUrl": "https://orcid.org/0009-0005-7920-8350",
-      "year": 2026,
-      "applicationLine": "In work on the Panel Study of Income Dynamics Generic Crisis Module, I studied question selection and its consequences for survey design."
-    },
-    {
-      "id": "detroit-sampling",
-      "title": "Detroit transportation survey design",
-      "kind": "Working paper",
-      "summary": "Designed a multistage area probability sample for the Detroit Transportation Security Survey.",
-      "details": "Used a stratified cluster design to weigh precision against collection cost and account for constraints in the sampling frame.",
-      "themeIds": [
-        "survey",
-        "causal",
-        "social"
-      ],
-      "sourceUrl": "https://orcid.org/0009-0005-7920-8350",
-      "year": 2026,
-      "applicationLine": "In a Detroit-area sampling project, I used a stratified cluster design to balance precision, collection costs, and constraints in the sampling frame."
+      "applicationLine": "In a working paper, I ran a Monte Carlo study comparing chained-equation imputation with TabPFN-based in-context learning for item nonresponse, and found that skipping Rubin's combining rules degraded confidence-interval validity.",
+      "phrase": "my working paper on in-context learning for survey item nonresponse"
     },
     {
       "id": "aapor-sentiment",
-      "title": "Electric vehicle sentiment at AAPOR",
+      "title": "Analyzing Public Perceptions and Sentiments of EVs in the Era of Sustainable Transformation (AAPOR 2025)",
       "kind": "Conference presentation",
-      "summary": "Co-authored research on public sentiment toward electric vehicles for the 80th Annual AAPOR Conference.",
-      "details": "Built a transformer-based analysis of social media text and compared language-model outputs with public discourse to study differences in measured sentiment.",
+      "summary": "Co-authored with Sagnik Chakravarty (first author) and presented at the 80th Annual AAPOR Conference, St. Louis, MO, May 2025.",
+      "details": "The study scored Reddit comments and New York Times articles with a DistilBERT sentiment model and compared them with responses from ten language models, with and without Reddit-user and newspaper-reader personas. The model responses were significantly more positive than both human sources, while the two human sources did not differ significantly from each other.",
       "themeIds": [
         "social",
         "responsible-ai",
@@ -198,51 +822,364 @@
       ],
       "sourceUrl": "https://aapor.confex.com/aapor/2025/meetingapp.cgi/Paper/3714",
       "year": 2025,
-      "applicationLine": "For an AAPOR presentation, I used transformer-based text analysis to compare sentiment in social media with language-model outputs and examine what the two sources measured differently."
-    },
-    {
-      "id": "privacy-instruction",
-      "title": "Graduate teaching in data privacy and confidentiality",
-      "kind": "Teaching",
-      "summary": "Supported graduate instruction in data privacy and confidentiality in Maryland's Joint Program in Survey Methodology.",
-      "details": "Instruction covered statistical disclosure control, differential privacy, synthetic data, and methods for handling confidential research data.",
-      "themeIds": [
-        "responsible-ai",
-        "survey",
-        "data-systems"
-      ],
-      "sourceUrl": "https://namo507.github.io/teaching/",
-      "year": 2025,
-      "applicationLine": "In teaching statistical disclosure control, I covered differential privacy, synthetic data, and methods for handling confidential research data."
+      "applicationLine": "With Sagnik Chakravarty, I presented work at the 80th AAPOR Annual Conference comparing electric-vehicle sentiment in Reddit discussions, New York Times coverage, and ten Groq-hosted language models, whose responses were significantly more positive than either human source.",
+      "phrase": "my AAPOR study of electric vehicle sentiment"
     },
     {
       "id": "springer-supply-chain",
-      "title": "Industry 4.0 and sustainable supply chains",
+      "title": "Achieving Sustainability in Supply Chain During Disruption Times: Role of Industry 4.0",
       "kind": "Publication",
-      "summary": "Co-authored a Springer proceedings chapter on green supply-chain practices during disruption.",
-      "details": "Used a qualitative expert survey, fuzzy analytic hierarchy process, and interpretive structural modeling to study links between Industry 4.0 technologies and greener practices in the automotive sector.",
+      "summary": "Published proceedings chapter: Shrivastava, N., & Srivastava, M. K. (2024), in Advances in Data-Driven Computing and Intelligent Systems (ADCIS 2023), Lecture Notes in Networks and Systems, Springer, pp. 239-250.",
+      "details": "The study combined fuzzy-set AHP with interpretive structural modeling and MICMAC analysis of expert judgments. Government regulation and top-management commitment emerged as key drivers, with IoT, big data analytics, and cloud computing as linkage factors.",
       "themeIds": [
         "survey",
-        "social",
-        "causal"
+        "social"
       ],
       "sourceUrl": "https://doi.org/10.1007/978-981-99-9521-9_19",
       "year": 2024,
-      "applicationLine": "In a published study of automotive supply chains, I worked with expert survey responses and structured decision methods to examine links between Industry 4.0 technologies and sustainability practices."
+      "applicationLine": "My first peer-reviewed publication, a first-authored Springer proceedings chapter, used fuzzy AHP and interpretive structural modeling of expert judgments to link Industry 4.0 technologies with green supply-chain practices in India's automotive sector.",
+      "phrase": "my published study of sustainable supply chains"
+    },
+    {
+      "id": "psid-question-selection",
+      "title": "PSID Generic Crisis Module: NLP utility-burden optimization for survey question selection",
+      "kind": "Project",
+      "summary": "Team client project (April 2026) for the Panel Study of Income Dynamics that ranked candidate crisis-module questions by utility and respondent burden.",
+      "details": "The pipeline mapped weighted keywords to construct families, scored candidate questions on TF-IDF distinctiveness and respondent burden, and produced a modular questionnaire, codebook, and report for the client.",
+      "themeIds": [
+        "survey",
+        "social",
+        "responsible-ai"
+      ],
+      "sourceUrl": "https://github.com/namo507/Team-PSID",
+      "year": 2026,
+      "applicationLine": "In a team project for the Panel Study of Income Dynamics, I helped build an NLP scoring pipeline that ranked 52 candidate crisis-module questions by utility and respondent burden to shorten the module.",
+      "phrase": "our team’s survey question selection work for the PSID"
+    },
+    {
+      "id": "detroit-sampling",
+      "title": "Multi-Stage Area Probability Sample Design for the Detroit Transportation Security Survey",
+      "kind": "Project",
+      "summary": "Team final project for SURV 745 (2026): a multistage area probability sample design for a Detroit transportation security survey.",
+      "details": "The design used a composite measure of size for systematic PPS selection of 40 tracts and one block group per tract, with roughly equal interviewer workloads and an anticipated design effect near 1.5.",
+      "themeIds": [
+        "survey",
+        "causal",
+        "social"
+      ],
+      "sourceUrl": "https://github.com/namo507/SURV-745_Team-Neyman",
+      "year": 2026,
+      "applicationLine": "In a team sampling project, I helped design a multistage area probability sample for a Detroit transportation survey, with PPS selection of tracts and block groups, 250 targeted completes per age group, and self-weighting within groups.",
+      "phrase": "our team’s sample design for a Detroit transportation survey"
+    },
+    {
+      "id": "cttransit-rfp",
+      "title": "State of Connecticut DOT: CTtransit Fixed-Route Bus System rider satisfaction survey (RFP response)",
+      "kind": "Project",
+      "summary": "Course project (2026): a proposal-style survey design for a Connecticut DOT rider satisfaction study of the CTtransit bus system.",
+      "details": "The proposal covered 183 routes in 10 service areas over three field waves, with six-language paper, tablet, and QR-code instruments and a per-complete cost model.",
+      "themeIds": [
+        "survey",
+        "social"
+      ],
+      "sourceUrl": "https://namo507.github.io/portfolio/portfolio-20-cttransit-rfp/",
+      "year": 2026,
+      "applicationLine": "I prepared a proposal-style design for a Connecticut DOT rider satisfaction survey of the CTtransit bus system: a six-language, mixed-mode design targeting 9,000 completes across 10 service areas, with a cost model.",
+      "phrase": "my survey design proposal for Connecticut’s CTtransit riders"
+    },
+    {
+      "id": "reddit-stance-classification",
+      "title": "Reddit text analysis: manual coding vs. machine learning vs. LLM classification",
+      "kind": "Project",
+      "summary": "Public repository comparing hand-coded stance labels with supervised ML and LLM classification of Reddit posts.",
+      "details": "The project collected posts through the Reddit API and built a supervised text-classification pipeline in R Markdown, with hand-coded labels as ground truth.",
+      "themeIds": [
+        "social",
+        "responsible-ai",
+        "survey"
+      ],
+      "sourceUrl": "https://github.com/namo507/Reddit-Text-Analysis-ML",
+      "year": 2025,
+      "applicationLine": "In a Reddit text-analysis project, I compared hand-coded stance labels with supervised machine-learning classifiers and large language model labels, treating the human coding as the reference standard.",
+      "phrase": "my comparison of human, machine-learning, and language-model text coding"
     },
     {
       "id": "football-multilevel",
-      "title": "Multilevel modeling of football player market values",
+      "title": "Player market value in elite European football: a multilevel approach (Moneyball_FC)",
       "kind": "Project",
-      "summary": "Collaborated on an R analysis of professional football market values in a multilevel framework.",
-      "details": "Examined player, club, and league sources of variation in a cross-classified data setting. The public repository links to the team's analysis.",
+      "summary": "Graduate research project at Maryland (Sep to Dec 2025) modeling player market values with multilevel models.",
+      "details": "The models used lme4 in R to separate player-, club-, and league-level variance across player-season observations.",
       "themeIds": [
         "causal",
         "social"
       ],
       "sourceUrl": "https://github.com/namo507/Project_Moneyball_FC",
       "year": 2025,
-      "applicationLine": "In a public multilevel modeling project, I examined variation at the player, club, and league levels in a cross-classified dataset."
+      "applicationLine": "In a collaborative graduate project, I developed cross-classified multilevel models separating player-, club-, and league-level variation in the market values of elite European football players.",
+      "phrase": "our multilevel modeling project on player market values"
+    },
+    {
+      "id": "epl-forecasting",
+      "title": "English Premier League spending analysis and 20-year forecasting",
+      "kind": "Project",
+      "summary": "Sports analytics course project at Maryland (Jan to Apr 2025).",
+      "details": "The dataset combined 30 seasons (1992 to 2021) into club-season records linking spending to league position.",
+      "themeIds": [
+        "causal"
+      ],
+      "sourceUrl": "https://namo507.github.io/files/namit-shrivastava-cv.pdf",
+      "year": 2025,
+      "applicationLine": "In a sports analytics course project, I combined 30 Premier League seasons into one dataset and compared random forest, ARIMA, Prophet, LSTM, and SVR models for long-horizon forecasting.",
+      "phrase": "my long-horizon sports forecasting project"
+    },
+    {
+      "id": "gmu-cherry-blossom",
+      "title": "2026 GMU Cherry Blossom Peak Bloom Prediction competition (Team 5103)",
+      "kind": "Project",
+      "summary": "Team entry predicting 2026 peak bloom dates at five sites.",
+      "details": "An independent Python pipeline served as a cross-language check on the R ensemble.",
+      "themeIds": [
+        "causal"
+      ],
+      "sourceUrl": "https://github.com/namo507/peak-bloom-prediction_5103-Team",
+      "year": 2026,
+      "applicationLine": "On a team entry to George Mason University's 2026 cherry blossom peak-bloom prediction competition, we blended trend and pooled nonlinear models using rolling-origin backtests and reported split-conformal prediction intervals.",
+      "phrase": "our team’s peak-bloom forecasting entry"
+    },
+    {
+      "id": "office-doc-redactor",
+      "title": "Office Document Redactor (McCarren Applied AI Challenge)",
+      "kind": "Project",
+      "summary": "TypeScript Word add-in that redacts sensitive identifiers and records the changes.",
+      "details": "Built with Office.js and pattern matching, it adds a confidentiality header and enables Track Changes so every redaction is reviewable.",
+      "themeIds": [
+        "responsible-ai",
+        "data-systems"
+      ],
+      "sourceUrl": "https://github.com/namo507/office-doc-redactor",
+      "year": 2025,
+      "applicationLine": "For the McCarren Applied AI Challenge, I built a Word add-in in TypeScript that redacts emails, phone numbers, and Social Security numbers and logs each change with Track Changes.",
+      "phrase": "the document redaction tool I built"
+    },
+    {
+      "id": "legistify-ml",
+      "title": "Machine Learning Engineer, Legistify Services (Gurugram)",
+      "kind": "Experience",
+      "summary": "Machine Learning Engineer, Legistify Services Pvt. Ltd., Jan to Jun 2024 (ORCID: Intellectual Property Rights team).",
+      "details": "I also used Azure document analysis for bilingual English and Hindi OCR of legal filings and stress-tested the REST APIs.",
+      "themeIds": [
+        "data-systems"
+      ],
+      "sourceUrl": "https://namo507.github.io/cv/",
+      "year": 2024,
+      "applicationLine": "As a machine learning engineer at Legistify, I built a FastAPI image-similarity service using SIFT features and Faiss nearest-neighbor search over 2.4 million images, plus phonetic matching to screen new trademark filings.",
+      "phrase": "my machine learning engineering at Legistify"
+    },
+    {
+      "id": "accenture-security",
+      "title": "Advanced Application Engineering Analyst, Accenture (cybersecurity)",
+      "kind": "Experience",
+      "summary": "Advanced Application Engineering Analyst, Accenture, Bangalore, Jun to Aug 2023 (ORCID: Cybersecurity).",
+      "details": "The role also covered threat-intelligence monitoring with MITRE ATT&CK and penetration testing with Burp Suite, Nmap, and Metasploit.",
+      "themeIds": [
+        "data-systems"
+      ],
+      "sourceUrl": "https://namo507.github.io/cv/",
+      "year": 2023,
+      "applicationLine": "In a 2023 cybersecurity role at Accenture, I wrote Python and KQL automation for log analysis and incident response in Azure Sentinel over more than ten million daily events.",
+      "phrase": "my security log automation at Accenture"
+    },
+    {
+      "id": "ircs-web",
+      "title": "Web Developer, Indian Red Cross Society (Bangalore)",
+      "kind": "Experience",
+      "summary": "Web Developer, Indian Red Cross Society, Bangalore, May to Jul 2022.",
+      "details": "The system reduced manual data entry for volunteer and donor records and made the website usable in regional languages.",
+      "themeIds": [
+        "data-systems",
+        "social"
+      ],
+      "sourceUrl": "https://github.com/namo507/Website-Development-IRCS",
+      "year": 2022,
+      "applicationLine": "At the Indian Red Cross Society in Bangalore, I built a Drupal system for volunteer and donor records and localized the website into Hindi and Kannada.",
+      "phrase": "my web work for the Indian Red Cross Society"
+    },
+    {
+      "id": "bits-air-pollution-thesis",
+      "title": "Air Pollution Abatement and Modeling (undergraduate thesis)",
+      "kind": "Research",
+      "summary": "Undergraduate thesis at BITS Pilani (2023) on ambient air quality monitoring and pollution dispersion modeling.",
+      "details": "Monitoring used respirable dust samplers, and the analysis compared regression, decision-tree, and random-forest forecasts with a Gaussian plume model across four emission-reduction scenarios.",
+      "themeIds": [
+        "health",
+        "causal"
+      ],
+      "sourceUrl": "https://namo507.github.io/files/namit-shrivastava-cv.pdf",
+      "year": 2023,
+      "applicationLine": "For my undergraduate thesis at BITS Pilani, I measured ambient particulate matter in Pilani and compared machine-learning forecasts with a Gaussian plume dispersion model to evaluate emission-reduction scenarios.",
+      "phrase": "my undergraduate thesis on air pollution modeling"
+    },
+    {
+      "id": "bits-lexnet",
+      "title": "LEXNet: Lightweight Explainable CNNs for Internet Traffic Classification",
+      "kind": "Research",
+      "summary": "Undergraduate research project at BITS Pilani (2023) on lightweight, explainable neural networks for internet traffic classification.",
+      "details": "The network pairs a compact convolutional backbone with prototype-based explanations so operators can see why a flow was classified.",
+      "themeIds": [
+        "responsible-ai"
+      ],
+      "sourceUrl": "https://namo507.github.io/files/namit-shrivastava-cv.pdf",
+      "year": 2023,
+      "applicationLine": "As an undergraduate, I worked on LEXNet, a lightweight convolutional network with prototype-based explanations for classifying internet traffic on resource-constrained routers.",
+      "phrase": "my undergraduate work on explainable traffic classification"
+    },
+    {
+      "id": "bits-road-distress-cnn",
+      "title": "Applications of ML/IoT in concrete technology and structural health monitoring",
+      "kind": "Research",
+      "summary": "Undergraduate research project at BITS Pilani (2023) on machine learning for concrete technology and structural health monitoring.",
+      "details": "Data augmentation expanded the labeled distress instances used to train the ResNet50 and ResNet101 models.",
+      "themeIds": [
+        "data-systems"
+      ],
+      "sourceUrl": "https://namo507.github.io/files/namit-shrivastava-cv.pdf",
+      "year": 2023,
+      "applicationLine": "In undergraduate research on machine learning for structural health monitoring, I trained ResNet-based multilabel classifiers to detect five categories of road-surface distress.",
+      "phrase": "my undergraduate work on road distress detection"
+    },
+    {
+      "id": "umd-survey-ms",
+      "title": "M.S. in Survey and Data Science, University of Maryland (JPSM)",
+      "kind": "Education",
+      "summary": "M.S., Survey & Data Science (Data Science Track), Joint Program in Survey Methodology, University of Maryland, College Park, Aug 2024 to May 2026.",
+      "details": "Coursework included Total Survey Error and Data Quality I and II, Applied Sampling, Analysis of Complex Sample Data, Experimental Design and Causal Inference, Statistical Modeling and Machine Learning I and II, Machine Learning for Social Science, and a computer science seminar on long-context language models.",
+      "themeIds": [
+        "survey",
+        "causal",
+        "social",
+        "responsible-ai"
+      ],
+      "sourceUrl": "https://orcid.org/0009-0005-7920-8350",
+      "year": 2026,
+      "applicationLine": "My M.S. in Survey and Data Science at Maryland's Joint Program in Survey Methodology combined total survey error, applied sampling, complex-sample analysis, and experimental design with machine learning and a graduate seminar on long-context language models.",
+      "phrase": "my graduate training in survey and data science"
+    },
+    {
+      "id": "bits-engineering",
+      "title": "B.E. (Honours) in Civil Engineering, minor in Data Science, BITS Pilani",
+      "kind": "Education",
+      "summary": "B.E. (Honours), Civil Engineering with a Data Science minor, Birla Institute of Technology and Science, Pilani, Nov 2020 to Jul 2024.",
+      "details": "Coursework paired structures, fluid mechanics, and construction planning with probability and statistics, applied statistical methods, data mining, data visualization, and machine learning.",
+      "themeIds": [
+        "causal",
+        "data-systems"
+      ],
+      "sourceUrl": "https://namo507.github.io/cv/",
+      "year": 2024,
+      "applicationLine": "At BITS Pilani I earned a B.E. (Honours) in Civil Engineering with a minor in Data Science, pairing structures and fluid mechanics with probability, applied statistics, data mining, and machine learning.",
+      "phrase": "my engineering training at BITS Pilani"
+    },
+    {
+      "id": "deans-fellowship",
+      "title": "JPSM Dean's Fellowship, AY 2025-26",
+      "kind": "Award",
+      "summary": "Dean's Fellowship Award for academic year 2025-26 in the University of Maryland's Joint Program in Survey Methodology.",
+      "details": "Awarded by the Joint Program in Survey Methodology for the 2025-26 academic year.",
+      "themeIds": [
+        "survey"
+      ],
+      "sourceUrl": "https://namo507.github.io/cv/",
+      "year": 2025,
+      "applicationLine": "Maryland's Joint Program in Survey Methodology awarded me its Dean's Fellowship for the 2025-26 academic year.",
+      "phrase": "my JPSM Dean’s Fellowship"
+    },
+    {
+      "id": "privacy-instruction",
+      "title": "Teaching assistant, SURV735 Data Privacy and Confidentiality",
+      "kind": "Teaching",
+      "summary": "Teaching assistant for SURV735 (Spring 2025) under Dr. Jörg Drechsler (Institute for Employment Research), supporting 23 graduate students.",
+      "details": "Assignments covered disclosure risk measurement, masking and suppression, and synthetic data generation, with rubrics and commented R solutions.",
+      "themeIds": [
+        "responsible-ai",
+        "survey",
+        "data-systems"
+      ],
+      "sourceUrl": "https://namo507.github.io/teaching/2025-surv735-privacy",
+      "year": 2025,
+      "applicationLine": "As teaching assistant for SURV735, Data Privacy and Confidentiality, with Dr. Jörg Drechsler, I supported 23 graduate students through assignments on disclosure risk, data masking, and synthetic data.",
+      "phrase": "my teaching in data privacy and confidentiality"
+    },
+    {
+      "id": "jpsm-course-support",
+      "title": "Graduate assistant for JPSM courses, including two new AI-and-surveys courses",
+      "kind": "Teaching",
+      "summary": "Teaching and Graduate Assistant, Joint Program in Survey Methodology (Feb 2025 to May 2026): course infrastructure, accessibility, and launch support.",
+      "details": "The work covered Qualtrics configuration, Canvas module imports, syllabus preparation, accessibility remediation, and student communications for SURV 603 and SURV 605.",
+      "themeIds": [
+        "survey",
+        "responsible-ai"
+      ],
+      "sourceUrl": "https://namo507.github.io/files/namit-shrivastava-cv.pdf",
+      "year": 2026,
+      "applicationLine": "As a graduate assistant in Maryland's Joint Program in Survey Methodology, I helped launch two new 2026 courses, Benchmarking AI Models Using Surveys and AI-Assisted Surveys, handling Qualtrics setup, Canvas modules, syllabi, and accessibility reviews.",
+      "phrase": "my support for JPSM’s new courses on AI and surveys"
+    },
+    {
+      "id": "oneaid-blog",
+      "title": "Guest blog: The Future of International Aid and Development (OneAID Community)",
+      "kind": "Writing",
+      "summary": "Co-authored guest blog (one of seven authors) from a University of Maryland graduate seminar, published by OneAID Community on 30 May 2026.",
+      "details": "Written for the seminar U.S. International Development and Foreign Aid Post-2025.",
+      "themeIds": [
+        "social"
+      ],
+      "sourceUrl": "https://oneaidcommunity.org/2026/05/30/us-international-development-foreign-aid-post-2025/",
+      "year": 2026,
+      "applicationLine": "In a Maryland graduate seminar on U.S. foreign aid after 2025, I co-authored a guest blog for OneAID Community with six classmates.",
+      "phrase": "my co-authored writing on foreign aid policy"
+    },
+    {
+      "id": "nss-service",
+      "title": "National Service Scheme, BITS Pilani: executive committee and blood donation camp",
+      "kind": "Service",
+      "summary": "Executive Committee and Blood Donation Camp Core Team Member, NSS BITS Pilani, Mar 2022 to Dec 2023.",
+      "details": "The committee also ran English-skills activities in villages around campus.",
+      "themeIds": [
+        "health",
+        "social"
+      ],
+      "sourceUrl": "https://namo507.github.io/cv/",
+      "year": 2023,
+      "applicationLine": "With BITS Pilani’s National Service Scheme, I helped run a two-day blood donation camp that coordinated more than 60 volunteers and collected 844 donations.",
+      "phrase": "my National Service Scheme work at BITS Pilani"
+    },
+    {
+      "id": "bits-peer-mentor",
+      "title": "Peer mentor, BITS Pilani Peer Mentorship Program",
+      "kind": "Service",
+      "summary": "Mentor, Peer Mentorship Program, BITS Pilani, Aug 2021 to Dec 2023.",
+      "details": "Mentored incoming students through the transition into college.",
+      "themeIds": [
+        "social"
+      ],
+      "sourceUrl": "https://namo507.github.io/cv/",
+      "year": 2023,
+      "applicationLine": "From 2021 to 2023 I mentored incoming BITS Pilani students through the Peer Mentorship Program, helping them with the move into college.",
+      "phrase": "my peer mentoring at BITS Pilani"
+    },
+    {
+      "id": "terrapin-leadership",
+      "title": "Terrapin Leadership Institute, University of Maryland",
+      "kind": "Service",
+      "summary": "Member, Terrapin Leadership Institute, Aug 2024 to May 2025.",
+      "details": "Workshops covered leadership, ethics, inclusion, and resilience.",
+      "themeIds": [
+        "social"
+      ],
+      "sourceUrl": "https://namo507.github.io/cv/",
+      "year": 2025,
+      "applicationLine": "At Maryland I was a member of the Terrapin Leadership Institute, taking part in workshops on leadership, ethics, inclusion, and resilience.",
+      "phrase": "the Terrapin Leadership Institute"
     }
   ]
 }
