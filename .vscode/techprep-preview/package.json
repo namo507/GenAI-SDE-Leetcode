@@ -1,0 +1,30 @@
+{
+  "name": "techprep-auto-preview",
+  "displayName": "TechPrep Auto Preview",
+  "description": "Starts and opens the TechPrep preview for opted-in workspaces.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "private": true,
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "TechPrep",
+      "properties": {
+        "techprep.autoPreview.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open the TechPrep website in VS Code's Simple Browser when this workspace starts."
+        }
+      }
+    }
+  }
+}

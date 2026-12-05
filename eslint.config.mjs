@@ -5,5 +5,10 @@ import nextTs from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores([".next/**", ".next-export/**", "out/**", "build/**", ".fixtures-cache/**", "next-env.d.ts", "public/workers/**", "playwright-report/**", "test-results/**"]),
+  {
+    // VS Code loads local extensions as CommonJS, so require() is the correct import form there.
+    files: [".vscode/**/*.js"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+  globalIgnores([".next/**", ".next-export/**", "out/**", "build/**", "phd-workspace/build/**", ".fixtures-cache/**", "next-env.d.ts", "public/workers/**", "playwright-report/**", "test-results/**"]),
 ]);
