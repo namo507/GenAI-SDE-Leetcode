@@ -1,17 +1,23 @@
 import React, { useMemo, useState } from 'react';
 import {
-  ArrowDownUp, ArrowRight, Bookmark, Building2, CalendarDays, Check, ChevronDown, ChevronRight, ClipboardList,
-  GraduationCap, Hourglass, Lightbulb, ListFilter, Microscope, PencilLine, Plus, Radar, Search, ShieldCheck, Sparkles,
+  ArrowDownUp, ArrowRight, BadgeCheck, Bookmark, Bot, Building2, CalendarDays, Check, ChevronDown, ChevronRight, ClipboardList,
+  GraduationCap, Hourglass, Lightbulb, ListFilter, Mail, Microscope, PencilLine, Plus, Quote, Radar, RefreshCw, Search, ShieldCheck, Sparkles,
   Telescope, Trash2, UserPlus, X,
 } from 'lucide-react';
+import { expectationsFor } from './coach.mjs';
 import { computeFit } from './fit.mjs';
 import { families, familyFor } from './lexicon.mjs';
-import { buildBrief, daysLeft, eligibleGRE, peersFor, shorten, stages, topicPhrase } from './model.mjs';
+import { buildBrief, daysLeft, eligibleGRE, migrateStage, peersFor, shorten, stages, topicPhrase } from './model.mjs';
+import { RefreshControl } from './refresh.jsx';
 import {
   Blank, CheckNote, DeadlinePill, FitBadge, FitBreakdown, formatDate, Section, SourceLink, Status,
 } from './ui.jsx';
 
-const viewLabels = { matches: 'Faculty & programs', saved: 'Shortlist', leads: 'New leads', schools: 'Top 50 universities' };
+const viewLabels = { matches: 'Faculty & programs', openings: 'Openings', saved: 'Shortlist', leads: 'New leads', schools: 'Top 50 universities' };
+const contactLabels = { welcome: 'Email welcome', conditional: 'Email if specific', discouraged: 'Asks not to email', unknown: 'Email policy not stated' };
+const contactTone = { welcome: 'green', conditional: 'amber', discouraged: 'red', unknown: 'neutral' };
+const aiLabels = { strict: 'Strict on AI-written text', conditional: 'AI only for language help', permissive: 'AI use stated as fine', unknown: 'No AI stance stated' };
+const aiTone = { strict: 'red', conditional: 'amber', permissive: 'green', unknown: 'neutral' };
 const scopes = { eligible: 'GRE eligible', any: 'All GRE statuses', 'needs-review': 'GRE needs review' };
 const sorts = [['fit', 'Best fit'], ['recruiting', 'Recruiting & fit'], ['deadline', 'Deadline'], ['rank', 'University rank']];
 const slug = text => text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
@@ -123,7 +129,92 @@ function ScanNote({ scan }) {
     <p>{scan.message}</p>{scan.snippet && <p>“{scan.snippet}”</p>}<SourceLink url={scan.url}>Open the checked page</SourceLink></div>;
 }
 
-function Panel({ row, rows, data, state, openStudio, setStage, setNote, toggleSave, removeCustom }) {
+function Quoted({ text, url, date }) {
+  if (!text) return null;
+  return <blockquote className="quote"><Quote size={13} aria-hidden="true" /><span>{text}</span>
+    {(url || date) && <footer>{url && <SourceLink url={url}>Source</SourceLink>}{date && <small>Read {formatDate(date)}</small>}</footer>}</blockquote>;
+}
+
+/** What a refresh found on the PI's own pages, quoted with its source and the time it was read. */
+function LiveEvidence({ row, live, policies, cycle, refresher }) {
+  const expectations = useMemo(() => expectationsFor(row, live ?? {}, policies, cycle), [row, live, policies, cycle]);
+  const { recruiting, contact, ai } = expectations;
+  const canRefresh = refresher?.available && !refresher.running && (!row.custom || row.faculty?.url);
+  const refreshOne = () => refresher.start({
+    mode: 'deep', scope: 'targets', cycle, ids: row.custom ? [] : [row.id],
+    custom: row.custom ? [{ id: row.id, name: row.faculty.name, url: row.faculty.url, labUrl: row.faculty.labUrl, programId: row.program.id }] : [],
+  });
+  return <div className="dossier-section live-evidence"><h3><BadgeCheck size={16} /> From their pages</h3>
+    {!expectations.hasRecord ? <p className="muted">{expectations.lastAttempt === 'unreachable' ? `Their pages could not be read on ${formatDate(expectations.lastAttemptAt)}. Open them directly.` : 'Not read yet. Run a refresh to read their profile, lab and “join us” pages.'}</p> : <>
+      <p className="muted">Read {formatDate(expectations.verifiedAt)} from {expectations.sources.filter(page => page.status === 'read').length} page{expectations.sources.filter(page => page.status === 'read').length === 1 ? '' : 's'}{expectations.lastAttempt === 'unreachable' ? `; the latest attempt (${formatDate(expectations.lastAttemptAt)}) could not reach them, so these are the last verified findings` : ''}.</p>
+      <div className="badges">
+        <span className={`status ${recruiting.state === 'current' ? 'green' : ['closed', 'closedUndated'].includes(recruiting.state) ? 'red' : recruiting.state === 'none' ? 'neutral' : 'amber'}`}><span className="status-dot" />{recruiting.label}{recruiting.inferred ? ' (cycle inferred)' : ''}</span>
+        <span className={`status ${contactTone[contact.policy]}`}><Mail size={11} />{contactLabels[contact.policy]}</span>
+        <span className={`status ${aiTone[ai.level]}`}><Bot size={11} />{aiLabels[ai.level]}</span>
+      </div>
+      {recruiting.statement && <Quoted text={recruiting.statement.text} url={recruiting.statement.url} date={recruiting.checkedAt} />}
+      {recruiting.statement?.listed && <p className="field-hint">Listed as: {recruiting.statement.listed}</p>}
+      {recruiting.inferred && <p className="field-hint">The page names the “{recruiting.statement.cycleText}”, not a term. It is read as {cycle}; confirm on the page.</p>}
+      {(recruiting.deadline || recruiting.posted || recruiting.statement?.count) && <p className="field-hint">{[recruiting.statement?.count && `${recruiting.statement.count} position${recruiting.statement.count === '1' ? '' : 's'}`, recruiting.deadline && `deadline ${recruiting.deadline}`, recruiting.posted && `posted ${recruiting.posted}`].filter(Boolean).join(' · ')}</p>}
+      {(contact.discouraged[0] || contact.welcome[0] || contact.conditional[0]) && <Quoted text={(contact.discouraged[0] ?? contact.conditional[0] ?? contact.welcome[0]).text} url={(contact.discouraged[0] ?? contact.conditional[0] ?? contact.welcome[0]).url} />}
+      {ai.snippets?.[0] && <Quoted text={ai.snippets[0].text} url={ai.snippets[0].url} />}
+      {expectations.rules.length > 0 && <div className="rule-list"><small>THEIR INSTRUCTIONS</small>{expectations.rules.slice(0, 5).map(rule =>
+        <p key={`${rule.id}-${rule.text}`}><strong>{rule.label}.</strong> {shorten(rule.text, 180)}</p>)}</div>}
+      {!expectations.usesGeneral.steps && <div className="rule-list"><small>STEPS THEY LIST</small><ol>{expectations.steps.map(step => <li key={step.text}>{step.text}</li>)}</ol></div>}
+      <details className="expand"><summary>Pages read <ChevronDown size={14} /></summary>
+        <ul className="page-list">{expectations.sources.map(page => <li key={page.url}><span className={`status ${page.status === 'read' ? 'green' : page.status === 'notNamed' ? 'amber' : 'red'}`}><span className="status-dot" />{page.status === 'read' ? 'Read' : page.status === 'notNamed' ? 'Not named there' : 'Unreachable'}</span> <SourceLink url={page.url}>{page.kind}</SourceLink>{page.message ? <small> {page.message}</small> : null}</li>)}</ul>
+      </details>
+    </>}
+    {refresher?.available && <button type="button" className="btn outline" disabled={!canRefresh} onClick={refreshOne}><RefreshCw size={15} /> {refresher.running ? 'Refresh running…' : `Re-read ${row.faculty.name.split(' ')[0]}’s pages`}</button>}
+  </div>;
+}
+
+/** PIs whose own pages state an opening for the chosen intake, with the exact sentence and where it was read. */
+function Openings({ rows, live, policies, cycle, openStudio, select, refresher }) {
+  const withRecord = rows.filter(row => row.faculty && row.opening);
+  const current = withRecord.filter(row => row.opening.state === 'current').sort((a, b) => Number(a.deadlineClosed) - Number(b.deadlineClosed) || b.score - a.score);
+  const other = withRecord.filter(row => ['undated', 'general'].includes(row.opening.state)).sort((a, b) => b.score - a.score);
+  const closed = withRecord.filter(row => ['closed', 'closedUndated'].includes(row.opening.state));
+  if (!withRecord.length) {
+    return <Blank title="No refreshed PI pages yet" message={refresher?.available ? 'Use Refresh openings to read every PI’s own pages. Openings appear here with the exact sentence and its source.' : 'Run the workspace locally (npm run dev) and use Refresh openings to read PI pages.'} />;
+  }
+  const card = row => {
+    const expectations = expectationsFor(row, live ?? {}, policies, cycle);
+    const statement = row.opening.statement;
+    return <article className="result-card opening-card" key={row.id}>
+      <div className="result-head"><span className="result-mark"><Microscope size={19} strokeWidth={1.8} /></span>
+        <div className="result-title"><button type="button" onClick={() => select(row)}>{row.faculty.name}</button>
+          <p>{row.school.name} <span>·</span> {row.program.name}</p></div>
+        <FitBadge fit={row.fit} /></div>
+      {statement && <Quoted text={statement.text} url={statement.url} date={row.live?.checkedAt} />}
+      {statement?.listed && <p className="field-hint">Listed as: {statement.listed}</p>}
+      <div className="badges">
+        {row.opening.inferred && <span className="status amber"><span className="status-dot" />Cycle inferred from “{statement.cycleText}”</span>}
+        {statement?.count && <span className="status neutral">{statement.count} position{statement.count === '1' ? '' : 's'}</span>}
+        {statement?.funded && <span className="status green"><span className="status-dot" />Funding mentioned</span>}
+        {row.live?.recruiting?.deadline && <span className="status neutral"><CalendarDays size={11} />PI deadline {row.live.recruiting.deadline}</span>}
+        <DeadlinePill deadline={row.program.deadline} closed={row.deadlineClosed} />
+        <Status value={row.gre} kind="gre" />
+        <span className={`status ${contactTone[expectations.contact.policy]}`}><Mail size={11} />{contactLabels[expectations.contact.policy]}</span>
+        {expectations.ai.level !== 'unknown' && <span className={`status ${aiTone[expectations.ai.level]}`}><Bot size={11} />{aiLabels[expectations.ai.level]}</span>}
+      </div>
+      <div className="heading-actions lead-actions">
+        {eligibleGRE.has(row.gre) && <button type="button" className="btn outline" onClick={() => openStudio(row.id)}><PencilLine size={15} /> Prepare for {row.faculty.name.split(' ')[0]}</button>}
+        <button type="button" className="btn blank-btn" onClick={() => select(row)}>Details <ArrowRight size={14} /></button>
+      </div>
+    </article>;
+  };
+  // A PI listed under two programs gets a card per application route but counts once.
+  const people = new Set(current.map(row => row.faculty.name)).size;
+  return <div className="openings">
+    <p className="muted leads-intro">{people} PI{people === 1 ? '' : 's'} state an opening for {cycle}{current.length > people ? ` (${current.length} program routes)` : ''}, on their own pages or a program’s recruiting roster, read {formatDate(live?.generatedAt)}. Each card quotes the sentence the refresh found. Check the page before you rely on it.</p>
+    <div className="results">{current.map(card)}</div>
+    {other.length > 0 && <><h3 className="openings-subhead">Open to students, intake not stated ({other.length})</h3><div className="results">{other.map(card)}</div></>}
+    {closed.length > 0 && <><h3 className="openings-subhead">Say they are not recruiting ({closed.length})</h3><div className="results">{closed.map(card)}</div></>}
+  </div>;
+}
+
+function Panel({ row, rows, data, state, openStudio, setStage, setNote, toggleSave, removeCustom, live, policies, refresher }) {
   if (!row) return <aside className="dossier"><Blank title="Select a match" message="Open a faculty member or doctoral program to review the sources and tailor your documents." /></aside>;
   const { faculty, program, school } = row;
   const title = faculty?.name ?? program.name;
@@ -164,12 +255,14 @@ function Panel({ row, rows, data, state, openStudio, setStage, setNote, toggleSa
         {faculty.labUrl && faculty.labUrl !== faculty.url && <SourceLink url={faculty.labUrl}>Lab page</SourceLink>}
         <CheckNote check={row.recruitingCheck} date={faculty.checkedAt} />
         <ScanNote scan={row.scan} />
+        {row.recruitingSource === 'live' && <p className="field-hint">Status set by the latest refresh of their own pages.</p>}
       </div>}
+      {faculty && <LiveEvidence row={row} live={live} policies={policies} cycle={state.preferredCycle} refresher={refresher} />}
       {!faculty && peers.length > 0 && <div className="dossier-section"><h3><Microscope size={16} /> Advisers in this route</h3>
         {peers.slice(0, 5).map(peer => <p key={peer.id}><strong>{peer.faculty.name}</strong> · fit {peer.score} · {shorten(topicPhrase(peer.faculty), 70)}</p>)}
       </div>}
       {row.saved && <div className="dossier-section"><h3><ClipboardList size={16} /> Application progress</h3>
-        <label className="field">Stage<select value={row.saved.stage} onChange={e => setStage(row.id, e.target.value)}>
+        <label className="field">Stage<select value={migrateStage(row.saved.stage)} onChange={e => setStage(row.id, e.target.value)}>
           {stages.map(stage => <option key={stage}>{stage}</option>)}</select></label>
         <label className="field">Next action or note<textarea rows={3} value={state.saved[row.id]?.note ?? ''} onChange={e => setNote(row.id, e.target.value)} /></label>
       </div>}
@@ -229,7 +322,7 @@ function Leads({ data, leads, promote, dismiss }) {
     return { ...lead, program, school: program && schools.get(program.universityId), fit };
   }).sort((a, b) => (b.fit?.score ?? -1) - (a.fit?.score ?? -1));
   if (!scored.length) {
-    return <Blank title="No new leads yet" message="The scheduled scraper adds newly listed faculty from official directories here, scored against your profile. Run it locally with node phd-workspace/scripts/scrape.mjs or wait for the next GitHub Actions run." />;
+    return <Blank title="No new leads yet" message="A standard or deep refresh scans official faculty directories and adds newly listed people here, scored against your profile." />;
   }
   return <div className="results">{scored.map(lead => <article className="result-card" key={lead.id}>
     <div className="result-head"><span className="result-mark"><Telescope size={19} strokeWidth={1.8} /></span>
@@ -251,7 +344,7 @@ function Leads({ data, leads, promote, dismiss }) {
   </article>)}</div>;
 }
 
-export function Tracker({ data, rows, leads, state, update, toggleSave, openStudio, refreshInfo, live, checkSources }) {
+export function Tracker({ data, rows, leads, state, update, toggleSave, openStudio, refreshInfo, live, checkSources, policies, refresher }) {
   const [view, setView] = useState('matches');
   const [search, setSearch] = useState('');
   const [scope, setScope] = useState('eligible');
@@ -284,6 +377,7 @@ export function Tracker({ data, rows, leads, state, update, toggleSave, openStud
   const totalPages = Math.ceil(shown.length / pageSize);
   const activePage = Math.min(page, Math.max(1, totalPages));
   const visibleLeads = leads.filter(lead => !state.dismissedLeads?.includes(lead.id));
+  const openingsCount = new Set(rows.filter(row => row.faculty && row.opening?.state === 'current').map(row => row.faculty.name)).size;
   const filter = change => value => { change(value); setPage(1); };
 
   function openSchool(name) {
@@ -308,7 +402,9 @@ export function Tracker({ data, rows, leads, state, update, toggleSave, openStud
           change={preferredCycle => update(current => ({ ...current, preferredCycle }))}
           options={['Fall 2027', 'Fall 2028', 'Fall 2029'].map(cycle => [cycle, cycle])} />
         <button className="btn outline" type="button" onClick={() => setAdding(adding ? null : {})}><UserPlus size={16} /> Add target</button>
-        <button className="btn outline refresh-btn" type="button" onClick={checkSources} title="View source monitoring"><Radar size={17} /> Source checks</button>
+        <button className="btn outline" type="button" onClick={checkSources} title="View source monitoring"><Radar size={17} /> Source checks</button>
+        <RefreshControl refresher={refresher} cycle={state.preferredCycle} shortlist={rows.filter(row => row.saved && row.faculty)} selected={selected}
+          onShowOpenings={() => { setView('openings'); setPage(1); }} />
       </div>
     </section>
     <Metrics rows={rows} ranking={data.ranking} />
@@ -320,11 +416,16 @@ export function Tracker({ data, rows, leads, state, update, toggleSave, openStud
     <div className="tracker-heading"><div role="group" aria-label="Tracker views" className="view-tabs">
       {Object.entries(viewLabels).map(([id, label]) => <button type="button" key={id} className={view === id ? 'active' : ''}
         aria-pressed={view === id} onClick={() => { setView(id); setSearch(''); setRecruiting('any'); setPage(1); }}>{label}
+        {id === 'openings' && openingsCount > 0 && <span className="tab-count">{openingsCount}</span>}
         {id === 'saved' && <span className="tab-count">{rows.filter(row => row.saved).length}</span>}
         {id === 'leads' && visibleLeads.length > 0 && <span className="tab-count">{visibleLeads.length}</span>}</button>)}
     </div><span className="source-indicator"><span className={refreshInfo?.lastRun || live?.generatedAt ? 'live-dot' : 'accent-dot'} />
-      {live?.generatedAt ? `Scraped ${formatDate(live.generatedAt)}` : refreshInfo?.lastRun ? `Checked ${formatDate(refreshInfo.lastRun)}` : `Research checked ${formatDate(data.ranking.checkedAt)}`}</span></div>
+      {live?.generatedAt ? `Pages read ${formatDate(live.generatedAt)}` : refreshInfo?.lastRun ? `Checked ${formatDate(refreshInfo.lastRun)}` : `Research checked ${formatDate(data.ranking.checkedAt)}`}</span></div>
     {view === 'schools' ? <SchoolList data={data} rows={rows} openSchool={openSchool} />
+      : view === 'openings' ? <section className="matches-panel leads-panel" aria-label={`Openings for ${state.preferredCycle}`}>
+        <Openings rows={rows} live={live} policies={policies} cycle={state.preferredCycle} openStudio={openStudio} refresher={refresher}
+          select={row => { update(current => ({ ...current, selectedId: row.id })); setView('matches'); setSearch(row.faculty.name); setScope('any'); setRecruiting('any'); setFamily('all'); setPage(1); }} />
+      </section>
       : view === 'leads' ? <section className="matches-panel leads-panel" aria-label="New faculty leads">
         <p className="muted leads-intro">Faculty newly found on official directories by the scheduled scraper or the hourly monitor. Scores are estimates from their public description: check the profile, then add strong leads to the tracker to tailor documents for them.</p>
         <Leads data={data} leads={visibleLeads} promote={lead => setAdding({ ...lead })}
@@ -355,7 +456,7 @@ export function Tracker({ data, rows, leads, state, update, toggleSave, openStud
               <span>Page {activePage} of {totalPages}</span>
               <button type="button" className="btn outline" disabled={activePage === totalPages} onClick={() => setPage(activePage + 1)}>Next</button></div>}
           </section>
-          <Panel row={selected} rows={rows} data={data} state={state} openStudio={openStudio} toggleSave={() => toggleSave(selected.id)}
+          <Panel row={selected} rows={rows} data={data} state={state} openStudio={openStudio} toggleSave={() => toggleSave(selected.id)} live={live} policies={policies} refresher={refresher}
             removeCustom={id => update(current => ({ ...current, customTargets: (current.customTargets ?? []).filter(item => item.id !== id), targetId: current.targetId === id ? '' : current.targetId }))}
             setStage={(id, stage) => update(s => ({ ...s, saved: { ...s.saved, [id]: { ...s.saved[id], stage } } }))}
             setNote={(id, note) => update(s => ({ ...s, saved: { ...s.saved, [id]: { ...s.saved[id], note } } }))} />

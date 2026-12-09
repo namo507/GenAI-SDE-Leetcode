@@ -157,6 +157,13 @@ async function handle(request, env = {}, ctx) {
   if (env.REQUIRE_ACCESS === 'true' && !ctx?.access) return problem('Cloudflare Access sign-in is required.', 403);
   const url = new URL(request.url);
   if (url.pathname === '/api/polish') return polish(request, url, env.AI);
+  // Deep refreshes read hundreds of pages over several minutes, so they run in the local workspace (npm run dev).
+  if (url.pathname === '/api/refresh') {
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      return json({ available: false, reason: 'Deep refresh runs in the local workspace (npm run dev). This copy shows the last saved results.' });
+    }
+    return problem('Deep refresh runs only in the local workspace.', 501);
+  }
   if (request.method !== 'GET' && request.method !== 'HEAD') return problem('Use GET or HEAD for this resource.', 405, { Allow: 'GET, HEAD' });
   if (url.pathname === '/health') return json({ ok: true });
   if (url.pathname === '/api/updates') {

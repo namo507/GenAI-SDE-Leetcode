@@ -1,0 +1,40 @@
+[
+  {
+    "universityId": "cornell",
+    "scope": "Cornell Graduate School",
+    "url": "https://gradschool.cornell.edu/admissions/application-steps/important-application-policies/use-of-generative-ai-in-graduate-admissions-applications/",
+    "note": "University-wide policy on applicants' use of generative AI. Graduate fields can set stricter rules, and the stricter rule applies.",
+    "reviewed": {
+      "checkedAt": "2026-12-09",
+      "pageUpdated": "2026-09-01",
+      "level": "prohibited",
+      "capabilities": { "brainstorming": "allowed", "outlining": "prohibited", "drafting": "prohibited", "editing": "allowed" },
+      "disclosure": true,
+      "attestation": true,
+      "snippets": [
+        "Using AI to brainstorm essay topics or explore ideas — as long as the final writing reflects your own thinking and voice",
+        "Using AI to generate an outline, draft, or write all or a significant portion of your statement of purpose",
+        "Using grammar- and spelling-correction tools to review your own writing",
+        "If you use any GenAI tool while preparing your application, even for a permitted purpose, you must disclose it."
+      ]
+    }
+  },
+  {
+    "universityId": "umich",
+    "scope": "University of Michigan Rackham Graduate School",
+    "url": "https://rackham.umich.edu/admissions/guidance-and-policies-related-to-use-of-genai-for-rackham-applicants/",
+    "note": "Rackham guidance on generative AI for applicants to Rackham programs. The page refuses automated reading, so open it and confirm the details.",
+    "reviewed": {
+      "checkedAt": "2026-12-09",
+      "level": "prohibited",
+      "capabilities": { "brainstorming": "conditional", "drafting": "prohibited" },
+      "disclosure": false,
+      "attestation": true,
+      "partial": true,
+      "summary": [
+        "Applicants attest that they are the sole authors of all written passages, including the academic statement of purpose and personal statement.",
+        "Applicants must not present ideas or work generated with GenAI as their own."
+      ]
+    }
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "name": "phd-workspace-preview",
+  "displayName": "PhD Workspace Preview",
+  "description": "Builds and starts the PhD workspace on port 4178 and opens it in VS Code's browser for opted-in workspaces.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "private": true,
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Runs the workspace's own build and server scripts."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "phdWorkspace.openPreview",
+        "title": "Open preview",
+        "category": "PhD Workspace"
+      },
+      {
+        "command": "phdWorkspace.restartPreview",
+        "title": "Rebuild and restart preview",
+        "category": "PhD Workspace"
+      }
+    ],
+    "configuration": {
+      "title": "PhD Workspace",
+      "properties": {
+        "phdWorkspace.autoPreview.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Build and start the PhD workspace on port 4178 and open it in VS Code's browser when this workspace opens. The server stops when VS Code closes; closing its terminal stops it too."
+        }
+      }
+    }
+  }
+}

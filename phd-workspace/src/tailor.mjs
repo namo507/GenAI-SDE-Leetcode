@@ -319,6 +319,12 @@ function bestWork(works, evidence, fit) {
   }).sort((a, b) => b.value - a.value)[0].work;
 }
 
+const hookEvidence0 = hooks => hooks[0]?.evidenceId;
+const lensThemes = {
+  social: ['social', 'survey', 'responsible-ai'], people: ['survey', 'social', 'causal'], clinical: ['health', 'data-systems', 'responsible-ai'],
+  public: ['health', 'causal', 'survey'], ds: ['causal', 'responsible-ai', 'survey'],
+};
+
 function daysUntil(date, today) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) return null;
   const start = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
@@ -337,14 +343,20 @@ export function buildBrief({ profile, target, settings = {}, context = {} }) {
   const evidenceIds = new Set(evidence.map(item => item.id));
   const hooks = chooseFrom(hookOptions(profile, context.insights).filter(hook => !hook.evidenceId || evidenceIds.has(hook.evidenceId)),
     fit, settings.hook, hook => (hook.source === 'From your drafts' ? 0.4 : 0) + (evidence.slice(0, 3).some(item => item.id === hook.evidenceId) ? 0.5 : 0));
-  const hookEvidence = hooks[0]?.evidenceId;
-  const questions = chooseFrom(questionOptions(profile, context.insights, evidenceIds), fit, settings.questionId,
-    question => (question.source === 'From your drafts' ? 0.3 : 0) + (evidence.slice(0, 3).some(item => item.id === question.evidenceId) ? 0.4 : 0)
+  const hookEvidence = hookEvidence0(hooks);
+  // Idea-forge seeds ranked for this PI (Draft Mode passes them in) lead the question list.
+  const forged = (context.ideas ?? []).map((idea, index) => ({
+    id: `idea-${idea.id}`, text: idea.question, short: lowerFirst(idea.title), approach: idea.firstStudy, stakes: idea.novelty,
+    themeIds: lensThemes[idea.lens] ?? [], evidenceId: idea.evidenceIds?.find(id => evidenceIds.has(id)), source: 'Idea forge', rank: index,
+  }));
+  const questions = chooseFrom([...forged, ...questionOptions(profile, context.insights, evidenceIds)], fit, settings.questionId,
+    question => (question.source === 'Idea forge' ? 3 - question.rank * 0.4 : 0) + (question.source === 'From your drafts' ? 0.3 : 0)
+      + (evidence.slice(0, 3).some(item => item.id === question.evidenceId) ? 0.4 : 0)
       + (hookEvidence && question.evidenceId === hookEvidence && (!settings.questionId || settings.questionId === 'auto') ? 1.5 : 0));
   const faculty = target?.faculty ?? null;
   const last = faculty ? surname(faculty.name) : '';
   const topic = topicPhrase(faculty);
-  const work = bestWork(works, evidence, fit);
+  const work = context.paper ?? bestWork(works, evidence, fit);
   const positioning = pickPositioning(fit, settings);
   const used = new Set();
   const bridges = (faculty?.bridges ?? []).map(bridge => ({
@@ -402,7 +414,7 @@ export function buildBrief({ profile, target, settings = {}, context = {} }) {
 
   return {
     target, faculty, last, topic, work, works, fit, evidence, stories, hooks, hook: hooks[0], questions, bridges, peers,
-    positioning, risks, talkingPoints, checklist, matrix, days,
+    positioning, risks, talkingPoints, checklist, matrix, days, expectations: context.expectations ?? null,
     family: fit.family, introduction: profile.introduction || profile.headline, cycle: context.cycle || 'Fall 2027',
   };
 }
@@ -560,20 +572,29 @@ const signature = profile => [
 
 function outreach(brief, settings, profile, limit) {
   const { target, faculty, last, topic, work } = brief;
+  const expectations = brief.expectations;
+  // A PI who asks applicants not to email about admissions gets no email.
+  if (faculty && expectations?.contact?.policy === 'discouraged') {
+    return `[Do not send. Their page says: “${expectations.contact.discouraged[0]?.text ?? 'Please do not email about admissions.'}” Put this thinking into your statement of purpose instead.]`;
+  }
   const greeting = faculty ? `Dear Professor ${last},` : 'Dear Graduate Admissions Team,';
   const destination = target ? programPhrase(target) : 'doctoral programs';
   const question = settings.question.trim() || brief.questions[0]?.text;
   const reason = faculty
     ? work ? `your ${work.year} paper “${work.title}” connects closely to my own work` : `your work on ${topic} connects closely to my own work`
     : 'the program’s research directions connect closely to my own work';
+  const committee = expectations?.rules?.some(rule => rule.id === 'committeeDecides');
+  const ask = !faculty ? `Could you tell me whether faculty in the program are considering new students for ${brief.cycle} in this area? I have attached my CV and a one-page research summary.`
+    : committee || expectations?.recruiting?.state === 'current'
+      ? `${expectations?.recruiting?.state === 'current' ? `I saw that your group is recruiting for ${brief.cycle}, and I plan to apply. ` : ''}Would this direction be worth developing further with your group, or is there a part of it you would approach differently?`
+      : `Are you considering new PhD students for ${brief.cycle}? If so, I would be grateful for a brief conversation about whether this direction could fit your group. I have attached my CV and a one-page research summary.`;
   return fitToLimit([
-    { text: `Subject: ${subjectLine(brief)}`, keep: 1 },
+    { text: `Subject: ${work && expectations ? `A question about “${work.title.split(/[:?]/)[0].trim()}” from a ${brief.cycle} applicant` : subjectLine(brief)}`, keep: 1 },
     { text: greeting, keep: 1 },
     { text: `${sentence(brief.introduction)} I am applying to ${destination} for ${brief.cycle}, and I am writing because ${reason}.`, keep: 1 },
     { text: brief.stories.slice(0, 2).map(item => evidenceLine(item, 'Concise')).join(' '), keep: 1 },
     { text: question && `The question I would most like to pursue is this: ${question}`, keep: 2 },
-    { text: faculty ? `Are you considering new PhD students for ${brief.cycle}? If so, I would be grateful for a brief conversation about whether this direction could fit your group. I have attached my CV and a one-page research summary.`
-      : `Could you tell me whether faculty in the program are considering new students for ${brief.cycle} in this area? I have attached my CV and a one-page research summary.`, keep: 1 },
+    { text: ask, keep: 1 },
     { text: signature(profile), keep: 1 },
   ], limit);
 }

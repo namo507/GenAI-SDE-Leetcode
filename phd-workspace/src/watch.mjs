@@ -1,3 +1,5 @@
+import { hostingPlatforms } from './expectations.mjs';
+
 const snapshotKey = 'source-monitor-v1';
 const batchSize = 7;
 const maxPageBytes = 650_000;
@@ -11,6 +13,9 @@ const requiredGre = /\b(?:required|require(?:s|ment)?|must\s+(?:be\s+)?submit(?:
 const noGreExam = new Set(['notAccepted', 'notRequired', 'optional']);
 const entities = { amp: '&', apos: "'", quot: '"', lt: '<', gt: '>', nbsp: ' ', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', shy: '' };
 const sameInstitution = (a, b) => a === b || (a.endsWith('.edu') && b.endsWith('.edu') && a.split('.').slice(-2).join('.') === b.split('.').slice(-2).join('.'));
+// Personal and lab sites often forward to the platform that hosts them; those redirects stay readable.
+const sameSite = (a, b) => sameInstitution(a, b) || a.replace(/^www\./, '') === b.replace(/^www\./, '')
+  || (!a.endsWith('.edu') && hostingPlatforms.test(b));
 
 function decodeEntities(text) {
   return text.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (encoded, entity) => {
@@ -155,10 +160,10 @@ export async function readLimitedText(body, limit, allowPartial = false) {
   }
 }
 
-export async function fetchOfficial(rawUrl, fetchPage) {
+export async function fetchOfficial(rawUrl, fetchPage, options = {}) {
   const original = parseOfficialUrl(rawUrl);
   if (!original) throw new Error('The catalog URL is invalid.');
-  const signal = AbortSignal.timeout(9_000);
+  const signal = options.signal ? AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs ?? 9_000)]) : AbortSignal.timeout(options.timeoutMs ?? 9_000);
   let url = original;
   for (let hop = 0; hop <= 2; hop++) {
     const response = await fetchPage(url.href, {
@@ -176,7 +181,7 @@ export async function fetchOfficial(rawUrl, fetchPage) {
       } catch {
         throw new Error('Source redirect is invalid.');
       }
-      if (!resolved || !sameInstitution(resolved.hostname, original.hostname)) {
+      if (!resolved || !sameSite(original.hostname, resolved.hostname)) {
         throw new Error('Source redirected to a different organization. Review its official link.');
       }
       url = resolved;
@@ -191,7 +196,7 @@ export async function fetchOfficial(rawUrl, fetchPage) {
       await response.body?.cancel().catch(() => {});
       throw new Error('Source content is unavailable as readable text.');
     }
-    const html = await readLimitedText(response.body, maxPageBytes, true);
+    const html = await readLimitedText(response.body, options.maxBytes ?? maxPageBytes, true);
     if (!html?.trim() || /<title[^>]*>[^<]*(?:Just a moment|Access Denied|Request Rejected|Enable JavaScript)/i.test(html)) {
       throw new Error('Source did not return readable page content.');
     }

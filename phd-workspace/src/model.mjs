@@ -1,3 +1,5 @@
+import { migrateStage, pipelineStages } from './coach.mjs';
+import { recruitingFor } from './expectations.mjs';
 import { computeFit, themeStrength } from './fit.mjs';
 import { familyFor } from './lexicon.mjs';
 import { settingDefaults } from './tailor.mjs';
@@ -14,7 +16,8 @@ export const recruitingLabels = {
   confirmed: 'Recruiting confirmed', general: 'General invitation', closed: 'Recruiting closed',
   unknown: 'Recruitment unverified', review: 'Recruiting needs review',
 };
-export const stages = ['Researching', 'Planning', 'Drafting', 'Ready', 'Submitted'];
+export const stages = pipelineStages;
+export { migrateStage };
 export const docTypes = [
   { id: 'cv', label: 'Academic CV', short: 'CV', limit: 0 },
   { id: 'sop', label: 'Statement of purpose', short: 'SOP', limit: 1000 },
@@ -29,6 +32,8 @@ export const defaults = settingDefaults;
 export const starterState = {
   saved: {}, drafts: {}, localEvidence: [], customTargets: [], dismissedLeads: [], prefs: {},
   targetId: '', selectedId: '', preferredCycle: 'Fall 2027',
+  // Coaching data (reading ledger, idea notes, Why-PhD answers, voice sample) stays in this browser.
+  coach: {}, why: {}, voice: '',
 };
 
 export function countWords(text) {
@@ -81,11 +86,21 @@ export function matchesFor(data, state, checks = {}, now = new Date(), live = {}
     const gre = greCheck?.status === 'review' ? 'review' : cycleMismatch ? 'unknown' : program.gre;
     const recruitmentCycle = faculty?.recruitingEvidence?.match(/(?:Fall|Spring) 20\d\d/i)?.[0];
     const deadlineClosed = !cycleMismatch && /^\d{4}-\d{2}-\d{2}$/.test(program.deadline ?? '') && program.deadline < today;
-    const recruiting = recruitingCheck?.status === 'review' ? 'review'
+    let recruiting = recruitingCheck?.status === 'review' ? 'review'
       : recruitmentCycle && recruitmentCycle.toLowerCase() !== state.preferredCycle.toLowerCase() ? 'unknown'
       : faculty?.recruiting ?? 'unknown';
+    // A refresh that read the PI's own pages outranks the catalog: an explicit opening for the chosen intake confirms,
+    // a stated closure closes (or sends a catalog-confirmed opening to review), an undated invitation counts as general.
+    const record = faculty ? (faculty.custom ? live.custom?.[faculty.id] : live.pi?.[faculty.id]) : null;
+    const opening = record?.checkedAt ? recruitingFor(record.recruiting?.statements ?? [], state.preferredCycle) : null;
+    let recruitingSource = faculty ? 'catalog' : '';
+    if (opening?.state === 'current') { recruiting = 'confirmed'; recruitingSource = 'live'; }
+    else if (opening && ['closed', 'closedUndated'].includes(opening.state)) {
+      recruiting = faculty.recruiting === 'confirmed' && recruiting !== 'unknown' ? 'review' : 'closed';
+      recruitingSource = 'live';
+    } else if (opening && ['undated', 'general'].includes(opening.state) && recruiting === 'unknown') { recruiting = 'general'; recruitingSource = 'live'; }
     return {
-      ...match, overlap, evidence, gre, recruiting, greCheck, recruitingCheck, deadlineClosed, fit, works,
+      ...match, overlap, evidence, gre, recruiting, recruitingSource, opening, live: record, greCheck, recruitingCheck, deadlineClosed, fit, works,
       family: familyFor(program), score: fit.score, saved: state.saved?.[id], custom: Boolean(faculty?.custom),
       scan: live.observations?.[faculty ? `faculty:${faculty.id}` : `program:${program.id}`] ?? null,
     };

@@ -5,13 +5,26 @@ A private workspace for researching doctoral programs and tailoring application 
 ## Open the workspace
 
 - [Private Cloudflare deployment](https://namit-phd-workspace.namit507.workers.dev/) uses Cloudflare Access with the Cloudflare account owner’s email.
-- To start the same application locally, install the root repository dependencies with `npm ci` and run the commands below. Open `http://127.0.0.1:4177/` in VS Code’s integrated browser. The `--watch` flag enables in-memory source monitoring for the preview.
+- To start the same application locally, install the root repository dependencies with `npm ci` and run the commands below. Open `http://127.0.0.1:4177/` in VS Code’s integrated browser (set `PORT` to use another port). The `--watch` flag enables in-memory source monitoring for the preview.
 
 ```sh
 node phd-workspace/scripts/build.mjs
 node phd-workspace/scripts/dev.mjs --watch
 node phd-workspace/scripts/verify.mjs
 ```
+
+### Open automatically in VS Code
+
+A small local extension in `.vscode/phd-workspace-preview/` starts the workspace when VS Code opens this repository. It builds, starts `dev.mjs --watch` on port 4178 in a terminal named **PhD Workspace preview**, and opens `http://127.0.0.1:4178/` in the integrated browser. If a tab from the last session is still open, it reuses that tab. It only runs where `.vscode/settings.json` sets `"phdWorkspace.autoPreview.enabled": true`, and only in a trusted workspace. Install it once by linking it into VS Code’s extensions folder:
+
+```sh
+ln -s "$PWD/.vscode/phd-workspace-preview" ~/.vscode/extensions/local.phd-workspace-preview-0.0.1
+```
+
+- The server stops when VS Code closes. Closing its terminal stops it too.
+- If the server stops some other way, for example a crash or a `kill` after a rebuild, the extension rebuilds and restarts it within about ten seconds.
+- The command palette has **PhD Workspace: Open preview**, plus **PhD Workspace: Rebuild and restart preview**, which also stops a server started outside VS Code.
+- The TechPrep preview (`techprep.autoPreview.enabled`) opens in its own tab. The PhD workspace tab opens after it, so it is the tab in front.
 
 ## Research coverage
 
@@ -21,22 +34,62 @@ The tracker checks the specific program's GRE policy and displays separate evide
 
 The tracker uses [progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/) to put eligibility and recruitment in search results, with research fit, evidence, and source dates in the detail panel. The monitor surfaces freshness and failed checks alongside the underlying sources. [Visibility of system status](https://www.nngroup.com/articles/visibility-system-status/)
 
-## Daily scraper
+## Refreshing openings
 
-`scripts/scrape.mjs` reads the official GRE, recruiting, and faculty-directory pages named in the catalog, refreshes recent papers from OpenAlex, and scores newly listed faculty against the profile. It respects robots.txt, reads one page at a time per site, and caps each run. Results go to `data/live/live.json` and a readable `data/live/CHANGES.md`. It never edits the curated catalog. Changed wording appears as a review flag in Live Monitoring and in the target's detail panel, and new faculty appear under **New leads**.
+**Refresh openings** on the tracker runs the scraper in the local preview (`dev.mjs`) and shows its progress. Choose a depth and a scope:
+
+- **Quick:** confirmed openings and a sample of admissions pages, in about a minute.
+- **Standard:** every PI page plus one linked “join us” page, faculty directories and recent papers.
+- **Deep:** every PI page with up to three linked pages each, all admissions and AI-policy pages, directories, new leads, and recent papers with abstracts. It takes ten minutes or more.
+- **Scope:** all PIs, your shortlist, or only the selected PI. Each detail panel and PI Radar also has **Re-read their pages** for one PI.
+
+The scraper reads each PI's profile, homepage, lab site and recruiting pages, and it follows only links that belong to that person. A page that lists many people (a lab directory or a program's “who is recruiting” roster) is read only where it names the PI, so another lab's opening is never attributed to them. Every finding keeps the exact sentence, its page and the time it was read:
+
+- recruiting statements, sorted into an opening for the chosen intake, an opening with no intake, a general invitation, or a closure
+- rules for contacting the PI
+- the steps they list for applicants
+- their stance on AI-written email
+- program AI policies
+- recent papers from OpenAlex
+
+An opening stated for the chosen intake confirms the PI's recruiting status. A stated closure sends a catalog opening to review. Results appear under **Openings**, in each detail panel, and in the Studio.
+
+The scraper respects robots.txt and its Crawl-delay, reads one page at a time per site, and never bypasses a login, a 403 or a CAPTCHA. A page that fails to load never replaces findings that were verified earlier. Results go to `data/live/live.json` and a readable `data/live/CHANGES.md`. Findings for custom targets stay in the gitignored `private/live-custom.json`. The curated catalog is never edited. The same refresh runs from the terminal:
 
 ```sh
-node phd-workspace/scripts/scrape.mjs          # full run, about three minutes
-node phd-workspace/scripts/scrape.mjs --quick  # small sample
+node phd-workspace/scripts/scrape.mjs --deep            # what the Deep button runs
+node phd-workspace/scripts/scrape.mjs --quick           # small sample
+node phd-workspace/scripts/scrape.mjs --ids=yifan-peng  # selected PIs or programs
+node phd-workspace/scripts/scrape.mjs --cycle="Fall 2028"
 ```
 
-`.github/workflows/phd-refresh.yml` runs the scraper and the tests every morning and commits changes in `data/live`. GitHub runs scheduled workflows only from the default branch, so merge the workflow to `main`. To refresh another branch, set the repository variable `PHD_WORKSPACE_BRANCH`. The local server reads `data/live/live.json` on every request, so `git pull` is enough to see new results. The Cloudflare bundle includes the copy present at build time.
+Set `OPENALEX_API_KEY` to use your own OpenAlex key instead of the shared free daily budget. The scheduled GitHub workflow (`.github/workflows/phd-refresh.yml`) is paused; run `gh workflow enable "PhD tracker refresh"` to resume it. The hosted Cloudflare copy cannot run a refresh. It shows the results bundled at build time.
 
-## Drafts and evidence
+## Application Studio
 
-Select an eligible faculty member or program and choose **Tailor all documents**. The Studio builds a coach brief for that target (positioning, lead research question, opening, research bridges, talking points, risks, and a checklist), then drafts the CV, SOP, personal statement, research statement, supplemental essay, outreach email, follow-up email, and a one-page research snapshot from it. Openings, research questions, and reflections come from your own drafts where possible. The CV keeps every role and reorders bullets and projects by relevance to the target. Strategy settings apply to all eight documents for a target. The settings control emphasis, voice, evidence, and document length. Generation preserves past edits as versions. Download the displayed draft as text or use **Print / PDF** for a formatted copy. Personal statements and supplements use placeholders until you supply the relevant story or response.
+The Studio is a research-fit coach, not a ghostwriter. It works in four steps for each target:
 
-Use **Evidence Library → Import evidence** to review a JSON array before saving it on this device. Items require `title` and `summary`, with optional `kind`, `details`, `themeIds`, and `year`. Shortlists, notes, private evidence, and drafts are browser-local and browser-specific. Sanitized lab evidence in the gitignored `private/` folder loads only in the local preview and stays out of drafts until you turn on **Use lab evidence in tailored drafts** in the Evidence Library. Optional Cloudflare AI polish reconstructs the template from public evidence and selected settings. Imported facts, document edits, and personal input stay on the device.
+1. **PI Radar:** what this PI asks for, with sources. It shows recruiting, contact and AI-stance quotes, their instructions and listed steps, recent papers newest first, the program's AI policy, and red and green flags. Where their pages say nothing, it shows general guidance, labelled as such.
+2. **Read & Think:**
+   - A reading protocol for their most relevant recent papers: questions first, a reading timer, and comprehension probes from the abstract. A paper counts as read after four real answers and ten minutes.
+   - An idea forge with research questions built from your projects across data science, social data science, people analytics, clinical research and public health. Rewrite the one you would defend.
+   - Skill-transfer frames and the Why-PhD interview.
+   - A writing sample used for voice matching.
+3. **Write:** each document is built slot by slot from what this PI looks for, then assembled. The Slop-O-Meter reviews every draft:
+   - interchangeability: the swap test against the 50 most similar professors, aiming for under 20
+   - engagement depth from L0 to L4, with at least one L3 or L4 sentence in an email and two in an SOP
+   - claim, source and date checks on every fact
+   - stock AI phrases and the human-token share
+   - voice match, the fit argument, and the PI's 30-second read
+
+   A checklist blocks **Mark ready to send** until the PI's instructions are met.
+4. **Send & Follow-up:** the pipeline from Discover to Outcome, follow-up timing, and a table that shows whether your emails to different PIs say different things.
+
+Coach Mode is the default: you write every sentence. **Draft Mode** is opt-in per target, after you confirm the program and PI allow AI-drafted text. It marks generated paragraphs `[APPLICANT TO REWRITE: …]`, and export stays locked until you rewrite them. A PI who discourages AI-written email, or a program that prohibits AI drafting (Rackham), keeps Coach Mode locked. A program that prohibits AI outlines (Cornell) switches statements to Compliance mode, which only checks writing you did yourself. Exports also stay locked until you have read one of the PI's recent papers (for emails, the SOP and the research statement) and answered the Why-PhD interview (for statements). A logged **Export anyway** override is available. The CV is always generated from your verified record. Reading notes, ideas, answers and drafts stay in this browser.
+
+## Evidence
+
+Use **Evidence Library → Import evidence** to review a JSON array before saving it on this device. Items require `title` and `summary`, with optional `kind`, `details`, `themeIds`, and `year`. Shortlists, notes, private evidence, and drafts are browser-local and browser-specific. Sanitized lab evidence in the gitignored `private/` folder loads only in the local preview and stays out of drafts until you turn on **Use lab evidence in tailored drafts** in the Evidence Library. Optional Cloudflare AI polish, available only in Draft Mode, rebuilds a draft from public evidence and marks every paragraph for rewriting. Imported facts, document edits, and personal input stay on the device.
 
 ## Deployment
 
