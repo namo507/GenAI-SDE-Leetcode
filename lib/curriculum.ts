@@ -10,7 +10,19 @@ import { z } from "zod";
 
 export const SCHEMA_VERSION = "1.0.0";
 
-export const ROLES = ["sde", "data-scientist", "data-analyst", "ml-engineer", "genai-engineer", "data-engineer"] as const;
+export const ROLES = [
+  "sde",
+  "data-scientist",
+  "data-analyst",
+  "ml-engineer",
+  "genai-engineer",
+  "data-engineer",
+  "people-data-scientist",
+  "people-analyst",
+  "social-data-scientist",
+  "public-health-data-scientist",
+  "informatics-scientist",
+] as const;
 export const ROLE_LABELS: Record<Role, string> = {
   sde: "Software engineer",
   "data-scientist": "Data scientist",
@@ -18,6 +30,11 @@ export const ROLE_LABELS: Record<Role, string> = {
   "ml-engineer": "ML engineer",
   "genai-engineer": "GenAI engineer",
   "data-engineer": "Data engineer",
+  "people-data-scientist": "People data scientist",
+  "people-analyst": "People analytics analyst",
+  "social-data-scientist": "Social data scientist",
+  "public-health-data-scientist": "Public health data scientist",
+  "informatics-scientist": "Informatics scientist",
 };
 
 export const DOMAINS = [

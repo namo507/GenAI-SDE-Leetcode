@@ -25,4 +25,10 @@ export const ROUTES = [
   "/learn/statistics/information-theory",
   "/learn/statistics/sampling-selection-bias",
   "/learn/deep-learning/numerical-stability",
+  "/learn/statistics/epidemiologic-measures",
+  "/learn/analytics/people-metrics-attrition",
+  "/learn/advanced-ml/network-analysis",
+  "/learn/data-engineering/health-data-standards",
+  "/learn/llm/llm-annotation-measurement",
+  "/roadmap/w11-d05",
 ];

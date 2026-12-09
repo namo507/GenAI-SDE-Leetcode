@@ -181,9 +181,9 @@ const windowLab: LabDefinition = {
 
 const joinLab: LabDefinition = {
   id: "join-fanout", title: "Catch the join that changes your metric", domain: "sql",
-  roles: ["sde", "data-scientist", "data-analyst", "ml-engineer", "data-engineer", "genai-engineer"], minutes: 14,
+  roles: ["sde", "data-scientist", "data-analyst", "ml-engineer", "data-engineer", "genai-engineer", "people-analyst", "people-data-scientist", "public-health-data-scientist", "informatics-scientist"], minutes: 14,
   summary: "Inspect an equality join row by row. Duplicate dimension keys inflate sums, missing keys change coverage, and COUNT(*) does not mean COUNT of matched rows.",
-  topicIds: ["w02-d01-joins-and-keys", "w02-d01-sql-query-order", "w06-d01-data-quality-eda"],
+  topicIds: ["w02-d01-joins-and-keys", "w02-d01-sql-query-order", "w06-d01-data-quality-eda", "w11-d01-record-linkage"],
   controls: [
     { key: "copies", label: "Dimension rows with key c1", min: 1, max: 4, step: 1, defaultValue: 2, unit: "rows", help: "Orders o1 and o2 both have customer c1. Every duplicate dimension row creates another matching joined row." },
     { key: "includeC3", label: "Customer c3 dimension row", min: 0, max: 1, step: 1, defaultValue: 1, help: "Removing c3 creates another unmatched order.", options: [{ value: 0, label: "Missing" }, { value: 1, label: "Present" }] },
@@ -232,9 +232,9 @@ const joinLab: LabDefinition = {
 
 const bayesLab: LabDefinition = {
   id: "bayes-base-rates", title: "See Bayes' rule in 10,000 items", domain: "statistics",
-  roles: ["data-scientist", "data-analyst", "ml-engineer", "genai-engineer"], minutes: 12,
+  roles: ["data-scientist", "data-analyst", "ml-engineer", "genai-engineer", "public-health-data-scientist", "informatics-scientist", "social-data-scientist", "people-data-scientist"], minutes: 12,
   summary: "Build a four-cell natural-frequency table. Change the base rate and detector quality, then see why a sensitive detector can still produce mostly false alarms.",
-  topicIds: ["w05-d01-probability-distributions", "w05-d04-bayesian-ab", "w07-d03-classification-metrics"],
+  topicIds: ["w05-d01-probability-distributions", "w05-d04-bayesian-ab", "w07-d03-classification-metrics", "w11-d04-computable-phenotypes"],
   controls: [
     { key: "prevalence", label: "Actual positive base rate", min: 1, max: 50, step: 1, defaultValue: 1, unit: "%", help: "The percentage of 10,000 manufactured items that truly have the target defect. This is a quality-control teaching example." },
     { key: "sensitivity", label: "Sensitivity", min: 50, max: 100, step: 5, defaultValue: 90, unit: "%", help: "P(flagged | truly positive): the detector catches this share of defective items." },
@@ -283,9 +283,9 @@ const bayesLab: LabDefinition = {
 
 const simpsonLab: LabDefinition = {
   id: "simpsons-paradox", title: "Find the audience hidden inside an average", domain: "analytics",
-  roles: ["data-analyst", "data-scientist", "ml-engineer", "data-engineer"], minutes: 15,
+  roles: ["data-analyst", "data-scientist", "ml-engineer", "data-engineer", "people-analyst", "people-data-scientist", "social-data-scientist", "public-health-data-scientist"], minutes: 15,
   summary: "Move the audience mix while keeping cohort rates explicit. Make a variant win within both cohorts yet lose overall, then separate descriptive standardization from causal evidence.",
-  topicIds: ["w06-d02-metrics-funnels", "w06-d03-cohort-retention", "w08-d04-causal-identification"],
+  topicIds: ["w06-d02-metrics-funnels", "w06-d03-cohort-retention", "w08-d04-causal-identification", "w05-d04-standardized-rates"],
   controls: [
     { key: "aEasy", label: "A visitors from the easy cohort", min: 10, max: 90, step: 10, defaultValue: 90, unit: "%", help: "A has 1,000 visitors. Easy-cohort conversion is 80%; hard-cohort conversion is 30%." },
     { key: "bEasy", label: "B visitors from the easy cohort", min: 10, max: 90, step: 10, defaultValue: 10, unit: "%", help: "B also has 1,000 visitors. Different audience weights can change its overall rate." },
@@ -333,9 +333,9 @@ const simpsonLab: LabDefinition = {
 
 const thresholdLab: LabDefinition = {
   id: "classification-threshold", title: "Move a threshold, pay for the mistakes", domain: "ml",
-  roles: ["data-scientist", "ml-engineer", "data-analyst", "genai-engineer"], minutes: 14,
+  roles: ["data-scientist", "ml-engineer", "data-analyst", "genai-engineer", "people-data-scientist", "people-analyst", "social-data-scientist", "public-health-data-scientist", "informatics-scientist"], minutes: 14,
   summary: "Turn fixed scores into decisions, inspect every confusion-matrix outcome, and change the cost of false positives and false negatives without retraining a model.",
-  topicIds: ["w07-d03-classification-metrics", "w07-d02-linear-logistic-regression", "w07-d01-splits-and-leakage"],
+  topicIds: ["w07-d03-classification-metrics", "w07-d02-linear-logistic-regression", "w07-d01-splits-and-leakage", "w07-d05-fairness-audits"],
   controls: [
     { key: "threshold", label: "Positive decision threshold", min: 5, max: 100, step: 5, defaultValue: 50, unit: "% score", help: "Predict positive when score is greater than or equal to this threshold. The ten scores and true labels remain fixed." },
     { key: "fpCost", label: "Cost of a false positive", min: 1, max: 10, step: 1, defaultValue: 1, unit: "hypothetical units", help: "One cost per negative item incorrectly flagged. Correct decisions cost zero in this simplified model." },

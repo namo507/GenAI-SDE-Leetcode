@@ -195,8 +195,8 @@ export const systemsAiLabs: LabDefinition[] = [
     references: [{ title: "Amazon Builders' Library: timeouts, retries and jitter", url: "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" }, { title: "Redis documentation: key expiration", url: "https://redis.io/docs/latest/commands/expire/" }],
   },
   {
-    id: "streaming-watermarks", title: "Watermarks, late events and retained state", domain: "data-engineering", roles: ["data-engineer", "data-scientist", "data-analyst", "ml-engineer"], minutes: 15,
-    summary: "Replay an out-of-order stream. Trade earlier results against late updates and inspect exactly which records get dropped.", topicIds: ["w11-d03-streaming-windows"],
+    id: "streaming-watermarks", title: "Watermarks, late events and retained state", domain: "data-engineering", roles: ["data-engineer", "data-scientist", "data-analyst", "ml-engineer", "public-health-data-scientist", "informatics-scientist"], minutes: 15,
+    summary: "Replay an out-of-order stream. Trade earlier results against late updates and inspect exactly which records get dropped.", topicIds: ["w11-d03-streaming-windows", "w11-d03-public-health-surveillance"],
     controls: [
       { key: "lag", label: "Watermark lag", min: 0, max: 12, step: 1, defaultValue: 2, unit: "s", help: "Watermark = maximum event time seen before this record minus this lag." },
       { key: "allowance", label: "Allowed lateness", min: 0, max: 12, step: 1, defaultValue: 4, unit: "s", help: "Retain a closed window until watermark reaches window end plus this allowance." },

@@ -30,15 +30,15 @@ Every lab has a physical ELI5 analogy with a stated limit, a Senior explanation 
 | `rag-retrieval` | Candidate count, fixture reranking, authorization and token budget separate candidate recall from evidence reaching context |
 | `agent-guardrails` | Scoped capability, trusted approval, execution/step budgets and idempotency control a fictional tool-call trace |
 
-There are 12 dynamic prediction questions, 24 misconception challenges, 12 self-graded lab transfer cases and six role transfer cases. They are additional to the curriculum's 382 topic/practice-bank items. Repeating a known question is practice, not independent evidence of broad mastery.
+There are 12 dynamic prediction questions, 24 misconception challenges, 12 self-graded lab transfer cases and 11 role transfer cases. They are additional to the curriculum's 477 topic/practice-bank items. Repeating a known question is practice, not independent evidence of broad mastery.
 
 ## Theory and speaking practice
 
 Five new complete lessons explain vector/matrix geometry, derivatives and the chain rule, entropy/cross-entropy/KL, sampling and selection bias, and numerical stability. They include paired programs, tests, narrated diagrams, edge cases and deliberate incorrect examples.
 
-Every one of the 101 lessons has an explain-back workspace: a plain-language explanation, an assumption, a counterexample, an optional 60-second speaking timer and a self-check linked to that lesson's objectives and invariant. Saving writing does not automatically grade it or mark a topic mastered. A learner must explicitly record a self-assessment to create an attempt.
+Every one of the 124 lessons has an explain-back workspace: a plain-language explanation, an assumption, a counterexample, an optional 60-second speaking timer and a self-check linked to that lesson's objectives and invariant. Saving writing does not automatically grade it or mark a topic mastered. A learner must explicitly record a self-assessment to create an attempt.
 
-Six role paths connect foundations, experiments, a transfer case, role capstones and timed mocks. They cover software engineer, data scientist, data analyst, ML engineer, data engineer and GenAI engineer. All underlying topic, experiment, project and mock identifiers are checked against the actual catalogs.
+Eleven role paths connect foundations, experiments, a transfer case, role capstones and timed mocks. They cover software engineer, data scientist, data analyst, ML engineer, data engineer, GenAI engineer, people data scientist, people analytics analyst, social data scientist, public health data scientist and informatics scientist. The five research-track paths add a preparation guide: what those interviews test, strengths a survey or health research background brings, gaps to close and a four-phase lesson plan. All underlying topic, experiment, project and mock identifiers, including guide lessons, are checked against the actual catalogs.
 
 ## Progress compatibility and privacy
 

@@ -43,6 +43,7 @@ describe("experiment catalog and role journeys", () => {
       path.projectIds.forEach((id) => expect(projects.some((project) => project.id === id), id).toBe(true));
       expect(mockLoops.some((loop) => loop.id === path.mockLoopId), path.mockLoopId).toBe(true);
       expect(path.mission.rubric.length).toBeGreaterThanOrEqual(4);
+      for (const phase of path.guide?.plan ?? []) phase.topicIds.forEach((id) => expect(curriculum.topics.some((topic) => topic.id === id), `${path.role}: ${id}`).toBe(true));
     }
   });
   it("bounds imported experiment inputs and preserves older v1 exports", () => {

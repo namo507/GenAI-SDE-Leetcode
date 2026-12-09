@@ -87,7 +87,12 @@
                 "data-analyst",
                 "ml-engineer",
                 "genai-engineer",
-                "data-engineer"
+                "data-engineer",
+                "people-data-scientist",
+                "people-analyst",
+                "social-data-scientist",
+                "public-health-data-scientist",
+                "informatics-scientist"
               ]
             }
           },
@@ -303,7 +308,12 @@
                 "data-analyst",
                 "ml-engineer",
                 "genai-engineer",
-                "data-engineer"
+                "data-engineer",
+                "people-data-scientist",
+                "people-analyst",
+                "social-data-scientist",
+                "public-health-data-scientist",
+                "informatics-scientist"
               ]
             }
           },
@@ -1448,7 +1458,12 @@
             "data-analyst",
             "ml-engineer",
             "genai-engineer",
-            "data-engineer"
+            "data-engineer",
+            "people-data-scientist",
+            "people-analyst",
+            "social-data-scientist",
+            "public-health-data-scientist",
+            "informatics-scientist"
           ]
         },
         "title": {
@@ -1591,7 +1606,12 @@
               "data-analyst",
               "ml-engineer",
               "genai-engineer",
-              "data-engineer"
+              "data-engineer",
+              "people-data-scientist",
+              "people-analyst",
+              "social-data-scientist",
+              "public-health-data-scientist",
+              "informatics-scientist"
             ]
           }
         },
@@ -1615,7 +1635,8 @@
                   "product-case",
                   "system-design",
                   "genai",
-                  "behavioral"
+                  "behavioral",
+                  "research-design"
                 ]
               },
               "title": {

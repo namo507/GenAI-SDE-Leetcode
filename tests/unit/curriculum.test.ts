@@ -6,6 +6,7 @@ import { CATEGORIES, CurriculumSchema, DAY_KINDS, FlowSchema, R_PACKAGE_ALLOWLIS
 import { buildSchemaDocument } from "@/lib/schema-doc";
 import { SUPPORTED_R_EXPECTATIONS, rTestProgram } from "@/lib/runtime/harness";
 import { referencedRPackages } from "@/lib/runtime/r";
+import { ROLE_PATCHES } from "@/content/roles";
 
 describe("curriculum contract", () => {
   it("has exactly 16 weeks of 7 days in the fixed day order", () => {
@@ -83,6 +84,14 @@ describe("curriculum contract", () => {
     for (const role of ROLES) {
       const n = curriculum.topics.filter((t) => t.roles.includes(role)).length;
       expect(n, role).toBeGreaterThanOrEqual(20);
+    }
+    // A misspelled id in a role patch would silently tag nothing.
+    const ids = new Set(curriculum.topics.map((t) => t.id));
+    for (const id of Object.keys(ROLE_PATCHES)) expect(ids.has(id), id).toBe(true);
+    // Every mock loop and project serves a role that has a loop and capstones of its own.
+    for (const role of ROLES) {
+      expect(mockLoops.some((loop) => loop.roles.includes(role)), role).toBe(true);
+      expect(projects.filter((project) => project.role === role).length, role).toBeGreaterThanOrEqual(2);
     }
   });
 
