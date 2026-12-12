@@ -65,7 +65,14 @@ export default function Home() {
             </Link>{" "}
             without setting anything up.
           </p>
-          <Link className="tp-btn tp-btn--secondary w-fit" href="/labs">Open the Learning Studio</Link>
+          <div className="flex flex-wrap gap-2">
+            <Link className="tp-btn tp-btn--secondary w-fit" href="/labs">
+              Open the Learning Studio
+            </Link>
+            <Link className="tp-btn tp-btn--ghost w-fit" href="#leetcode-atlas">
+              Jump to LeetCode Solution Atlas
+            </Link>
+          </div>
         </div>
         <Onboarding />
       </section>
