@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Code, FlaskConical, Gauge, Repeat, Workflow } from "lucide-react";
 import { TRACK_LABELS } from "@/lib/curriculum";
-import { catalog, contentCounts } from "@/lib/site";
+import { LeetCodeAtlasSection } from "@/components/practice/LeetCodeAtlasSection";
+import { catalog, contentCounts, practiceSets } from "@/lib/site";
 import { Onboarding } from "@/components/onboarding/Onboarding";
 
 const FEATURES = [
@@ -83,6 +84,8 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      <LeetCodeAtlasSection topics={catalog.topics} sets={practiceSets} />
     </div>
   );
 }
