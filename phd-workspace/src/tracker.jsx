@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowDownUp, ArrowRight, BadgeCheck, Bookmark, Bot, Building2, CalendarDays, Check, ChevronDown, ChevronRight, ClipboardList,
-  GraduationCap, Hourglass, Lightbulb, ListFilter, Mail, Microscope, PencilLine, Plus, Quote, Radar, RefreshCw, Search, ShieldCheck, Sparkles,
+  FileText, GraduationCap, Hourglass, Lightbulb, ListFilter, Mail, Microscope, PencilLine, Plus, Quote, Radar, RefreshCw, Search, ShieldCheck, Sparkles,
   Telescope, Trash2, UserPlus, X,
 } from 'lucide-react';
 import { expectationsFor } from './coach.mjs';
@@ -170,7 +170,7 @@ function LiveEvidence({ row, live, policies, cycle, refresher }) {
 }
 
 /** PIs whose own pages state an opening for the chosen intake, with the exact sentence and where it was read. */
-function Openings({ rows, live, policies, cycle, openStudio, select, refresher }) {
+function Openings({ rows, live, policies, cycle, openCV, openStudio, select, refresher }) {
   const withRecord = rows.filter(row => row.faculty && row.opening);
   const current = withRecord.filter(row => row.opening.state === 'current').sort((a, b) => Number(a.deadlineClosed) - Number(b.deadlineClosed) || b.score - a.score);
   const other = withRecord.filter(row => ['undated', 'general'].includes(row.opening.state)).sort((a, b) => b.score - a.score);
@@ -199,6 +199,7 @@ function Openings({ rows, live, policies, cycle, openStudio, select, refresher }
         {expectations.ai.level !== 'unknown' && <span className={`status ${aiTone[expectations.ai.level]}`}><Bot size={11} />{aiLabels[expectations.ai.level]}</span>}
       </div>
       <div className="heading-actions lead-actions">
+        <button type="button" className="btn outline" onClick={() => openCV(row.id)}><FileText size={15} /> Tailor CV</button>
         {eligibleGRE.has(row.gre) && <button type="button" className="btn outline" onClick={() => openStudio(row.id)}><PencilLine size={15} /> Prepare for {row.faculty.name.split(' ')[0]}</button>}
         <button type="button" className="btn blank-btn" onClick={() => select(row)}>Details <ArrowRight size={14} /></button>
       </div>
@@ -214,7 +215,7 @@ function Openings({ rows, live, policies, cycle, openStudio, select, refresher }
   </div>;
 }
 
-function Panel({ row, rows, data, state, openStudio, setStage, setNote, toggleSave, removeCustom, live, policies, refresher }) {
+function Panel({ row, rows, data, state, openCV, openStudio, setStage, setNote, toggleSave, removeCustom, live, policies, refresher }) {
   if (!row) return <aside className="dossier"><Blank title="Select a match" message="Open a faculty member or doctoral program to review the sources and tailor your documents." /></aside>;
   const { faculty, program, school } = row;
   const title = faculty?.name ?? program.name;
@@ -226,7 +227,8 @@ function Panel({ row, rows, data, state, openStudio, setStage, setNote, toggleSa
       <p>{school.name} <span>·</span> {program.name}</p>
       {faculty?.title && <p className="faculty-title">{faculty.title}</p>}
       <div className="dossier-actions">
-        {eligibleGRE.has(row.gre) && <button type="button" className="btn primary" onClick={() => openStudio(row.id)}><PencilLine size={16} /> Tailor all documents <ArrowRight size={16} /></button>}
+        <button type="button" className="btn primary" onClick={() => openCV(row.id)}><FileText size={16} /> Tailor CV</button>
+        {eligibleGRE.has(row.gre) && <button type="button" className="btn outline" onClick={() => openStudio(row.id)}><PencilLine size={16} /> Tailor all documents <ArrowRight size={16} /></button>}
         <button type="button" className="btn outline" onClick={toggleSave} aria-label={row.saved ? 'Remove from shortlist' : 'Save to shortlist'}>
           {row.saved ? <Check size={16} /> : <Bookmark size={16} />}{row.saved ? 'Saved' : 'Save'}
         </button>
@@ -344,7 +346,7 @@ function Leads({ data, leads, promote, dismiss }) {
   </article>)}</div>;
 }
 
-export function Tracker({ data, rows, leads, state, update, toggleSave, openStudio, refreshInfo, live, checkSources, policies, refresher }) {
+export function Tracker({ data, rows, leads, state, update, toggleSave, openCV, openStudio, refreshInfo, live, checkSources, policies, refresher }) {
   const [view, setView] = useState('matches');
   const [search, setSearch] = useState('');
   const [scope, setScope] = useState('eligible');
@@ -419,11 +421,12 @@ export function Tracker({ data, rows, leads, state, update, toggleSave, openStud
         {id === 'openings' && openingsCount > 0 && <span className="tab-count">{openingsCount}</span>}
         {id === 'saved' && <span className="tab-count">{rows.filter(row => row.saved).length}</span>}
         {id === 'leads' && visibleLeads.length > 0 && <span className="tab-count">{visibleLeads.length}</span>}</button>)}
+      <button type="button" className="cv-tab" onClick={() => openCV(selected?.id || state.targetId || rows[0].id)}><FileText size={15} /> CV tailoring</button>
     </div><span className="source-indicator"><span className={refreshInfo?.lastRun || live?.generatedAt ? 'live-dot' : 'accent-dot'} />
       {live?.generatedAt ? `Pages read ${formatDate(live.generatedAt)}` : refreshInfo?.lastRun ? `Checked ${formatDate(refreshInfo.lastRun)}` : `Research checked ${formatDate(data.ranking.checkedAt)}`}</span></div>
     {view === 'schools' ? <SchoolList data={data} rows={rows} openSchool={openSchool} />
       : view === 'openings' ? <section className="matches-panel leads-panel" aria-label={`Openings for ${state.preferredCycle}`}>
-        <Openings rows={rows} live={live} policies={policies} cycle={state.preferredCycle} openStudio={openStudio} refresher={refresher}
+        <Openings rows={rows} live={live} policies={policies} cycle={state.preferredCycle} openCV={openCV} openStudio={openStudio} refresher={refresher}
           select={row => { update(current => ({ ...current, selectedId: row.id })); setView('matches'); setSearch(row.faculty.name); setScope('any'); setRecruiting('any'); setFamily('all'); setPage(1); }} />
       </section>
       : view === 'leads' ? <section className="matches-panel leads-panel" aria-label="New faculty leads">
@@ -456,7 +459,7 @@ export function Tracker({ data, rows, leads, state, update, toggleSave, openStud
               <span>Page {activePage} of {totalPages}</span>
               <button type="button" className="btn outline" disabled={activePage === totalPages} onClick={() => setPage(activePage + 1)}>Next</button></div>}
           </section>
-          <Panel row={selected} rows={rows} data={data} state={state} openStudio={openStudio} toggleSave={() => toggleSave(selected.id)} live={live} policies={policies} refresher={refresher}
+          <Panel row={selected} rows={rows} data={data} state={state} openCV={openCV} openStudio={openStudio} toggleSave={() => toggleSave(selected.id)} live={live} policies={policies} refresher={refresher}
             removeCustom={id => update(current => ({ ...current, customTargets: (current.customTargets ?? []).filter(item => item.id !== id), targetId: current.targetId === id ? '' : current.targetId }))}
             setStage={(id, stage) => update(s => ({ ...s, saved: { ...s.saved, [id]: { ...s.saved[id], stage } } }))}
             setNote={(id, note) => update(s => ({ ...s, saved: { ...s.saved, [id]: { ...s.saved[id], note } } }))} />

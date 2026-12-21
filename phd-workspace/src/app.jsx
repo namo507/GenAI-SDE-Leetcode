@@ -4,6 +4,7 @@ import {
   ArrowRight, BookOpen, ChevronDown, GraduationCap, LayoutGrid, LockKeyhole, Menu, PencilLine,
   Radar, RefreshCw, X,
 } from 'lucide-react';
+import { CVTailor } from './cv/editor.jsx';
 import { Tracker } from './tracker.jsx';
 import { Studio, Library } from './studio.jsx';
 import { formatDate, Section } from './ui.jsx';
@@ -38,7 +39,7 @@ function normalizePrivate(value) {
   if (!value || typeof value !== 'object') return null;
   const evidence = (Array.isArray(value.evidence) ? value.evidence : []).filter(item => item?.title && item?.summary)
     .map((item, index) => ({ ...item, id: item.id || `lab-${index + 1}`, kind: item.kind || 'Experience', themeIds: Array.isArray(item.themeIds) ? item.themeIds : [], private: true }));
-  return { evidence, insights: value.insights && typeof value.insights === 'object' ? value.insights : null };
+  return { evidence, cvReference: value.cvReference, insights: value.insights && typeof value.insights === 'object' ? value.insights : null };
 }
 
 function Monitoring({ refresh, monitor, connection, live, refresher }) {
@@ -92,7 +93,12 @@ function Monitoring({ refresh, monitor, connection, live, refresher }) {
   </>;
 }
 
+function cvRoute() {
+  return route() === 'tracker' ? new URLSearchParams(location.hash.split('?')[1]).get('cv') : null;
+}
+
 function App() {
+  const [cvId, setCvId] = useState(cvRoute);
   const [state, update] = useState(readState);
   const [tab, setTab] = useState(route);
   const [monitor, setMonitor] = useState(null);
@@ -128,7 +134,9 @@ function App() {
     return [...scraped, ...discovered];
   }, [live, monitor]);
   const target = rows.find(row => row.id === state.targetId);
-  const eligible = rows.filter(row => eligibleGRE.has(row.gre));
+  const cvTarget = cvId && rows.find(row => row.id === cvId);
+  const eligible = cvTarget ? rows : rows.filter(row => eligibleGRE.has(row.gre));
+  const cvEvidence = useMemo(() => [...state.localEvidence, ...catalog.privateEvidence], [state.localEvidence, catalog]);
   const refresh = useCallback(async () => {
     try {
       const res = await fetch('/api/updates', { cache: 'no-store' });
@@ -165,13 +173,15 @@ function App() {
     catch { queueMicrotask(() => setStorageError(true)); }
   }, [state]);
   useEffect(() => {
-    const listener = () => { setTab(route()); setMobile(false); };
+    const listener = () => { setTab(route()); setCvId(cvRoute()); setMobile(false); };
     window.addEventListener('hashchange', listener);
     return () => window.removeEventListener('hashchange', listener);
   }, []);
 
   function go(next) {
-    if (tab !== next) window.scrollTo(0, 0);
+    if (tab !== next || cvId) window.scrollTo(0, 0);
+    if (cvTarget) update(current => ({ ...current, selectedId: cvTarget.id, targetId: cvTarget.id }));
+    setCvId(null);
     location.hash = next;
     setTab(next);
     setMobile(false);
@@ -182,6 +192,13 @@ function App() {
       if (saved[id]) delete saved[id]; else saved[id] = { stage: 'Discover', note: '', savedAt: new Date().toISOString() };
       return { ...current, saved };
     });
+  }
+  function openCV(id) {
+    update(current => ({ ...current, selectedId: id, targetId: id }));
+    location.hash = 'tracker?cv=' + encodeURIComponent(id);
+    window.scrollTo(0, 0);
+    setTab('tracker');
+    setCvId(id);
   }
   function openStudio(id) {
     update(current => ({ ...current, targetId: id, selectedId: id }));
@@ -211,20 +228,24 @@ function App() {
       <header className="topbar"><div className="breadcrumb"><button type="button" className="icon-btn mobile-toggle" onClick={() => setMobile(!mobile)} aria-label={mobile ? 'Close navigation' : 'Open navigation'}>{mobile ? <X size={20} /> : <Menu size={20} />}</button>
         <span>Workspace</span><span className="slash">/</span><strong>{nav[tab].label}</strong></div>
         <label className="target-picker"><span className="target-dot" /><span className="target-caption">ACTIVE TARGET</span>
-          <select id="active-target" value={state.targetId} onChange={e => {
+          <select id="active-target" value={cvTarget?.id || state.targetId} onChange={e => {
             const targetId = e.target.value;
+            if (cvTarget) return openCV(targetId);
             update(s => ({ ...s, targetId, selectedId: targetId || s.selectedId }));
           }} aria-label="Active target">
-            <option value="">Master profile</option>
+            {!cvTarget && <option value="">Master profile</option>}
             {eligible.map(row => <option value={row.id} key={row.id}>{targetName(row)} · {row.school.name}</option>)}
             {target && !eligible.some(row => row.id === target.id) && <option value={target.id}>{targetName(target)} · review needed</option>}
           </select><ChevronDown size={14} /></label>
       </header>
       <main id="main" className="page" tabIndex="-1">
         {storageError && <p role="alert" className="alert">Browser storage is unavailable. Download your work before closing this page.</p>}
-        <div hidden={tab !== 'tracker'}><Tracker data={catalog} rows={rows} leads={leads} live={live} state={state} update={update} openStudio={openStudio}
+        {tab === 'tracker' && cvTarget && <CVTailor key={cvTarget.id + state.preferredCycle} row={cvTarget} rows={rows} profile={profile}
+          live={live} policies={policies} state={state} update={update} reference={privateData?.cvReference} library={cvEvidence}
+          openCV={openCV} back={() => go('tracker')} />}
+        <div hidden={tab !== 'tracker' || Boolean(cvTarget)}><Tracker openCV={openCV} data={catalog} rows={rows} leads={leads} live={live} state={state} update={update} openStudio={openStudio}
           toggleSave={toggleSave} refreshInfo={monitor} checkSources={() => go('sources')} policies={policies} refresher={refresher} /></div>
-        {tab === 'studio' && <Studio key={state.targetId} profile={profile} rows={rows} state={state} update={update} target={target} go={go}
+        {tab === 'studio' && <Studio openCV={openCV} key={state.targetId} profile={profile} rows={rows} state={state} update={update} target={target} go={go}
           canPolish={Boolean(monitor?.aiConfigured)} privateData={privateData} live={live} policies={policies} refresher={refresher} />}
         {tab === 'library' && <Library profile={profile} localEvidence={state.localEvidence} update={update} privateData={privateData} usePrivate={usePrivate} />}
         {tab === 'sources' && <Monitoring refresh={() => { setConnection('loading'); void refresh(); void loadLive(); }} monitor={monitor} connection={connection} live={live} refresher={refresher} />}

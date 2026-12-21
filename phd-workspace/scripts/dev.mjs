@@ -36,8 +36,9 @@ async function localData(pathname) {
   if (pathname === '/api/private') {
     const evidence = await readOptionalJson('private/slack-evidence.json');
     const insights = await readOptionalJson('private/slack-insights.json');
-    if (!evidence && !insights) return null;
-    return { evidence: Array.isArray(evidence) ? evidence : evidence?.evidence ?? [], insights: insights ?? evidence?.insights ?? null };
+    const cvReference = await readOptionalJson('private/cv-reference.json');
+    if (!evidence && !insights && !cvReference) return null;
+    return { cvReference, evidence: Array.isArray(evidence) ? evidence : evidence?.evidence ?? [], insights: insights ?? evidence?.insights ?? null };
   }
   return undefined;
 }

@@ -55,7 +55,7 @@ function assembleSlots(type, slots, values, expectations, profile) {
   return slots.map(slot => text(slot.id)).filter(Boolean).join('\n\n');
 }
 
-export function Studio({ profile, rows, state, update, target, go, canPolish, privateData, live, policies, refresher }) {
+export function Studio({ openCV, profile, rows, state, update, target, go, canPolish, privateData, live, policies, refresher }) {
   const [step, setStep] = useState(target?.faculty ? 'radar' : 'write');
   const [type, setType] = useState(target?.faculty ? 'outreach' : 'sop');
   const [writeView, setWriteView] = useState('');
@@ -259,6 +259,7 @@ export function Studio({ profile, rows, state, update, target, go, canPolish, pr
         <h1>Application Studio</h1><p>A research-fit coach, not a ghostwriter: read their work, form your own idea, then write and check it against what this PI asks for.</p></div>
       <div className="heading-actions">
         <button className="btn outline" type="button" onClick={() => go('tracker')}><ArrowLeft size={16} /> Back to tracker</button>
+        {target && <button className="btn outline" type="button" onClick={() => openCV(target.id)}><FileText size={16} /> CV tailoring & PDF</button>}
         <button className="btn primary" type="button" onClick={generateAll}><Wand2 size={16} /> {draftOn ? 'Tailor CV and drafts' : 'Tailor CV'}</button>
       </div>
     </section>

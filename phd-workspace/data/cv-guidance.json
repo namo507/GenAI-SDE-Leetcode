@@ -1,0 +1,1180 @@
+{
+  "stanford-bmds": {
+    "url": "https://biosciences.stanford.edu/how-to-apply/",
+    "note": "A current CV or résumé goes under Experience. Biosciences places particular weight on research and allows additional entries beyond the six on the form.",
+    "emphasis": [
+      "research",
+      "education"
+    ]
+  },
+  "stanford-cs": {
+    "url": "https://www.cs.stanford.edu/admissions/phd-admissions-frequently-asked-questions",
+    "note": "List all publications and your website on both the résumé and the supplementary form. The FAQ’s two-page limit applies to the statement of purpose.",
+    "emphasis": [
+      "publications",
+      "research"
+    ]
+  },
+  "stanford-epi": {
+    "url": "https://med.stanford.edu/epidemiology-dept/education/phd-ecr2/phd-apply.html",
+    "note": "The required CV should cover relevant employment and research. The department asks applicants to use their own words and judgment in all written materials.",
+    "emphasis": [
+      "research",
+      "experience"
+    ]
+  },
+  "stanford-psych": {
+    "url": "https://psychology.stanford.edu/admissions/phd-admissions",
+    "note": "Psychology weighs research training heavily and considers potential for both research and teaching. Identify the work you carried out independently.",
+    "emphasis": [
+      "research",
+      "teaching"
+    ],
+    "criteriaOnly": true
+  },
+  "stanford-stats": {
+    "url": "https://statistics.stanford.edu/admissions/statistics-phd-admissions/phd-admissions-requirements-and-procedures",
+    "note": "Upload your CV or résumé under Experience. Reviewers may skip optional papers, so summarize important results in the CV. Revisions close at submission.",
+    "emphasis": [
+      "research",
+      "publications"
+    ]
+  },
+  "harvard-cs": {
+    "url": "https://gsas.harvard.edu/apply/applying-to-degree-programs",
+    "note": "GSAS requires your own writing, including the CV and employment history. Generative AI may suggest minor edits or flag grammar errors. It may not develop the content.",
+    "emphasis": [
+      "research",
+      "education"
+    ]
+  },
+  "uiuc-cs": {
+    "url": "https://siebelschool.illinois.edu/admissions/graduate/applications-process-requirements",
+    "note": "Illinois uses the CV to help identify assistantship candidates. Include education, jobs, research, publications, awards, affiliations and examples of leadership.",
+    "emphasis": [
+      "research",
+      "experience",
+      "publications",
+      "awards",
+      "service"
+    ]
+  },
+  "uiuc-info": {
+    "url": "https://ischool.illinois.edu/academics/graduate/phd-information-sciences/apply",
+    "note": "A CV is required. The iSchool looks for research promise and faculty fit. Highlight projects and skills that support the methods in your separate research statement.",
+    "emphasis": [
+      "research",
+      "skills",
+      "projects"
+    ]
+  },
+  "uiuc-informatics": {
+    "url": "https://informatics.ischool.illinois.edu/academics/informatics/phd-informatics/",
+    "note": "A CV and a committed adviser are required. The program values independent work, interdisciplinary interests and alignment with faculty expertise.",
+    "emphasis": [
+      "research",
+      "projects",
+      "skills"
+    ]
+  },
+  "mit-eecs": {
+    "url": "https://www.eecs.mit.edu/academics/graduate-programs/admission-process/graduate-admissions-faqs/",
+    "note": "Upload a CV or résumé. EECS discourages sending copies of papers or awards. Supporting URLs can go in the application’s honors and fellowships field.",
+    "emphasis": [
+      "research",
+      "publications",
+      "awards"
+    ]
+  },
+  "mit-ses": {
+    "url": "https://idss.mit.edu/academics/ses/app-faq/",
+    "note": "Provide a CV or résumé. SES looks for sustained investigation and the capacity to benefit from feedback. Show how your quantitative work relates to social questions.",
+    "emphasis": [
+      "research",
+      "projects",
+      "skills"
+    ]
+  },
+  "umich-bioinfo": {
+    "url": "https://medschool.umich.edu/departments/computational-medicine-bioinformatics/education/phd-program",
+    "note": "Bioinformatics lists a résumé or CV. The same faculty review both direct and PIBS applications. Show how your computing or quantitative work relates to biological questions.",
+    "emphasis": [
+      "research",
+      "skills"
+    ]
+  },
+  "umich-bme": {
+    "url": "https://bme.umich.edu/academics/graduate/graduate-admissions/",
+    "note": "List research, jobs and skills, with authored papers, presentations and patents clearly identified. Add any non-degree, community college or study-abroad coursework.",
+    "emphasis": [
+      "research",
+      "publications",
+      "presentations",
+      "experience",
+      "skills"
+    ]
+  },
+  "umich-cse": {
+    "url": "https://cse.engin.umich.edu/academics/graduate/admissions/apply/",
+    "note": "Cover education and employment, publications, teaching, professional activities, volunteer work, community involvement and distinctions. The three-page cap is for the statement.",
+    "emphasis": [
+      "publications",
+      "teaching",
+      "experience",
+      "service",
+      "awards"
+    ]
+  },
+  "umich-info": {
+    "url": "https://www.si.umich.edu/admissions-aid/apply/how-do-i-apply-phd-information",
+    "note": "Upload a current CV or résumé. Use specific projects, coursework and methods to support the research preparation you discuss in the statement.",
+    "emphasis": [
+      "research",
+      "projects",
+      "education"
+    ]
+  },
+  "umich-mpsds": {
+    "url": "https://surveydatascience.isr.umich.edu/education/doctoral-program/admissions-process/",
+    "note": "Cover degrees, research, teaching and employment. Include professional memberships, volunteering, community work and honors where applicable.",
+    "emphasis": [
+      "research",
+      "teaching",
+      "experience",
+      "service",
+      "awards"
+    ]
+  },
+  "umich-tech-ops": {
+    "url": "https://michiganross.umich.edu/phd/admissions/application-requirements",
+    "note": "Ross requires an up-to-date CV or résumé. Check academic and professional dates against the separate statement of purpose, which has its own length guidance.",
+    "emphasis": [
+      "education",
+      "experience"
+    ]
+  },
+  "berkeley-cph": {
+    "url": "https://computationalhealth.ucsf.edu/admissions/",
+    "note": "A CV or résumé is required. The committee asks for one to three potential mentors on the application. Prioritize evidence relevant to those mentors.",
+    "emphasis": [
+      "research",
+      "projects"
+    ]
+  },
+  "berkeley-eecs": {
+    "url": "https://eecs.berkeley.edu/academics/graduate/research-programs/admissions/",
+    "note": "List education, employment, research, volunteer work and awards. EECS also invites planned coursework. Mark any future courses clearly.",
+    "emphasis": [
+      "education",
+      "research",
+      "experience",
+      "service",
+      "awards"
+    ]
+  },
+  "berkeley-info": {
+    "url": "https://www.ischool.berkeley.edu/programs/phd/admissions",
+    "note": "Upload a current CV as a PDF. Faculty evaluate how closely your research record and plans fit specific iSchool faculty. Show the projects that establish that connection.",
+    "emphasis": [
+      "research",
+      "projects",
+      "publications"
+    ]
+  },
+  "berkeley-stats": {
+    "url": "https://statistics.berkeley.edu/academics/phd/requirements",
+    "note": "Upload supplemental résumés as PDFs. The department values mathematical preparation, prior research and industry work relevant to your proposed research.",
+    "emphasis": [
+      "education",
+      "research",
+      "experience"
+    ]
+  },
+  "uw-biostat": {
+    "url": "https://www.biostat.washington.edu/apply/instructions",
+    "note": "Upload a PDF covering degrees, work, research, papers, posters, talks, awards and skills. Summarize achievements here because the program declines supplemental files.",
+    "emphasis": [
+      "research",
+      "publications",
+      "presentations",
+      "awards",
+      "skills"
+    ]
+  },
+  "uw-cse": {
+    "url": "https://www.cs.washington.edu/academics/graduate/phd-program/phd-admissions/how-apply/",
+    "note": "The Allen School sets no length or format restriction. Upload a current CV with detailed research accomplishments and technical skills.",
+    "emphasis": [
+      "research",
+      "skills"
+    ]
+  },
+  "uw-info": {
+    "url": "https://ischool.uw.edu/programs/phd/admissions/application-materials",
+    "note": "Upload a PDF with dated degrees, employment and community roles. Include research, honors, publications and talks where applicable. The iSchool has no preferred format.",
+    "emphasis": [
+      "research",
+      "education",
+      "experience",
+      "service",
+      "awards",
+      "publications",
+      "presentations"
+    ]
+  },
+  "uw-stats": {
+    "url": "https://stat.uw.edu/academics/graduate/applying",
+    "note": "Submit your résumé or CV online. The statement should expand on your record. Its one-to-two-page recommendation applies to that essay.",
+    "emphasis": [
+      "research",
+      "education"
+    ]
+  },
+  "wisc-bds": {
+    "url": "https://biostat.wisc.edu/education/prospective-students/how-to-apply/",
+    "note": "Submit a current CV or résumé. The program expects calculus, linear algebra, programming and data structures. Make relevant preparation easy to find.",
+    "emphasis": [
+      "education",
+      "skills"
+    ]
+  },
+  "wisc-cs": {
+    "url": "https://www.cs.wisc.edu/grad/programs/admissions/",
+    "note": "A CV or résumé is required. Faculty from several research areas review applications, so make your contributions clear to readers outside your specialty.",
+    "emphasis": [
+      "research",
+      "projects"
+    ]
+  },
+  "wisc-stats": {
+    "url": "https://stat.wisc.edu/graduate-admissions/phd-program/",
+    "note": "Upload a PDF. Match awards and research entries to the supplement, which also asks for a separate table of quantitative and computing courses.",
+    "emphasis": [
+      "research",
+      "awards",
+      "education"
+    ]
+  },
+  "ucsd-cse": {
+    "url": "https://cse.ucsd.edu/graduate/cse-graduate-application-checklist",
+    "note": "Use the Résumé/CV upload field. Check the final file before submitting because CSE declines résumé updates afterward.",
+    "emphasis": [
+      "research"
+    ]
+  },
+  "ucsd-ds": {
+    "url": "https://catalog.ucsd.edu/curric/DSC-gr.html",
+    "note": "The doctoral catalog emphasizes quantitative training and programming. Show evidence of algorithms, data organization, linear algebra, calculus, probability and statistics.",
+    "emphasis": [
+      "education",
+      "skills",
+      "projects"
+    ],
+    "criteriaOnly": true
+  },
+  "cornell-info": {
+    "url": "https://infosci.cornell.edu/phd-information-science/apply",
+    "note": "A résumé is optional. Include one when it adds evidence beyond your required materials, such as a specific research contribution.",
+    "emphasis": [
+      "research"
+    ]
+  },
+  "cornell-systems": {
+    "url": "https://www.duffield.cornell.edu/sys/ms-phd-admission-requirements/",
+    "note": "Submit a supplemental résumé in the writing sample section if appropriate. The program asks PhD applicants to secure faculty support before applying.",
+    "emphasis": [
+      "research",
+      "projects"
+    ]
+  },
+  "cmu-cs": {
+    "url": "https://www.cs.cmu.edu/education/graduate-admissions",
+    "note": "The School of Computer Science asks for a current résumé covering education, research, jobs, publications, scholarships, prizes, memberships and outside activities.",
+    "emphasis": [
+      "research",
+      "publications",
+      "experience",
+      "awards",
+      "service"
+    ]
+  },
+  "cmu-hci": {
+    "url": "https://www.hcii.cmu.edu/academics/phd-hci/admissions",
+    "note": "Attach a current CV with a research summary, publications, presentations and meetings or conferences attended. Distinguish attendance from presenting.",
+    "emphasis": [
+      "research",
+      "publications",
+      "presentations"
+    ]
+  },
+  "cmu-info-systems": {
+    "url": "https://www.heinz.cmu.edu/programs/phd-programs/admissions-how-to-apply",
+    "note": "Submit a current one- or two-page CV. List every full- and part-time role with dates and duties under each title. Include education, skills, accomplishments and volunteering.",
+    "maxPages": 2,
+    "emphasis": [
+      "experience",
+      "education",
+      "skills",
+      "service",
+      "awards"
+    ]
+  },
+  "cmu-ml": {
+    "url": "https://www.cs.cmu.edu/education/graduate-admissions",
+    "note": "The School of Computer Science asks for a current résumé covering education, research, jobs, publications, scholarships, prizes, memberships and outside activities.",
+    "emphasis": [
+      "research",
+      "publications",
+      "experience",
+      "awards",
+      "service"
+    ]
+  },
+  "cmu-societal-computing": {
+    "url": "https://www.cs.cmu.edu/education/graduate-admissions",
+    "note": "The School of Computer Science asks for a current résumé covering education, research, jobs, publications, scholarships, prizes, memberships and outside activities.",
+    "emphasis": [
+      "research",
+      "publications",
+      "experience",
+      "awards",
+      "service"
+    ]
+  },
+  "cmu-stats": {
+    "url": "https://www.cmu.edu/dietrich/statistics-datascience/graduate/phd/application-process.html",
+    "note": "The department expects probability, statistics, calculus and linear algebra. Its published checklist omits a CV. Check the portal before uploading one.",
+    "emphasis": [
+      "education",
+      "skills"
+    ],
+    "criteriaOnly": true
+  },
+  "psu-cse": {
+    "url": "https://www.eecs.psu.edu/students/graduate/EECS-How-to-apply-CSE.aspx",
+    "note": "Upload a résumé in the Fox Graduate School application along with the statement and supporting academic records.",
+    "emphasis": [
+      "education",
+      "research"
+    ]
+  },
+  "psu-hdfs": {
+    "url": "https://hhd.psu.edu/hdfs/graduate/visit-and-apply/graduate-program-application",
+    "note": "A CV or résumé is required. Show the research that connects you to your proposed mentors. The three-page limit applies to the separate career plans statement.",
+    "emphasis": [
+      "research",
+      "projects"
+    ]
+  },
+  "psu-informatics": {
+    "url": "https://ist.psu.edu/admissions/frequently-asked-questions/graduate-program-faqs",
+    "note": "IST sets no CV page limit and asks for all relevant accomplishments. In the accompanying portfolio, specify your role in collaborative work.",
+    "emphasis": [
+      "research",
+      "publications",
+      "projects"
+    ]
+  },
+  "psu-stats": {
+    "url": "https://science.psu.edu/stat/graduate-programs/how-to-apply",
+    "note": "Upload the CV or résumé as part of the online PhD application.",
+    "emphasis": [
+      "education",
+      "research"
+    ]
+  },
+  "jhu-biostat": {
+    "url": "https://publichealth.jhu.edu/departments/biostatistics/programs/biostatistics-programs-frequently-asked-questions",
+    "note": "Submit your CV or résumé through SOPHAS as part of the Biostatistics application.",
+    "emphasis": [
+      "education",
+      "research"
+    ]
+  },
+  "jhu-cs": {
+    "url": "https://www.cs.jhu.edu/academic-programs/graduate-studies/phd-program/phd-admissions-faqs/",
+    "note": "Papers are not a prerequisite for admission. The department values what you accomplished with the opportunities available to you. Describe your own research contribution.",
+    "emphasis": [
+      "research",
+      "projects"
+    ],
+    "criteriaOnly": true
+  },
+  "jhu-hsi": {
+    "url": "https://e-catalogue.jhu.edu/medicine/graduate-programs/health-sciences-informatics-phd/health-sciences-informatics-phd.pdf#page=1",
+    "note": "List peer-reviewed publications and scientific presentations in your CV. Reviewers also look for quantitative and technical preparation and fit with faculty expertise.",
+    "emphasis": [
+      "publications",
+      "presentations",
+      "research",
+      "skills"
+    ]
+  },
+  "ucla-biostat": {
+    "url": "https://ph.ucla.edu/departments/biostatistics/biostatistics-faqs",
+    "note": "The PhD committee values leadership, recent mathematics coursework, research and programming. Publications help but are optional.",
+    "emphasis": [
+      "education",
+      "research",
+      "skills"
+    ],
+    "criteriaOnly": true
+  },
+  "ucla-cs": {
+    "url": "https://www.cs.ucla.edu/graduate-requirements/",
+    "note": "UCLA describes strong PhD applicants as showing the ability to advance knowledge through independent research and teaching. Identify your own contribution to each project.",
+    "emphasis": [
+      "research",
+      "teaching"
+    ],
+    "criteriaOnly": true
+  },
+  "ucla-psych": {
+    "url": "https://www.psych.ucla.edu/graduate/prospective-students/preparation/",
+    "note": "Psychology gives particular weight to research accomplishments. Lab work, independent studies, graduate research and thesis work all count.",
+    "emphasis": [
+      "research",
+      "projects"
+    ],
+    "criteriaOnly": true
+  },
+  "ucla-stats": {
+    "url": "https://statistics.ucla.edu/index.php/academics/graduate/applying-to-the-graduate-program/",
+    "note": "The department expects substantial upper-level quantitative study across statistics, math, computer science or related fields. Highlight relevant advanced courses.",
+    "emphasis": [
+      "education"
+    ],
+    "criteriaOnly": true
+  },
+  "umd-biostat": {
+    "url": "https://sph.umd.edu/admissions/graduate-admissions/graduate-application-process",
+    "note": "Maryland Public Health requires an up-to-date CV or résumé in PDF. Select research and projects that show how you applied statistical methods to health data.",
+    "emphasis": [
+      "research",
+      "projects"
+    ]
+  },
+  "umd-cs": {
+    "url": "https://www.cs.umd.edu/grad/apply",
+    "note": "Submit a current CV covering academic and professional experience. The committee looks for research potential or substantial independent projects and preparation in algorithms and data structures.",
+    "emphasis": [
+      "research",
+      "projects",
+      "education",
+      "experience"
+    ]
+  },
+  "umd-epi": {
+    "url": "https://sph.umd.edu/admissions/graduate-admissions/graduate-application-process",
+    "note": "Maryland Public Health requires an up-to-date CV or résumé in PDF. For epidemiology projects, make the study design, population and your role clear.",
+    "emphasis": [
+      "research",
+      "experience"
+    ]
+  },
+  "umd-hd": {
+    "url": "https://education.umd.edu/academics/programs/doctoral/human-development-phd-0",
+    "note": "Upload a CV or résumé and a separate primary-author writing sample. If you list that work, make its authorship and publication status clear.",
+    "emphasis": [
+      "research",
+      "publications"
+    ]
+  },
+  "umd-info": {
+    "url": "https://info.umd.edu/academics/doctoral-programs/phd-information-studies/admissions/",
+    "note": "Upload a current résumé or CV. The college encourages specific links between your research and faculty interests. Highlight the projects or papers that show those connections.",
+    "emphasis": [
+      "research",
+      "projects",
+      "publications"
+    ]
+  },
+  "umd-jpsm": {
+    "url": "https://jpsm.umd.edu/admissions/how-apply-admission-masters-program",
+    "note": "JPSM asks about experience in data science and survey methodology and evaluates statistical and research ability. Highlight work relevant to your chosen specialization.",
+    "emphasis": [
+      "research",
+      "education",
+      "projects"
+    ],
+    "criteriaOnly": true
+  },
+  "gatech-cs": {
+    "url": "https://grad.gatech.edu/admissions/application-instructions",
+    "note": "Georgia Tech collects employment details, a résumé or CV and professional credentials. Highlight the technical responsibilities behind research or software projects.",
+    "emphasis": [
+      "research",
+      "projects",
+      "experience"
+    ]
+  },
+  "gatech-hcc": {
+    "url": "https://grad.gatech.edu/admissions/application-instructions",
+    "note": "Georgia Tech collects employment details, a résumé or CV and professional credentials. Highlight roles where you studied people’s use of technology.",
+    "emphasis": [
+      "research",
+      "experience"
+    ]
+  },
+  "umn-biostat": {
+    "url": "https://www.sph.umn.edu/academics/graduate/phd/biostatistics/admissions/",
+    "note": "The program expects calculus through multivariable calculus and linear algebra. Probability, mathematical statistics and proof-based work strengthen preparation. Applied statistics and programming also help.",
+    "emphasis": [
+      "education",
+      "skills",
+      "projects"
+    ],
+    "criteriaOnly": true
+  },
+  "umn-cs": {
+    "url": "https://cse.umn.edu/cs/phd-admissions",
+    "note": "Include degrees, teaching or research roles, URLs for papers and publications, and the programming languages you can use proficiently.",
+    "emphasis": [
+      "education",
+      "research",
+      "publications",
+      "teaching",
+      "skills"
+    ]
+  },
+  "umn-epi": {
+    "url": "https://www.sph.umn.edu/academics/graduate/phd/epidemiology/admissions/",
+    "note": "The committee looks for a specific epidemiological focus. Show work with the relevant population, study design and methods, plus your graduate and quantitative preparation.",
+    "emphasis": [
+      "research",
+      "education",
+      "projects"
+    ],
+    "criteriaOnly": true
+  },
+  "umn-hi": {
+    "url": "https://umtc.catalog.prod.coursedog.com/programs/038360208/requirements-5zPfg",
+    "note": "Show health or biological science coursework. Clinical Informatics accepts documented programming experience. The other tracks expect coursework in data structures and algorithms.",
+    "emphasis": [
+      "education",
+      "skills"
+    ],
+    "criteriaOnly": true
+  },
+  "columbia-biostat": {
+    "url": "https://www.publichealth.columbia.edu/academics/degrees/doctoral-programs/doctor-philosophy/biostatistics",
+    "note": "A résumé or CV is required. Show graduate training in statistics or a related field, or the rigorous math and statistics background the program highlights for bachelor’s entrants.",
+    "emphasis": [
+      "education"
+    ]
+  },
+  "columbia-bmi": {
+    "url": "https://www.vagelos.columbia.edu/education/academic-programs/vagelos-institutes-biomedical-research-education-phd-programs/becoming-student/prospective-student-frequently-asked-questions",
+    "note": "Columbia’s biomedical PhD pathway encourages faculty committees to weigh prior research alongside academic preparation. Show both your training and what you contributed to each study.",
+    "emphasis": [
+      "research",
+      "education"
+    ],
+    "criteriaOnly": true
+  },
+  "columbia-cs": {
+    "url": "https://www.cs.columbia.edu/education/admissions8/",
+    "note": "CS emphasizes research-focused references, grades and prior experience. Its peer review program offers a one-time review of the CV and personal statement.",
+    "emphasis": [
+      "research",
+      "education",
+      "experience"
+    ]
+  },
+  "asu-cs": {
+    "url": "https://scai.engineering.asu.edu/wp-content/uploads/sites/31/2026/06/PHD-CS-Handbook-2026-2027.pdf#page=7",
+    "note": "The CS PhD handbook requires a résumé or CV for full consideration. Cover degrees, employment, previous research, conference presentations and publications.",
+    "emphasis": [
+      "education",
+      "research",
+      "presentations",
+      "publications",
+      "experience"
+    ]
+  },
+  "asu-ds": {
+    "url": "https://scai.engineering.asu.edu/wp-content/uploads/sites/31/2026/06/DSE-PHD-HANDBOOK-2026-2027.pdf#page=9",
+    "note": "The Data Science, Analytics and Engineering PhD handbook calls for a CV or résumé with degrees, employment, past research, conference presentations and publications.",
+    "emphasis": [
+      "education",
+      "research",
+      "presentations",
+      "publications",
+      "experience"
+    ]
+  },
+  "asu-gis": {
+    "url": "https://sgsup.asu.edu/geographic-information-science-phd-application-instructions",
+    "note": "The GIS application lists a résumé or CV and separately invites additional evidence such as research experience. Give geospatial projects clear methods and outcomes.",
+    "emphasis": [
+      "research",
+      "projects"
+    ]
+  },
+  "nyu-ds": {
+    "url": "https://cds.nyu.edu/phd-admissions-requirements/",
+    "note": "NYU requires coursework or equivalent experience in calculus, probability, statistics and programming. Point to data science work that demonstrates inference or prediction.",
+    "emphasis": [
+      "education",
+      "skills",
+      "research"
+    ],
+    "criteriaOnly": true
+  },
+  "nyu-info-systems": {
+    "url": "https://www.stern.nyu.edu/programs-admissions/phd/admissions/how-to-apply",
+    "note": "Stern requests your most recent CV or résumé and suggests summarizing education, qualifications, honors and interests.",
+    "emphasis": [
+      "education",
+      "awards",
+      "skills"
+    ]
+  },
+  "usc-cs": {
+    "url": "https://viterbigradadmission.usc.edu/doctoral/how-to-apply-phd/",
+    "note": "Viterbi requests a résumé or CV and evidence of research ability. Name the specific work behind each result so faculty references can corroborate your contribution.",
+    "emphasis": [
+      "research"
+    ]
+  },
+  "yale-cs": {
+    "url": "https://gsas.yale.edu/admissions/phdmasters-application-process",
+    "note": "Yale Graduate School lists a résumé or CV among the materials required of all PhD applicants. Check the CS application for any additional instructions."
+  },
+  "yale-sds": {
+    "url": "https://statistics.yale.edu/graduates/phd-program/phd-admissions",
+    "note": "Yale Statistics expects advanced calculus, linear algebra, elementary probability and an introduction to mathematical statistics. Show equivalent preparation where course titles differ.",
+    "emphasis": [
+      "education"
+    ],
+    "criteriaOnly": true
+  },
+  "penn-cis": {
+    "url": "https://gradadm.engineering.upenn.edu/how-to-apply/",
+    "note": "Penn Engineering uses the résumé to assess job skills, depth of professional experience and leadership. Identify your responsibilities and decisions on each project.",
+    "emphasis": [
+      "experience",
+      "skills",
+      "projects"
+    ]
+  },
+  "northwestern-cs": {
+    "url": "https://www.mccormick.northwestern.edu/computer-science/academics/graduate/admissions/",
+    "note": "Northwestern CS asks applicants to organize achievements, research projects, leadership and awards in the résumé and connect selected examples to the statement of purpose.",
+    "emphasis": [
+      "research",
+      "projects",
+      "awards"
+    ]
+  },
+  "utexas-cs": {
+    "url": "https://www.cs.utexas.edu/graduate/apply",
+    "note": "UT Austin highlights strong CS coursework. Summarize relevant advanced courses if the portal accepts a CV, and check MyStatus for the materials requested.",
+    "emphasis": [
+      "education"
+    ]
+  },
+  "utexas-csem": {
+    "url": "https://oden.utexas.edu/academics/prospective-students/how-to-apply/",
+    "note": "CSEM lists a résumé or CV as a required item. Upload it through MyStatus after the online application and check your status there."
+  },
+  "unc-biostat": {
+    "url": "https://sph.unc.edu/bios/phd/",
+    "note": "Upload a résumé or CV. The program expects multivariable calculus and linear algebra and strongly encourages real analysis. Include relevant research and work experience.",
+    "emphasis": [
+      "education",
+      "research",
+      "experience"
+    ]
+  },
+  "unc-cs": {
+    "url": "https://cs.unc.edu/graduate/graduate-admissions/",
+    "note": "UNC CS requests degrees, paid and volunteer work, research, publications, honors and relevant activities. International applicants may include an exam score such as GATE.",
+    "emphasis": [
+      "education",
+      "research",
+      "publications",
+      "experience",
+      "service",
+      "awards"
+    ]
+  },
+  "unc-ds": {
+    "url": "https://gradschool.unc.edu/admissions/instructions/#resume",
+    "note": "UNC Graduate School requires a résumé or CV covering relevant research, employment, volunteering and honors. Select projects where your analysis informed a decision or finding.",
+    "emphasis": [
+      "research",
+      "experience",
+      "service",
+      "awards"
+    ]
+  },
+  "unc-hi": {
+    "url": "https://gradschool.unc.edu/admissions/instructions/#resume",
+    "note": "UNC Graduate School requires a résumé or CV covering relevant research, employment, volunteering and honors. Prioritize health data projects and the work you personally conducted.",
+    "emphasis": [
+      "research",
+      "experience",
+      "service",
+      "awards"
+    ]
+  },
+  "unc-quant-psych": {
+    "url": "https://gradschool.unc.edu/admissions/instructions/#resume",
+    "note": "UNC Graduate School requires a résumé or CV covering relevant research, employment, volunteering and honors. Highlight quantitative work in psychology or behavioral measurement.",
+    "emphasis": [
+      "research",
+      "experience",
+      "service",
+      "awards"
+    ]
+  },
+  "uchicago-cs": {
+    "url": "https://cs.uchicago.edu/academics/admission/",
+    "note": "The department makes admissions decisions and welcomes varied backgrounds. Show research motivation and preparation in your intended area of CS through concrete projects.",
+    "emphasis": [
+      "research",
+      "projects",
+      "education"
+    ],
+    "criteriaOnly": true
+  },
+  "uchicago-ds": {
+    "url": "https://codas.uchicago.edu/how-to-apply/",
+    "note": "Attach an updated CV or résumé. The application also asks for up to three research areas and three prospective advisors. Highlight work that supports those choices.",
+    "emphasis": [
+      "research",
+      "projects"
+    ]
+  },
+  "uchicago-stats": {
+    "url": "https://stat.uchicago.edu/academics/phd-in-statistics/admissions-faqs/",
+    "note": "Upload through the Resume/CV tab. The FAQ’s one- or two-page guidance applies to the separate candidate statement."
+  },
+  "purdue-cit": {
+    "url": "https://www.purdue.edu/academics/ogsps/admissions/gradrequirements/westlafayette/computer-and-information-technology/",
+    "note": "Purdue requires a résumé of 1–5 pages for Computer and Information Technology. Keep the most relevant evidence easy to find on page one.",
+    "maxPages": 5
+  },
+  "purdue-cs": {
+    "url": "https://www.cs.purdue.edu/graduate/admission/requirements.html",
+    "note": "The department considers the résumé, research, publications, prior CS courses and academic performance. Include relevant coursework and separate published work from ongoing projects.",
+    "emphasis": [
+      "research",
+      "publications",
+      "education"
+    ]
+  },
+  "purdue-stats": {
+    "url": "https://www.purdue.edu/academics/ogsps/admissions/gradrequirements/westlafayette/statistics/",
+    "note": "Purdue requires an academic résumé and asks applicants to describe programming skills. Highlight linear algebra, advanced calculus and any training in probability or mathematical statistics.",
+    "emphasis": [
+      "education",
+      "skills"
+    ]
+  },
+  "rutgers-biostat": {
+    "url": "https://sph.rutgers.edu/admissions/apply/application-requirements/phd",
+    "note": "The doctoral committee gives substantial weight to fit with faculty expertise. Relevant work experience is preferred. Highlight studies that demonstrate that fit.",
+    "emphasis": [
+      "research",
+      "experience"
+    ],
+    "criteriaOnly": true
+  },
+  "rutgers-cs": {
+    "url": "https://computerscience.rutgers.edu/academics/graduate/ph-d-program/admission-requirements",
+    "note": "Rutgers looks for distinction in CS, mathematics and related fields. If your degree is outside CS, make relevant courses such as data structures and algorithms easy to identify.",
+    "emphasis": [
+      "education"
+    ],
+    "criteriaOnly": true
+  },
+  "rutgers-sci": {
+    "url": "https://sci.rutgers.edu/academics/graduate-programs/phd-program/admissions-and-costs",
+    "note": "The program asks for a résumé or CV listing academic degrees, positions and accomplishments. Give each role a concrete outcome.",
+    "emphasis": [
+      "education",
+      "experience",
+      "awards"
+    ]
+  },
+  "pitt-cs": {
+    "url": "https://www.sci.pitt.edu/sites/default/files/inline-images/PDFs/application_requirements_checklist_fall_2027_updated.pdf#page=1",
+    "note": "Use a CV for the CS doctorate. Pitt’s Fall 2027 checklist marks the writing sample as optional and lists the statement length separately."
+  },
+  "pitt-dbmi": {
+    "url": "https://www.dbmi.pitt.edu/education/applications/",
+    "note": "Pitt assesses medical and computing preparation. Keep project titles, advisers, dates, hypotheses and results consistent with the required research account in the personal statement.",
+    "emphasis": [
+      "research",
+      "skills"
+    ],
+    "criteriaOnly": true
+  },
+  "pitt-info": {
+    "url": "https://www.sci.pitt.edu/academics/doctoral-degrees/information-science-phd",
+    "note": "Upload a CV. Show relevant graduate training in statistics or discrete math, cognition, systems design, data structures and databases where completed. The 1,000-word limit applies to the statement of intent.",
+    "emphasis": [
+      "education",
+      "skills"
+    ]
+  },
+  "princeton-cee": {
+    "url": "https://gradschool.princeton.edu/admission-onboarding/prepare/resume-curriculum-vitae",
+    "note": "Princeton requires a CV or résumé covering education, jobs, activities, community service and academic or professional honors. Check it carefully before submitting because replacements are unavailable.",
+    "emphasis": [
+      "education",
+      "experience",
+      "service",
+      "awards"
+    ]
+  },
+  "princeton-cs": {
+    "url": "https://gradschool.princeton.edu/admission-onboarding/prepare/resume-curriculum-vitae",
+    "note": "Princeton requires a CV or résumé covering education, jobs, activities, community service and academic or professional honors. Check it carefully before submitting because replacements are unavailable.",
+    "emphasis": [
+      "education",
+      "experience",
+      "service",
+      "awards"
+    ]
+  },
+  "princeton-soc": {
+    "url": "https://gradschool.princeton.edu/admission-onboarding/prepare/resume-curriculum-vitae",
+    "note": "Princeton requires a CV or résumé covering education, jobs, activities, community service and academic or professional honors. Check it carefully before submitting because replacements are unavailable.",
+    "emphasis": [
+      "education",
+      "experience",
+      "service",
+      "awards"
+    ]
+  },
+  "osu-biostat": {
+    "url": "https://cph.osu.edu/future-students/graduate-admissions",
+    "note": "Ohio State’s College of Public Health asks for an up-to-date CV or résumé covering your entire academic and work history. Its instructions explicitly include the interdisciplinary biostatistics PhD.",
+    "emphasis": [
+      "education",
+      "experience"
+    ]
+  },
+  "osu-cse": {
+    "url": "https://cse.osu.edu/graduate/cse-graduate-admissions",
+    "note": "CSE requires a CV or résumé of at most two pages. Use the application portal or Admissions Uploader for documents.",
+    "maxPages": 2
+  },
+  "osu-stats": {
+    "url": "https://stat.osu.edu/graduates/prospective-students/admission",
+    "note": "Upload your CV or résumé online. The department reviews the full file and expects coursework in multivariable calculus and linear algebra. Highlight those courses if completed.",
+    "emphasis": [
+      "education"
+    ]
+  },
+  "ucsf-bmi": {
+    "url": "https://bmi.ucsf.edu/admissions",
+    "note": "UCSF requires a CV. Make coding experience, biology or medical training and dates of hands-on research easy to find. The program expects at least a year of biological or medical research, including coding.",
+    "emphasis": [
+      "research",
+      "skills",
+      "education"
+    ]
+  },
+  "uci-cs": {
+    "url": "https://ics.uci.edu/admissions-information-and-computer-science/graduate-admissions/",
+    "note": "UC Irvine’s computing school reviews academic preparation and experience together with potential contributions to research, teaching and practice. Show where you applied your computing training.",
+    "emphasis": [
+      "education",
+      "research",
+      "projects",
+      "teaching"
+    ],
+    "criteriaOnly": true
+  },
+  "uci-info": {
+    "url": "https://ics.uci.edu/admissions-information-and-computer-science/graduate-admissions/",
+    "note": "UC Irvine’s computing school weighs academic preparation, experience and contributions to research, practice and teaching. Show how your disciplinary background connects to informatics.",
+    "emphasis": [
+      "education",
+      "research",
+      "experience",
+      "teaching"
+    ],
+    "criteriaOnly": true
+  },
+  "arizona-cs": {
+    "url": "https://cs.arizona.edu/graduate/prospective-students/checklist-applying",
+    "note": "Describe your role in major research or programming projects. Include published papers, talks and posters with title, date and location, plus relevant CS jobs, internships and volunteer work.",
+    "emphasis": [
+      "research",
+      "projects",
+      "publications",
+      "presentations",
+      "experience"
+    ]
+  },
+  "arizona-info": {
+    "url": "https://infosci.arizona.edu/phd-information/admissions-funding",
+    "note": "Upload a current CV or résumé under Supplemental Questions. Cover your education and work to date. You can submit a separate research writing sample.",
+    "emphasis": [
+      "education",
+      "experience"
+    ]
+  },
+  "duke-biostat": {
+    "url": "https://gradschool.duke.edu/academics/programs-degrees/biostatistics/",
+    "note": "Duke requires a résumé. The application provides a separate optional upload for a summary of undergraduate and graduate math and statistics coursework.",
+    "emphasis": [
+      "education"
+    ]
+  },
+  "duke-cs": {
+    "url": "https://cs.duke.edu/graduate/faq",
+    "note": "The CS committee considers research experience, clear explanations of your work, papers and conference presentations, key CS coursework and overlap with faculty interests.",
+    "emphasis": [
+      "research",
+      "publications",
+      "presentations",
+      "education"
+    ],
+    "criteriaOnly": true
+  },
+  "duke-phs": {
+    "url": "https://populationhealth.duke.edu/education/phd-population-health-sciences/admissions",
+    "note": "Include a CV or résumé in the formal application. Reviewers look for a population health research question and a suitable mentor. The department discourages mass emails with CV attachments.",
+    "emphasis": [
+      "research"
+    ]
+  },
+  "duke-stats": {
+    "url": "https://stat.duke.edu/phd/frequently-asked-questions",
+    "note": "Duke values prior research. Show preparation in probability, statistical inference, calculus, linear algebra and real analysis, plus scientific computing and programming experience.",
+    "emphasis": [
+      "research",
+      "education",
+      "skills"
+    ],
+    "criteriaOnly": true
+  },
+  "tamu-cs": {
+    "url": "https://engineering.tamu.edu/cse/academics/degrees/graduate/faq.html",
+    "note": "Submit at least one page on relevant academic and professional experience, research and publications. Without a CS or computer engineering bachelor’s, show how training or work built that foundation.",
+    "emphasis": [
+      "education",
+      "experience",
+      "research",
+      "publications"
+    ]
+  },
+  "ucd-cs": {
+    "url": "https://cs.ucdavis.edu/graduate/prospective-students/how-apply",
+    "note": "Upload a CV or résumé through the application portal. UC Davis sends applications to faculty according to the research areas you select, so feature work that supports those choices.",
+    "emphasis": [
+      "research",
+      "projects"
+    ]
+  },
+  "ucd-psych": {
+    "url": "https://psychology.ucdavis.edu/graduate/how-to-apply",
+    "note": "Individual faculty review applicants for their labs. The program suggests attaching a CV or résumé to an initial inquiry so potential mentors can assess training and experience.",
+    "emphasis": [
+      "research",
+      "education",
+      "experience"
+    ]
+  },
+  "uf-cs": {
+    "url": "https://admissions.ufl.edu/apply/graduate/",
+    "note": "UF requires a CV or résumé covering all education and employment since high school. Include information about ongoing international affiliations and research funding.",
+    "emphasis": [
+      "education",
+      "experience"
+    ]
+  },
+  "uf-hobi-bmi": {
+    "url": "https://admissions.ufl.edu/apply/graduate/",
+    "note": "UF requires all education and jobs since high school, ongoing international affiliations and research funding. HOBI sets no page or format limit. Cover research interests and work, papers, technical skills, leadership and professional memberships.",
+    "emphasis": [
+      "education",
+      "experience",
+      "research",
+      "publications",
+      "skills",
+      "service"
+    ]
+  },
+  "uf-rem": {
+    "url": "https://admissions.ufl.edu/apply/graduate/",
+    "note": "UF requires a CV or résumé covering all education and employment since high school. Include information about ongoing international affiliations and research funding.",
+    "emphasis": [
+      "education",
+      "experience"
+    ]
+  },
+  "ucsb-cs": {
+    "url": "https://www.graddiv.ucsb.edu/admissions/how-complete-online-application",
+    "note": "UCSB asks for all jobs and volunteer or community service roles since high school, with duties, dates and weekly hours. Omit GRE scores if your program does not accept them.",
+    "emphasis": [
+      "experience",
+      "service"
+    ]
+  },
+  "ucsb-pstat": {
+    "url": "https://www.graddiv.ucsb.edu/admissions/how-complete-online-application",
+    "note": "UCSB asks for all jobs and volunteer or community service roles since high school, with duties, dates and weekly hours. Omit GRE scores if your program does not accept them.",
+    "emphasis": [
+      "experience",
+      "service"
+    ]
+  },
+  "uic-cs": {
+    "url": "https://cs.uic.edu/graduate/admissions/phd/",
+    "note": "UIC requires a CV. Show applicable training in programming, mathematical foundations and data structures. The department may require additional coursework if that preparation is missing.",
+    "emphasis": [
+      "education",
+      "skills"
+    ]
+  },
+  "uva-ds": {
+    "url": "https://datascience.virginia.edu/phd/admissions",
+    "note": "UVA asks for evidence of readiness for doctoral study. Include work, research, achievements and activities outside school or work, such as leadership, service or civic involvement.",
+    "emphasis": [
+      "research",
+      "experience",
+      "service",
+      "awards"
+    ]
+  },
+  "utah-bmi": {
+    "url": "https://medicine.utah.edu/dbmi/academics-education/admissions/phd",
+    "note": "Upload a CV or résumé. Check that your academic record supports the department’s prerequisites of one college course each in programming, statistics and basic biology.",
+    "emphasis": [
+      "education",
+      "skills"
+    ]
+  },
+  "utah-cs": {
+    "url": "https://www.cs.utah.edu/graduate/prospective-students/admissions/graduate-required-supporting-documents/",
+    "note": "Utah asks for your latest CV or résumé. It directs applicants to link research papers, publications and awards in the statement of purpose, so check those references against your CV.",
+    "emphasis": [
+      "publications",
+      "awards"
+    ]
+  },
+  "msu-cmse": {
+    "url": "https://cmse.msu.edu/Academics/grad_program/phd/how_to_apply/index.aspx",
+    "note": "Select “Resume” in the application portal. Name the file YourLastName_CV, replacing YourLastName with your surname."
+  },
+  "msu-cs": {
+    "url": "https://engineering.msu.edu/academics/majors-degrees/computer-science-phd",
+    "note": "MSU prefers a CV and accepts a résumé. Reviewers consider research, publications, academic background and work experience. You can upload published papers separately.",
+    "emphasis": [
+      "research",
+      "publications",
+      "experience",
+      "education"
+    ]
+  },
+  "msu-information-media": {
+    "url": "https://comartsci.msu.edu/degrees-programs/graduate/phd-programs/information-and-media/apply-information-and-media-phd",
+    "note": "Write all materials yourself. The program asks applicants to avoid AI writing. In your CV or résumé, list every activity since your bachelor’s degree, newest first, including education, work, service, papers and presentations.",
+    "emphasis": [
+      "education",
+      "experience",
+      "service",
+      "publications",
+      "presentations"
+    ]
+  },
+  "msu-mqm": {
+    "url": "https://education.msu.edu/cepse/mqm/apply",
+    "note": "Submit a CV or résumé. For initial contact, the program invites links to papers and presentations as well as examples of software or technical work. Keep those details consistent with the CV.",
+    "emphasis": [
+      "publications",
+      "presentations",
+      "projects",
+      "skills"
+    ]
+  },
+  "vanderbilt-cs": {
+    "url": "https://computing.vanderbilt.edu/csphd/",
+    "note": "Include a CV or résumé. You can apply before choosing an adviser. Vanderbilt encourages identifying faculty whose work matches your interests, so highlight relevant research.",
+    "emphasis": [
+      "research"
+    ]
+  },
+  "vanderbilt-dbmi": {
+    "url": "https://medschool.vanderbilt.edu/biomedical-informatics/research-ms-and-phd-program/application-and-admission/",
+    "note": "Vanderbilt encourages introductory CS coursework for applicants without a computational background. Evidence of biology and statistics preparation also helps, though neither is required.",
+    "emphasis": [
+      "education",
+      "skills"
+    ],
+    "criteriaOnly": true
+  },
+  "colorado-cs": {
+    "url": "https://www.colorado.edu/cs/graduate-admissions/faqs",
+    "note": "Include publications from local or lesser-known venues in your CV. The department explicitly values research contributions even when the committee may be unfamiliar with the journal.",
+    "emphasis": [
+      "publications",
+      "research"
+    ]
+  },
+  "colorado-info": {
+    "url": "https://www.colorado.edu/cmdi/phd-information-science",
+    "note": "Submit a CV or résumé. Highlight evidence of empirical, computational or design methods you have used. The two-page limit belongs to the statement of purpose.",
+    "emphasis": [
+      "research",
+      "skills",
+      "projects"
+    ]
+  },
+  "vt-cs": {
+    "url": "https://website.cs.vt.edu/academic/graduate.html",
+    "note": "Virginia Tech emphasizes fit with active faculty research. Choose experiences and methods that show how you could contribute to the work of the faculty you identify.",
+    "emphasis": [
+      "research",
+      "skills"
+    ],
+    "criteriaOnly": true
+  },
+  "bu-ds": {
+    "url": "https://www.bu.edu/cds-faculty/programs-admissions/graduate-admissions-requirements/",
+    "note": "BU requires a current CV or résumé. Check that research, publications, independent studies, memberships and time between degrees agree with the account in your personal statement.",
+    "emphasis": [
+      "research",
+      "publications",
+      "experience"
+    ]
+  },
+  "iastate-cs": {
+    "url": "https://www.cs.iastate.edu/graduate-studies/phd-application-requirements",
+    "note": "Submit a current CV or résumé. The committee looks for evidence of research potential, including projects, papers, research assistantships or STEM leadership at school or work.",
+    "emphasis": [
+      "research",
+      "projects",
+      "publications",
+      "experience"
+    ]
+  },
+  "iastate-stats": {
+    "url": "https://www.stat.iastate.edu/statistics-graduate-admissions-faq",
+    "note": "A departmental committee reviews applications holistically. Highlight research and any resulting papers, alongside strong coursework in mathematics, probability and statistical theory.",
+    "emphasis": [
+      "research",
+      "publications",
+      "education"
+    ],
+    "criteriaOnly": true
+  },
+  "drexel-cs": {
+    "url": "https://drexel.edu/cci/admissions/doctoral/",
+    "note": "Drexel requests a current résumé. The roughly 500-word guideline belongs to the separate statement of purpose."
+  },
+  "drexel-is": {
+    "url": "https://drexel.edu/cci/admissions/doctoral/",
+    "note": "Submit a current résumé. Drexel encourages identifying a potential adviser in the essay. Feature research that supports the connection you explain there.",
+    "emphasis": [
+      "research"
+    ]
+  }
+}

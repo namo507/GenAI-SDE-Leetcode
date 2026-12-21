@@ -15,7 +15,9 @@ const browser = await build({
 const assets = {
   '/index.html': ['text/html; charset=utf-8', await readFile(source('index.html'))],
   '/favicon.svg': ['image/svg+xml', await readFile(source('favicon.svg'))],
-  '/style.css': ['text/css; charset=utf-8', await readFile(source('style.css'))],
+  '/style.css': ['text/css; charset=utf-8', Buffer.concat([
+    await readFile(source('style.css')), await readFile(source('cv/editor.css')),
+  ])],
   '/app.js': ['text/javascript; charset=utf-8', browser.outputFiles[0].contents],
   '/live.json': ['application/json; charset=utf-8', await readFile(path.join(root, 'data', 'live', 'live.json')).catch(() => Buffer.from('{}'))],
 };

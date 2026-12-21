@@ -65,6 +65,29 @@ node phd-workspace/scripts/scrape.mjs --cycle="Fall 2028"
 
 Set `OPENALEX_API_KEY` to use your own OpenAlex key instead of the shared free daily budget. The scheduled GitHub workflow (`.github/workflows/phd-refresh.yml`) is paused; run `gh workflow enable "PhD tracker refresh"` to resume it. The hosted Cloudflare copy cannot run a refresh. It shows the results bundled at build time.
 
+## Academic CV tailoring
+
+Select a professor or program in the [PI & Program Tracker](http://127.0.0.1:4178/#tracker) and choose **Tailor CV**. **Audience** switches between the committee and the PIs in the selected program. **Active target** switches schools. Drafts and manual edits stay in the current browser, keyed by intake and target. The formatted editor is separate from the Application Studio's existing plain-text drafts.
+
+- **Tailor** ranks material from the reference CV and Evidence Library by the program, PI research, recent work, and the links between your projects and faculty papers. Paste current instructions or add terms to change the ranking. The editor never copies the prompt into a claim. The program card links to a published source. Where only broader review criteria were found, the card says **Admissions priorities**.
+- **Edit CV** lets you select a preview line, change the section order, add entries or replace individual bullets. Edited entries stay pinned while the layout drops lower-priority material. Use the buttons in the entry editor to reuse corrected citations, dates or contact details across applications. Existing target edits take precedence. Imported evidence and opted-in lab items are available under their respective sections and must be selected for inclusion.
+- **Review** shows terms actually present, missing terms, measurements, relevant faculty work, possible omissions and facts to verify. Check the current portal and authorship requirements. In particular, confirm the AAPOR title and the May 2026 start date before submitting.
+- **Download** offers PDF, Word, LaTeX and plain text. The preview and direct PDF share Folio's text measurements, line breaks and link positions. A PDF that exceeds the selected page target requires editing or a longer permitted target. Word and LaTeX may paginate differently.
+
+### How to choose a length
+
+Start with **two pages**. The [Stanford CS student guide](https://www.cs.stanford.edu/sites/g/files/sbiybj28076/files/media/file/general-advice-for-cs-phd-applicants.pdf#page=2) describes one to two pages as typical and recommends placing research, education and publications early. [UChicago](https://ccrf.uchicago.edu/node/2424) and [Pitt](https://careercentral.pitt.edu/resources/writing-an-effective-cv-for-your-graduate-school-application-and-how-this-differs-from-a-resume/) support longer CVs when the record merits space. Auto allows three pages for some comprehensive histories. A short introduction or an explicit one-page request can use one page.
+
+Program instructions take priority. [Ohio State CSE](https://cse.osu.edu/graduate/cse-graduate-admissions) caps the CV at two pages, [Carnegie Mellon Heinz](https://www.heinz.cmu.edu/programs/phd-programs/admissions-how-to-apply) asks for one or two including all employment, and [UW Allen](https://www.cs.washington.edu/academics/graduate/phd-program/phd-admissions/how-apply/) explicitly allows more than one page without a fixed limit. Auto recognizes simple CV-specific page limits in pasted text. Check the displayed length for ambiguous language. The program's published ceiling also applies to manual page targets.
+
+### Sources and maintenance
+
+The December 21, 2026 review in `data/cv-guidance.json` covers all 134 program IDs. It is a dated snapshot. The source monitor does not rewrite these notes. Update the note, source URL, section emphasis and any verified CV page ceiling together when requirements change. The original Folio file is unchanged. The adapted PDF and editable export code lives in `src/cv/`.
+
+The optional `private/cv-reference.json` supplies the original email and 58 reference bullets for the local preview only. It stays out of Git and the deployment bundle. To restore this local file from the identical seven-page reference, run `python3 phd-workspace/scripts/restore-cv-reference.py` with PyMuPDF installed. The script checks the PDF fingerprint before assigning text to entries. The editor also works without the private file. Authorship-sensitive programs use available reference bullets and factual labels. Write missing descriptions yourself.
+
+Run `node --test phd-workspace/scripts/verify*.mjs` from the repository root to check program coverage, source attribution, page limits, draft isolation, the document exports and existing tracker behavior.
+
 ## Application Studio
 
 The Studio is a research-fit coach, not a ghostwriter. It works in four steps for each target:
