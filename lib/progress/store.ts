@@ -61,6 +61,7 @@ function importProblem(data: unknown, path: PropertyKey[]): string {
     mocks: "the mock interview results",
     reflections: "the explanation notes",
     labNotes: "the experiment notes",
+    watched: "the animated lesson history",
   };
   const where = section[String(path[0] ?? "")];
   return `${base}: ${where ? `${where} are` : "part of it is"} in an unexpected format. Export again from Settings and import that file.`;
@@ -119,6 +120,15 @@ export const actions = {
 
   saveLabNote(labId: string, value: Omit<Progress["labNotes"][string], "updatedAt">) {
     update((p) => ({ ...p, labNotes: { ...p.labNotes, [labId]: { ...value, updatedAt: new Date().toISOString() } } }));
+  },
+
+  /** Remembers where an animated lesson was left. Once watched to the end it stays watched. */
+  saveWatch(slug: string, position: number, duration: number, done: boolean) {
+    update((p) => {
+      const before = p.watched[slug];
+      const entry = { position: Math.max(0, Math.round(position)), duration: Math.max(0, Math.round(duration)), done: done || (before?.done ?? false), updatedAt: new Date().toISOString() };
+      return { ...p, watched: { ...p.watched, [slug]: entry } };
+    });
   },
 
   updateSettings(patch: Partial<Settings>) {
