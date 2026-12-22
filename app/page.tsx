@@ -1,11 +1,17 @@
 import Link from "next/link";
-import { Code, FlaskConical, Gauge, Repeat, Workflow } from "lucide-react";
+import { Clapperboard, Code, FlaskConical, Gauge, Repeat, Workflow } from "lucide-react";
 import { TRACK_LABELS } from "@/lib/curriculum";
 import { LeetCodeAtlasSection } from "@/components/practice/LeetCodeAtlasSection";
 import { catalog, contentCounts, practiceSets } from "@/lib/site";
 import { Onboarding } from "@/components/onboarding/Onboarding";
+import { films } from "@/content/watch";
 
 const FEATURES = [
+  {
+    icon: Clapperboard,
+    title: "Watch every idea move",
+    body: `${films.length} narrated, animated lessons, one per topic. Each builds the intuition, works the mechanism through with real numbers, then covers theory, trade-offs, mistakes and an interview answer, with captions, chapters and slides.`,
+  },
   {
     icon: FlaskConical,
     title: "Predict, experiment and explain",
@@ -66,6 +72,9 @@ export default function Home() {
             without setting anything up.
           </p>
           <div className="flex flex-wrap gap-2">
+            <Link className="tp-btn tp-btn--secondary w-fit" href="/watch">
+              Watch an animated lesson
+            </Link>
             <Link className="tp-btn tp-btn--secondary w-fit" href="/labs">
               Open the Learning Studio
             </Link>

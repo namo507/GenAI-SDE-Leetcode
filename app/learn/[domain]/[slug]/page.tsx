@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Clock, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clapperboard, Clock, ExternalLink } from "lucide-react";
 import { DAY_KIND_LABELS, ROLE_LABELS, categoryOf } from "@/lib/curriculum";
 import { topicHref } from "@/lib/catalog";
 import { anchorDayId, curriculum, findTopic, getDay, getTopic, glossary, neighbors } from "@/lib/site";
@@ -15,6 +15,8 @@ import { CodeBlock } from "@/components/ui/CodeBlock";
 import { Callout, SectionHeading } from "@/components/ui/primitives";
 import { TeachBack } from "@/components/learn/TeachBack";
 import { labsForTopic } from "@/lib/labs";
+import { Stage } from "@/components/watch/Stage";
+import { lessonFor, runtimeLabel, sceneFrame, watchHref } from "@/lib/watch/catalog";
 
 type Params = { params: Promise<{ domain: string; slug: string }> };
 
@@ -44,7 +46,11 @@ export default async function LearnPage({ params }: Params) {
   const impl = topic.implementation;
   const experiments = labsForTopic(topic.id);
   const terms = glossary.filter((g) => g.topicIds.includes(topic.id)).sort((a, b) => a.term.localeCompare(b.term));
+  const lesson = lessonFor(topic);
+  // Scene 2 is the first worked mechanism scene, the most telling single frame of the film.
+  const posterScene = Math.min(2, lesson.scenes.length - 1);
   const toc: TocItem[] = [
+    { id: "animated-lesson", label: "Animated lesson" },
     { id: "explanation", label: "Explanation" },
     { id: "workflow", label: "Workflow animation" },
     ...(impl ? [{ id: "code", label: "Code in Python and R" }] : []),
@@ -129,6 +135,25 @@ export default async function LearnPage({ params }: Params) {
                 </ul>
               </div>
             )}
+          </section>
+
+          <section aria-labelledby="animated-lesson" className="tp-card grid scroll-mt-24 gap-4 md:grid-cols-[minmax(0,300px)_1fr] md:items-center">
+            <div className="overflow-hidden rounded-[var(--radius-lg)] border border-border bg-bg">
+              <Stage className="block h-auto w-full" marks={sceneFrame(lesson, posterScene)} label={`${topic.title}: a frame from the animated lesson`} />
+            </div>
+            <div className="grid content-center gap-2">
+              <h2 id="animated-lesson" className="t-subheading">
+                Watch the animated lesson
+              </h2>
+              <p className="t-body-sm">{lesson.hook}</p>
+              <p className="t-caption tp-muted">
+                {runtimeLabel(lesson.ms)} · {lesson.scenes.length} chapters · narration, captions, slides and a checkpoint question
+              </p>
+              <Link className="tp-btn tp-btn--primary mt-1 w-fit" href={watchHref(topic.slug)}>
+                <Clapperboard className="tp-icon" aria-hidden />
+                Play the lesson
+              </Link>
+            </div>
           </section>
 
           <div id="explanation" className="scroll-mt-24">

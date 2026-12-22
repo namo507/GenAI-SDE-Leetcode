@@ -9,6 +9,8 @@ import { actions, isStorageAvailable, useHydrated, useProgress } from "@/lib/pro
 import { Callout } from "@/components/ui/primitives";
 import { count } from "@/lib/format";
 
+const LESSON_SPEEDS = [0.75, 1, 1.25, 1.5] as const;
+
 function Segmented<T extends string>({ label, options, value, onChange }: { label: string; options: { id: T; label: string }[]; value: T; onChange: (v: T) => void }) {
   const id = useId();
   return (
@@ -95,6 +97,7 @@ export function SettingsView() {
     mocks: progress.mocks.length,
     reflections: Object.keys(progress.reflections).length,
     experiments: Object.keys(progress.labNotes).length,
+    watched: Object.values(progress.watched).filter((w) => w.done).length,
   };
 
   return (
@@ -210,7 +213,24 @@ export function SettingsView() {
         </label>
       </Section>
 
-      <Section title="Your data" description={`Stored only in this browser: ${count(counts.days, "day")} logged, ${count(counts.attempts, "practice attempt")}, ${count(counts.reviews, "topic")} in review, ${count(counts.mocks, "mock loop")}, ${count(counts.reflections, "explanation note")}, ${count(counts.experiments, "saved experiment")}.`}>
+      <Section title="Animated lessons" description="How the narrated lessons play. The player's own buttons change the same settings.">
+        <label className="tp-check">
+          <input type="checkbox" checked={settings.narration} onChange={(e) => actions.updateSettings({ narration: e.target.checked })} />
+          Read the narration aloud with a voice from this browser (captions show either way)
+        </label>
+        <Segmented
+          label="Lesson speed"
+          options={LESSON_SPEEDS.map((r) => ({ id: String(r), label: `${r}x` }))}
+          value={String(settings.lessonSpeed)}
+          onChange={(v) => actions.updateSettings({ lessonSpeed: Number(v) })}
+        />
+        <label className="tp-check">
+          <input type="checkbox" checked={settings.autoplayNext} onChange={(e) => actions.updateSettings({ autoplayNext: e.target.checked })} />
+          Count down to the next lesson when one ends (never with reduced motion)
+        </label>
+      </Section>
+
+      <Section title="Your data" description={`Stored only in this browser: ${count(counts.days, "day")} logged, ${count(counts.attempts, "practice attempt")}, ${count(counts.reviews, "topic")} in review, ${count(counts.mocks, "mock loop")}, ${count(counts.reflections, "explanation note")}, ${count(counts.experiments, "saved experiment")}, ${count(counts.watched, "lesson")} watched.`}>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="tp-btn tp-btn--secondary" onClick={exportProgress}>
             <Download className="tp-icon" aria-hidden />

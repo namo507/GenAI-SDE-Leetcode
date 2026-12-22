@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
-import { ArrowRight, Code, Search, X } from "lucide-react";
+import { ArrowRight, Clapperboard, Code, Search, X } from "lucide-react";
 import { CATEGORIES, DIFFICULTIES, ROLES, ROLE_LABELS, categoryOf, type CategoryId, type Difficulty, type Role } from "@/lib/curriculum";
 import type { CatalogTopic } from "@/lib/catalog";
 import { topicMastery } from "@/lib/progress/metrics";
 import { useClientProgress } from "@/lib/progress/hooks";
 import { EmptyState, pct } from "@/components/ui/primitives";
+import { watchHref } from "@/lib/watch/href";
 import { CATEGORY_ICONS } from "./categoryIcons";
 
 const DIFFICULTY_LABEL: Record<Difficulty, string> = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" };
@@ -132,11 +133,12 @@ export function TopicsView({ topics }: { topics: CatalogTopic[] }) {
               <AnimatePresence initial={false}>
                 {list.map((t) => {
                   const m = progress ? topicMastery(progress, t.id) : null;
+                  const watched = progress?.watched[t.slug]?.done ?? false;
                   return (
-                    <motion.li key={t.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} className="bg-surface">
-                      <Link href={t.href} className="group grid gap-1 px-4 py-3 transition-colors hover:bg-surface-sunken/60 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-4">
+                    <motion.li key={t.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} className="flex bg-surface">
+                      <Link href={t.href} className="group grid min-w-0 flex-1 gap-1 px-4 py-3 transition-colors hover:bg-surface-sunken/60 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-4">
                         <span className="grid min-w-0 gap-0.5">
-                          <span className="font-semibold t-body-sm">{t.title}</span>
+                          <span id={`${t.id}-name`} className="font-semibold t-body-sm">{t.title}</span>
                           <span className="line-clamp-1 t-caption tp-muted">{t.summary}</span>
                         </span>
                         <span className="flex flex-wrap items-center gap-1.5 sm:justify-end">
@@ -146,8 +148,18 @@ export function TopicsView({ topics }: { topics: CatalogTopic[] }) {
                           <span className="tp-chip">{DIFFICULTY_LABEL[t.difficulty]}</span>
                           {t.hasCode && <span className="tp-chip">Py · R</span>}
                           {m !== null && <span className={`tp-chip ${m >= 0.7 ? "tp-chip--positive" : "tp-chip--caution"}`}>{pct(m)}</span>}
+                          {watched && <span className="tp-chip tp-chip--positive">Watched</span>}
                           <ArrowRight className="tp-icon hidden text-ink-muted transition-transform group-hover:translate-x-0.5 sm:block" aria-hidden />
                         </span>
+                      </Link>
+                      <Link
+                        href={watchHref(t.slug)}
+                        aria-label="Watch the animated lesson"
+                        aria-describedby={`${t.id}-name`}
+                        title="Watch the animated lesson"
+                        className="grid w-12 shrink-0 place-items-center border-l border-border text-ink-muted transition-colors hover:bg-surface-sunken/60 hover:text-brand"
+                      >
+                        <Clapperboard className="tp-icon" aria-hidden />
                       </Link>
                     </motion.li>
                   );

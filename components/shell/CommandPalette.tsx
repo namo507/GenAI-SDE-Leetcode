@@ -3,11 +3,11 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { BookOpen, CalendarDays, CornerDownLeft, Dumbbell, FileText, Search, type LucideIcon } from "lucide-react";
+import { BookOpen, CalendarDays, Clapperboard, CornerDownLeft, Dumbbell, FileText, Search, type LucideIcon } from "lucide-react";
 import { SEARCH_KIND_LABELS, rankEntries, type SearchEntry, type SearchKind } from "@/lib/search";
 import { useReducedMotionPreference } from "./Providers";
 
-const KIND_ICON: Record<SearchKind, LucideIcon> = { page: FileText, topic: BookOpen, day: CalendarDays, term: BookOpen, problem: Dumbbell };
+const KIND_ICON: Record<SearchKind, LucideIcon> = { page: FileText, topic: BookOpen, lesson: Clapperboard, day: CalendarDays, term: BookOpen, problem: Dumbbell };
 
 let cache: SearchEntry[] | null = null;
 async function loadIndex(): Promise<SearchEntry[]> {

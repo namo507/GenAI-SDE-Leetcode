@@ -169,3 +169,7 @@ The original 16-week concept map remains intact. Five additional complete lesson
 - [Numerical stability](https://techprep-os-namo.namit507.chatgpt.site/learn/deep-learning/numerical-stability): finite range/precision, max-shift softmax, fused log-softmax, cancellation, clipping and explicit input contracts.
 
 [The Learning Studio](https://techprep-os-namo.namit507.chatgpt.site/labs) links 12 calculated experiments, 24 misconception checks, six role paths and interview-transfer cases to actual lesson IDs. Every lesson has a saved explain-back workspace. [The guide](learning-studio.md) states each model's scope and the distinction between calculated predictions and self-graded speaking practice.
+
+## Animated lessons, 2026-12-22
+
+Every topic in this map, all 124 of them, now also has a narrated, animated lesson: two to four hand-written worked scenes, followed by chapters drawn from the topic's own precise definition, trade-offs, mistake, interview answer, checkpoint and recap. The films total about 13 hours across 1,483 chapters. Storyboards live in [content/watch](../content/watch); the [animated lessons guide](animated-lessons.md) explains how they are composed, authored and checked. `npm run validate` fails if a topic has no film, a film names an unknown topic, or any frame of any lesson has text that leaves the stage, overlaps other text or overflows its box. As with the rest of this map, passing these checks shows that each concept is covered and legible, not that a learner has mastered it.

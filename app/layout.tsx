@@ -12,7 +12,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", 
 export const metadata: Metadata = {
   title: { default: "TechPrep OS", template: "%s · TechPrep OS" },
   description:
-    "A 16-week interview prep dashboard for software, data, ML, GenAI, people analytics, social data science, public health and informatics roles: ELI5 and senior explanations, runnable Python and R, animated diagrams and practice.",
+    "A 16-week interview prep dashboard for software, data, ML, GenAI, people analytics, social data science, public health and informatics roles: ELI5 and senior explanations, narrated animated lessons, runnable Python and R, animated diagrams and practice.",
 };
 
 export const viewport: Viewport = {

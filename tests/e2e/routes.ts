@@ -31,4 +31,8 @@ export const ROUTES = [
   "/learn/data-engineering/health-data-standards",
   "/learn/llm/llm-annotation-measurement",
   "/roadmap/w11-d05",
+  "/watch",
+  "/watch/sliding-window",
+  "/watch/behavioral-star",
+  "/watch/patterns",
 ];

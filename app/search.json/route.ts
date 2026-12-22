@@ -4,6 +4,8 @@ import type { SearchEntry } from "@/lib/search";
 import { curriculum, glossary, practiceSets } from "@/lib/site";
 import { NAV_PAGES } from "@/components/shell/nav";
 import { labs } from "@/lib/labs";
+import { runtimeLabel, watchList } from "@/lib/watch/catalog";
+import { getFilm } from "@/content/watch";
 
 export const dynamic = "force-static";
 
@@ -11,6 +13,8 @@ export function GET() {
   const entries: SearchEntry[] = [
     ...NAV_PAGES.map((p) => ({ kind: "page" as const, title: p.label, href: p.href, meta: p.section, keywords: p.keywords })),
     ...labs.map((lab) => ({ kind: "page" as const, title: lab.title, href: `/labs/${lab.id}`, meta: "Interactive experiment", keywords: `${lab.summary} ${lab.domain} ${lab.roles.join(" ")}` })),
+    { kind: "page" as const, title: "Pattern finder", href: "/watch/patterns", meta: "Animated lessons", keywords: "spot the pattern signals technique when you see reach for" },
+    ...watchList().map((w) => ({ kind: "lesson" as const, title: w.title, href: w.href, meta: `${w.categoryLabel} · ${runtimeLabel(w.ms)}`, keywords: `video animated ${w.hook} ${getFilm(w.slug)!.spot.use}` })),
     ...curriculum.topics.map((t) => ({
       kind: "topic" as const,
       title: t.title,
