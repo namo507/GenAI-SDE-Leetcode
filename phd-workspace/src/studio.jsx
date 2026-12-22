@@ -14,6 +14,7 @@ import {
   buildBrief, countPending, countWords, defaults, docTypes, hookOptions, peersFor, positionings, questionOptions,
   tailorDocument, targetName,
 } from './model.mjs';
+import { desktop, device, here } from './platform.mjs';
 import { EvidenceItem, formatDate, Section, SourceLink, Status } from './ui.jsx';
 
 const draftSlug = (type, target) => `${target?.id || 'master'}--${type}`;
@@ -288,7 +289,7 @@ export function Studio({ openCV, profile, rows, state, update, target, go, canPo
       transfer={transfer} transferNotes={coach.transfer ?? {}} setTransferNote={(id, text) => patchCoach(item => ({ ...item, transfer: { ...item.transfer, [id]: text } }))}
       tensions={tensions} growth={growth} policy={expectations.policy} evidenceTitles={evidenceTitles}
       clearTarget={() => { patchCoach(() => ({})); setNotice('Coaching notes for this target were deleted.'); }}
-      clearAll={() => { update(current => ({ ...current, coach: {}, why: {}, voice: '' })); setNotice('All coaching data was deleted from this browser.'); }} />}
+      clearAll={() => { update(current => ({ ...current, coach: {}, why: {}, voice: '' })); setNotice(`All coaching data was deleted from ${device}.`); }} />}
 
     {step === 'send' && <SendPanel row={target} saved={saved} plan={plan} matrix={matrix}
       save={() => update(current => ({ ...current, saved: { ...current.saved, [target.id]: { stage: suggestedStage ?? 'Discover', note: '', savedAt: new Date().toISOString() } } }))}
@@ -401,7 +402,7 @@ export function Studio({ openCV, profile, rows, state, update, target, go, canPo
               const value = Math.min(5000, Math.max(0, Number(e.target.value)));
               patch(item => ({ ...item, limit: value }));
             }} /></label>}
-            {['cv', 'onepager'].includes(type) && <label className="field">Contact line (stays in this browser)<input value={state.prefs?.contact ?? ''} placeholder="Email · Phone · City"
+            {['cv', 'onepager'].includes(type) && <label className="field">Contact line (stays {here})<input value={state.prefs?.contact ?? ''} placeholder="Email · Phone · City"
               onChange={e => update(current => ({ ...current, prefs: { ...current.prefs, contact: e.target.value } }))} /></label>}
             {!['cv', 'onepager'].includes(type) && <details className="expand settings-more">
               <summary>Prompt &amp; personal input <ChevronDown size={14} /></summary>
@@ -466,7 +467,7 @@ export function Library({ profile, localEvidence, update, privateData, usePrivat
   }
   return <>
     <section className="page-heading"><div><div className="heading-meta"><span className="accent-dot" /> CANDIDATE PROFILE</div>
-      <h1>Evidence Library</h1><p>The record every tailored document draws from. Public items ship with the site; private items never leave this machine.</p></div>
+      <h1>Evidence Library</h1><p>The record every tailored document draws from. Public items ship with the {desktop ? 'app' : 'site'}; private items never leave this machine.</p></div>
       <div className="heading-actions">
         <button className="btn outline" type="button" onClick={() => input.current?.click()}><Upload size={16} /> Import evidence</button>
         <button className="btn primary" type="button" onClick={() => setForm(!form)}><Plus size={16} /> Add evidence</button>
@@ -484,7 +485,7 @@ export function Library({ profile, localEvidence, update, privateData, usePrivat
         }], profile.themes);
         update(current => ({ ...current, localEvidence: [...current.localEvidence, ...items] }));
         setForm(false);
-        setStatus('Evidence added to this browser.');
+        setStatus(`Evidence added to ${device}.`);
       } catch (err) { setStatus(err.message); }
     }}>
       <div className="control-grid"><label className="field">Title<input name="title" maxLength={180} required /></label>
@@ -496,12 +497,12 @@ export function Library({ profile, localEvidence, update, privateData, usePrivat
         <label key={theme.id}><input name="theme" value={theme.id} type="checkbox" />{theme.label}</label>)}</div></fieldset>
       <button className="btn primary" type="submit">Save evidence</button>
     </form></Section>}
-    {review.length > 0 && <Section title="Review evidence before import"><p className="muted">{review.length} items. Approved items are stored in this browser.</p>
+    {review.length > 0 && <Section title="Review evidence before import"><p className="muted">{review.length} items. Approved items are stored {here}.</p>
       <div className="library-items">{review.map(item => <EvidenceItem key={item.id} item={item} />)}</div>
       <div className="heading-actions"><button className="btn primary" type="button" onClick={() => {
         update(current => ({ ...current, localEvidence: [...current.localEvidence, ...review.filter(item =>
           !current.localEvidence.some(existing => existing.title === item.title && existing.summary === item.summary))] }));
-        setReview([]); setStatus('Reviewed evidence imported into this browser.');
+        setReview([]); setStatus(`Reviewed evidence imported into ${device}.`);
       }}>Import reviewed items</button><button className="btn outline" type="button" onClick={() => setReview([])}>Cancel</button></div>
     </Section>}
     <div className="library-grid">
@@ -515,14 +516,15 @@ export function Library({ profile, localEvidence, update, privateData, usePrivat
       <div className="library-stack">
         <Section title="Lab work evidence (private)">
           <p className="muted"><LockKeyhole size={13} /> {labEvidence.length
-            ? `${labEvidence.length} sanitized items from your Data Scientist II work, loaded from phd-workspace/private on this machine only. They stay out of tailored drafts unless you turn them on, because internal lab work needs your approval before it goes into an application.`
-            : 'Run the workspace locally to load sanitized lab-work evidence from phd-workspace/private. It is never deployed or committed.'}</p>
+            ? `${labEvidence.length} sanitized items from your Data Scientist II work, loaded from ${desktop ? 'the app’s private folder' : 'phd-workspace/private'} on this machine only. They stay out of tailored drafts unless you turn them on, because internal lab work needs your approval before it goes into an application.`
+            : desktop ? 'Add slack-evidence.json to the private folder (File > Show Data in Finder) to load sanitized lab-work evidence. It never leaves this Mac.'
+              : 'Run the workspace locally to load sanitized lab-work evidence from phd-workspace/private. It is never deployed or committed.'}</p>
           {labEvidence.length > 0 && <label className="check-field"><input type="checkbox" checked={usePrivate}
             onChange={e => update(current => ({ ...current, prefs: { ...current.prefs, usePrivateEvidence: e.target.checked } }))} /> Use lab evidence in tailored drafts</label>}
           <div className="library-items">{labEvidence.map(item => <div key={item.id}><EvidenceItem item={item} />{item.tier && <span className="status neutral tier">Evidence tier {item.tier}</span>}</div>)}</div>
         </Section>
-        <Section title="Added in this browser">
-          <p className="muted">Add or import reviewed contribution summaries. This library stays in your browser.</p>
+        <Section title={`Added ${here}`}>
+          <p className="muted">Add or import reviewed contribution summaries. This library stays {desktop ? here : 'in your browser'}.</p>
           <div className="library-items">{localEvidence.map(item => <div key={item.id}><EvidenceItem item={item} />
             {pendingRemove === item.id ? <div className="heading-actions"><button type="button" className="btn outline" onClick={() => {
               update(current => ({ ...current, localEvidence: current.localEvidence.filter(entry => entry.id !== item.id) }));

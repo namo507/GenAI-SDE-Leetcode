@@ -302,7 +302,7 @@ async function digest(values) {
   return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-function catalogSources(catalog) {
+export function catalogSources(catalog) {
   const names = new Map(catalog.ranking.universities.map(school => [school.id, school.name]));
   const admissions = catalog.programs.map(program => ({
     key: `program:${program.id}`, id: program.id, kind: 'program', label: `${names.get(program.universityId)} · ${program.name}`,
@@ -407,7 +407,15 @@ export async function monitorStatus(namespace, aiConfigured) {
   };
 }
 
-export async function runSweep(catalog, namespace, now = Date.now(), fetchPage = fetch) {
+/**
+ * Checks the pages that were checked longest ago and stores the results, once at the end unless `onPage` asks for more.
+ * @param {object} [options]
+ * @param {number} [options.pages] how many pages to check
+ * @param {number} [options.together] how many of them at the same time
+ * @param {AbortSignal} [options.stop] ends the sweep. Pages finished before are stored, the others stay as they were.
+ * @param {(sources: number, save: () => Promise<void>) => unknown} [options.onPage] called after each page
+ */
+export async function runSweep(catalog, namespace, now = Date.now(), fetchPage = fetch, { pages = batchSize, together = 3, stop, onPage } = {}) {
   if (!namespace) return;
   const current = await readSnapshot(namespace);
   const checkedAt = new Date(now).toISOString();
@@ -416,17 +424,27 @@ export async function runSweep(catalog, namespace, now = Date.now(), fetchPage =
   const versions = new Map(tasks.flatMap(task => task.sources.map(source => [source.key, sourceVersion(source)])));
   const sources = Object.fromEntries(Object.entries(current.sources ?? {}).filter(([key, item]) => item.version === versions.get(key)));
   const oldest = task => Math.min(...task.sources.map(source => Date.parse(sources[source.key]?.checkedAt) || 0));
-  const schedule = tasks.sort((a, b) => oldest(a) - oldest(b)).slice(0, batchSize);
+  const schedule = tasks.sort((a, b) => oldest(a) - oldest(b)).slice(0, pages);
   const catalogUrls = new Set(catalog.faculty.map(faculty => asCanonicalUrl(faculty.url)));
   const additions = [];
-  for (let cursor = 0; cursor < schedule.length; cursor += 3) {
-    const results = await Promise.all(schedule.slice(cursor, cursor + 3).map(task => monitorPage(task, sources, catalogUrls, checkedAt, fetchPage)));
-    for (const [key, record] of results.flat()) {
-      const { leads = [], ...persisted } = record;
-      additions.push(...leads);
-      sources[key] = persisted;
+  const save = async () => {
+    const discoveries = [...new Map([...additions, ...(current.discoveries ?? [])].map(item => [item.id, item])).values()].slice(0, 60);
+    await namespace.put(snapshotKey, JSON.stringify({ lastRun: checkedAt, sources, discoveries }));
+  };
+  let checked = 0;
+  const waiting = schedule.values();
+  await Promise.all(Array.from({ length: Math.min(together, schedule.length) }, async () => {
+    for (const task of waiting) {
+      const results = await monitorPage(task, sources, catalogUrls, checkedAt, fetchPage);
+      if (stop?.aborted) return;
+      for (const [key, record] of results) {
+        const { leads = [], ...persisted } = record;
+        additions.push(...leads);
+        sources[key] = persisted;
+      }
+      checked += results.length;
+      await onPage?.(results.length, save);
     }
-  }
-  const discoveries = [...new Map([...additions, ...(current.discoveries ?? [])].map(item => [item.id, item])).values()].slice(0, 60);
-  await namespace.put(snapshotKey, JSON.stringify({ lastRun: checkedAt, sources, discoveries }));
+  }));
+  if (checked) await save();
 }

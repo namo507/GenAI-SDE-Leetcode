@@ -7,6 +7,7 @@ import { PYTHON_PACKAGE_ALLOWLIST, R_PACKAGE_ALLOWLIST, type Implementation, typ
 import { normalizeOutput, outputsMatch, pythonTestProgram, rTestProgram } from "@/lib/runtime/harness";
 import { DEFAULT_MAX_OUTPUT, DEFAULT_TIMEOUT_MS, type RunResult, type RuntimeSnapshot } from "@/lib/runtime/types";
 import { useHydrated, useProgress } from "@/lib/progress/store";
+import { DESKTOP, RUNS_HERE } from "@/lib/platform";
 import { TabList, TabPanel } from "@/components/ui/Tabs";
 import { RUNNERS_OFF, runtimeFor, useRuntimeState } from "./useRuntime";
 import { CodeTour } from "./CodeTour";
@@ -224,7 +225,7 @@ export function CodeRunner({ implementation, title }: { implementation: Implemen
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-2">
               <RuntimeStatus snapshot={snapshot} />
               <span className="t-caption tp-muted">
-                Runs in a Web Worker in your browser. {DEFAULT_TIMEOUT_MS / 1000} s and {DEFAULT_MAX_OUTPUT.toLocaleString("en-US")} characters per run.
+                Runs in a Web Worker {RUNS_HERE}. {DEFAULT_TIMEOUT_MS / 1000} s and {DEFAULT_MAX_OUTPUT.toLocaleString("en-US")} characters per run.
                 Allowed: {allow}.
               </span>
             </div>
@@ -242,7 +243,7 @@ export function CodeRunner({ implementation, title }: { implementation: Implemen
                   </pre>
                 ) : (
                   <p className="t-body-sm tp-muted">
-                    Press Run to execute the program, or Run tests to run its unit tests. The first run downloads the {LANG_LABEL[lang]} runtime, so it takes
+                    Press Run to execute the program, or Run tests to run its unit tests. The first run {DESKTOP ? "starts" : "downloads"} the {LANG_LABEL[lang]} runtime, so it takes
                     longer than later runs.
                   </p>
                 )}

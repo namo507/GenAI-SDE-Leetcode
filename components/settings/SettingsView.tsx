@@ -6,6 +6,7 @@ import { Download, TriangleAlert, Upload } from "lucide-react";
 import { ROLES, ROLE_LABELS, type Role } from "@/lib/curriculum";
 import { todayIso } from "@/lib/progress/schema";
 import { actions, isStorageAvailable, useHydrated, useProgress } from "@/lib/progress/store";
+import { DESKTOP, STORED_HERE } from "@/lib/platform";
 import { Callout } from "@/components/ui/primitives";
 import { count } from "@/lib/format";
 
@@ -87,7 +88,7 @@ export function SettingsView() {
     }
     const error = actions.importJson(await f.text());
     setResetDone(false);
-    setImportMsg(error ? { ok: false, text: error } : { ok: true, text: `Imported ${f.name}. Your previous progress in this browser was replaced.` });
+    setImportMsg(error ? { ok: false, text: error } : { ok: true, text: `Imported ${f.name}. Your previous progress ${STORED_HERE} was replaced.` });
   };
 
   const counts = {
@@ -108,7 +109,7 @@ export function SettingsView() {
         </Callout>
       )}
 
-      <Section title="Plan" description="Changes apply immediately and are saved in this browser.">
+      <Section title="Plan" description={`Changes apply immediately and are saved ${STORED_HERE}.`}>
         <div className="grid items-start gap-5 md:grid-cols-2">
           <div className="tp-field">
             <label htmlFor="s-primary" className="tp-field__label">
@@ -216,7 +217,7 @@ export function SettingsView() {
       <Section title="Animated lessons" description="How the narrated lessons play. The player's own buttons change the same settings.">
         <label className="tp-check">
           <input type="checkbox" checked={settings.narration} onChange={(e) => actions.updateSettings({ narration: e.target.checked })} />
-          Read the narration aloud with a voice from this browser (captions show either way)
+          Read the narration aloud with a voice from this {DESKTOP ? "Mac" : "browser"} (captions show either way)
         </label>
         <Segmented
           label="Lesson speed"
@@ -230,7 +231,7 @@ export function SettingsView() {
         </label>
       </Section>
 
-      <Section title="Your data" description={`Stored only in this browser: ${count(counts.days, "day")} logged, ${count(counts.attempts, "practice attempt")}, ${count(counts.reviews, "topic")} in review, ${count(counts.mocks, "mock loop")}, ${count(counts.reflections, "explanation note")}, ${count(counts.experiments, "saved experiment")}, ${count(counts.watched, "lesson")} watched.`}>
+      <Section title="Your data" description={`Stored only ${STORED_HERE}: ${count(counts.days, "day")} logged, ${count(counts.attempts, "practice attempt")}, ${count(counts.reviews, "topic")} in review, ${count(counts.mocks, "mock loop")}, ${count(counts.reflections, "explanation note")}, ${count(counts.experiments, "saved experiment")}, ${count(counts.watched, "lesson")} watched.`}>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="tp-btn tp-btn--secondary" onClick={exportProgress}>
             <Download className="tp-icon" aria-hidden />
@@ -251,7 +252,7 @@ export function SettingsView() {
         </div>
         <div className="grid gap-3 border-t border-border pt-5">
           <h3 className="t-subheading">Reset</h3>
-          <p className="t-body-sm tp-muted">Erases every setting and record in this browser. Export first if you might want it back.</p>
+          <p className="t-body-sm tp-muted">Erases every setting and record {STORED_HERE}. Export first if you might want it back.</p>
           {!confirmReset ? (
             <div>
               <button

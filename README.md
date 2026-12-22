@@ -27,6 +27,8 @@ npm run dev          # http://localhost:3000
 
 Production build: `npm run build && npm start`. Every lesson, roadmap day and product route is prerendered; there is no application backend.
 
+Mac app: `node macos/build.mjs --install` puts TechPrep OS and PhD Workspace in `/Applications`. Both run without a server or an account, and TechPrep OS works entirely offline. See the [Mac apps guide](macos/README.md).
+
 ## Scripts
 
 | Script | What it does |

@@ -5,6 +5,7 @@ A private workspace for researching doctoral programs and tailoring application 
 ## Open the workspace
 
 - [Private Cloudflare deployment](https://namit-phd-workspace.namit507.workers.dev/) uses Cloudflare Access with the Cloudflare account owner’s email.
+- The [Mac app](../macos/README.md) needs no server or sign-in and keeps drafts and private files on the Mac. `node macos/build.mjs phd --install` puts it in `/Applications`.
 - To start the same application locally, install the root repository dependencies with `npm ci` and run the commands below. Open `http://127.0.0.1:4177/` in VS Code’s integrated browser (set `PORT` to use another port). The `--watch` flag enables in-memory source monitoring for the preview.
 
 ```sh

@@ -10,5 +10,5 @@ export default defineConfig([
     files: [".vscode/**/*.js"],
     rules: { "@typescript-eslint/no-require-imports": "off" },
   },
-  globalIgnores([".next/**", ".next-export/**", "out/**", "build/**", "phd-workspace/build/**", ".fixtures-cache/**", "next-env.d.ts", "public/workers/**", "playwright-report/**", "test-results/**"]),
+  globalIgnores([".next/**", ".next-export/**", "out/**", "build/**", "phd-workspace/build/**", "macos/.build/**", "macos/.cache/**", ".fixtures-cache/**", "next-env.d.ts", "public/workers/**", "playwright-report/**", "test-results/**"]),
 ]);

@@ -8,6 +8,7 @@ import { expectationsFor } from './coach.mjs';
 import { computeFit } from './fit.mjs';
 import { families, familyFor } from './lexicon.mjs';
 import { buildBrief, daysLeft, eligibleGRE, migrateStage, peersFor, shorten, stages, topicPhrase } from './model.mjs';
+import { desktop, refreshHelp } from './platform.mjs';
 import { RefreshControl } from './refresh.jsx';
 import { ExplainWork, WorkPairs } from './explain.jsx';
 import {
@@ -127,7 +128,7 @@ function FitSection({ row, data, peers, explain }) {
 
 function ScanNote({ scan }) {
   if (!scan || !['review', 'unreachable'].includes(scan.status)) return null;
-  return <div className="scan-note"><strong><Radar size={13} /> Daily scraper, {formatDate(scan.checkedAt)}</strong>
+  return <div className="scan-note"><strong><Radar size={13} /> {desktop ? 'Latest refresh' : 'Daily scraper'}, {formatDate(scan.checkedAt)}</strong>
     <p>{scan.message}</p>{scan.snippet && <p>“{scan.snippet}”</p>}<SourceLink url={scan.url}>Open the checked page</SourceLink></div>;
 }
 
@@ -178,7 +179,7 @@ function Openings({ rows, live, policies, cycle, openCV, openStudio, select, ref
   const other = withRecord.filter(row => ['undated', 'general'].includes(row.opening.state)).sort((a, b) => b.score - a.score);
   const closed = withRecord.filter(row => ['closed', 'closedUndated'].includes(row.opening.state));
   if (!withRecord.length) {
-    return <Blank title="No refreshed PI pages yet" message={refresher?.available ? 'Use Refresh openings to read every PI’s own pages. Openings appear here with the exact sentence and its source.' : 'Run the workspace locally (npm run dev) and use Refresh openings to read PI pages.'} />;
+    return <Blank title="No refreshed PI pages yet" message={refresher?.available ? 'Use Refresh openings to read every PI’s own pages. Openings appear here with the exact sentence and its source.' : desktop ? refreshHelp : 'Run the workspace locally (npm run dev) and use Refresh openings to read PI pages.'} />;
   }
   const card = row => {
     const expectations = expectationsFor(row, live ?? {}, policies, cycle);
@@ -437,7 +438,7 @@ export function Tracker({ data, rows, leads, state, update, toggleSave, openCV, 
           select={row => { update(current => ({ ...current, selectedId: row.id })); setView('matches'); setSearch(row.faculty.name); setScope('any'); setRecruiting('any'); setFamily('all'); setPage(1); }} />
       </section>
       : view === 'leads' ? <section className="matches-panel leads-panel" aria-label="New faculty leads">
-        <p className="muted leads-intro">Faculty newly found on official directories by the scheduled scraper or the hourly monitor. Scores are estimates from their public description: check the profile, then add strong leads to the tracker to tailor documents for them.</p>
+        <p className="muted leads-intro">Faculty newly found on official directories by {desktop ? 'a refresh or a source check' : 'the scheduled scraper or the hourly monitor'}. Scores are estimates from their public description: check the profile, then add strong leads to the tracker to tailor documents for them.</p>
         <Leads data={data} leads={visibleLeads} promote={lead => setAdding({ ...lead })}
           dismiss={id => update(current => ({ ...current, dismissedLeads: [...(current.dismissedLeads ?? []), id] }))} />
       </section>

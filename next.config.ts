@@ -6,6 +6,7 @@ import type { NextConfig } from "next";
  * first and run `npm run build` again afterwards.
  * STATIC_ASSET_PREFIX (for example "/assets") serves the JS, CSS and fonts from
  * <prefix>/_next/ for hosts that cannot publish paths starting with "_".
+ * STATIC_DIST_DIR writes the export somewhere other than out/ (the Mac app build).
  */
 const staticExport = Boolean(process.env.STATIC_EXPORT);
 
@@ -13,7 +14,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   ...(staticExport
-    ? { output: "export", distDir: "out", assetPrefix: process.env.STATIC_ASSET_PREFIX || undefined }
+    ? { output: "export", distDir: process.env.STATIC_DIST_DIR || "out", assetPrefix: process.env.STATIC_ASSET_PREFIX || undefined }
     : {
         async headers() {
           return [

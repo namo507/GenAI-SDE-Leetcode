@@ -30,15 +30,28 @@ export function speakable(caption: string): string {
 /** Caption words, kept with their punctuation, for the word-by-word highlight. */
 export const captionWords = (caption: string) => caption.split(/\s+/).filter(Boolean);
 
+/** Old and joke voices macOS still lists. Safari reports every voice as an on-device default, so only the name tells them apart. */
+const POOR_VOICE = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Eddy|Flo|Fred|Good News|Grandma|Grandpa|Jester|Junior|Kathy|Organ|Ralph|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox)\b/;
+/** Apple puts the size of a voice in its URI, and the larger ones sound better. */
+const APPLE_SIZES = [".premium.", ".enhanced.", ".compact.", ".super-compact."];
+
 /**
- * English voices that run on the device, best first. On-device voices work
- * offline and never send the narration anywhere; other English voices are kept
- * as a fallback so narration still works where the device has none.
+ * English voices that run on the device, best first and one per name. On-device
+ * voices work offline and never send the narration anywhere; other English
+ * voices are kept as a fallback so narration still works where the device has
+ * none. The lessons are written in US English, so a US voice leads unless the
+ * device has a single default of its own.
  */
 export function pickVoices(all: readonly SpeechSynthesisVoice[]): SpeechSynthesisVoice[] {
   const english = all.filter((v) => /^en([-_]|$)/i.test(v.lang));
-  const score = (v: SpeechSynthesisVoice) => (v.localService ? 0 : 10) + (/^en[-_](US|GB)/i.test(v.lang) ? 0 : 2) + (v.default ? -1 : 0);
-  return [...english].sort((a, b) => score(a) - score(b) || a.name.localeCompare(b.name));
+  const oneDefault = english.filter((v) => v.default).length === 1;
+  const accent = (lang: string) => (/^en[-_]US/i.test(lang) ? 0 : /^en[-_]GB/i.test(lang) ? 0.5 : 2);
+  const size = (v: SpeechSynthesisVoice) => APPLE_SIZES.findIndex((part) => v.voiceURI?.includes(part)) / 10;
+  const score = (v: SpeechSynthesisVoice) => (v.localService ? 0 : 10) + (POOR_VOICE.test(v.name) ? 5 : 0) + accent(v.lang) + (oneDefault && v.default ? -1 : 0) + size(v);
+  const names = new Set<string>();
+  return [...english]
+    .sort((a, b) => score(a) - score(b) || a.name.localeCompare(b.name))
+    .filter((v) => !names.has(v.name) && names.add(v.name));
 }
 
 /** How long an utterance should take, generously, so a stalled speech engine cannot freeze the lesson. */

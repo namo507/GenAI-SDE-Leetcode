@@ -12,6 +12,7 @@ import { checkCounts, checkCV } from './checks.mjs';
 import { applyRecommendation, recommendFor } from './recommend.mjs';
 import { BuildPanel, Recommendation } from './builder.jsx';
 import { Exports, Preview } from './preview.jsx';
+import { here } from '../platform.mjs';
 
 const writingSources = {
   northwestern: 'https://www.tgs.northwestern.edu/admission/application-procedures/application-requirements/',
@@ -305,7 +306,7 @@ export function CVTailor({ row, rows, profile, state, update, reference, library
   }, [recRow, tab, profile, row, rules, defaults, settings.pages, plan, result, library, reference, base, contact]);
   function saveBase(cvBase) {
     update(current => ({ ...current, cvBase }));
-    setSavedMessage('CV defaults updated in this browser.');
+    setSavedMessage(`CV defaults updated ${here}.`);
   }
   function save(value) {
     update(current => ({ ...current, cvs: { ...current.cvs, [key]: value } }));

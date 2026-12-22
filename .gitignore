@@ -11,6 +11,8 @@ next-env.d.ts
 playwright-report/
 test-results/
 .fixtures-cache/
+macos/.build/
+macos/.cache/
 .DS_Store
 
 # PhD workspace: private research notes, Slack-derived evidence and local reports never go to the public repo

@@ -7,7 +7,7 @@ import { defaultProgress, ProgressSchema } from "@/lib/progress/schema";
 import { codeLanguage, composeLesson, filmTopic } from "@/lib/watch/compose";
 import { lessonProblems } from "@/lib/watch/inspect";
 import { textWidth } from "@/lib/watch/measure";
-import { speakable, speechBudgetMs } from "@/lib/watch/speech";
+import { pickVoices, speakable, speechBudgetMs } from "@/lib/watch/speech";
 import { beatIndexAt, pictureAt, sceneIndexOf, settleMs } from "@/lib/watch/timeline";
 
 const lessons = curriculum.topics.map((t) => ({ topic: t, film: getFilm(t.slug)!, lesson: composeLesson(filmTopic(t, categoryOf(t.domain).label), getFilm(t.slug)!) }));
@@ -105,6 +105,26 @@ describe("narration and measurement", () => {
     const line = "Every window keeps its sum, so each step costs one add and one subtract.";
     expect(speechBudgetMs(line, 0.75)).toBeGreaterThan(speechBudgetMs(line, 1.5));
     expect(speechBudgetMs("", 1)).toBe(4000);
+  });
+
+  it("starts with a natural on-device voice, whatever the browser calls default", () => {
+    const voice = (name: string, lang: string, extra: Partial<SpeechSynthesisVoice> = {}) => ({ name, lang, voiceURI: name, localService: true, default: false, ...extra }) as SpeechSynthesisVoice;
+    const names = (voices: SpeechSynthesisVoice[]) => pickVoices(voices).map((v) => v.name);
+    // Safari: every voice is local and default, some come in two sizes, and joke voices sort first by name.
+    const safari = [
+      voice("Albert", "en-US", { default: true, voiceURI: "com.apple.speech.synthesis.voice.Albert" }),
+      voice("Daniel", "en-GB", { default: true, voiceURI: "com.apple.voice.compact.en-GB.Daniel" }),
+      voice("Samantha", "en-US", { default: true, voiceURI: "com.apple.voice.super-compact.en-US.Samantha" }),
+      voice("Samantha", "en-US", { default: true, voiceURI: "com.apple.voice.compact.en-US.Samantha" }),
+      voice("Thomas", "fr-FR", { default: true }),
+    ];
+    expect(names(safari)).toEqual(["Samantha", "Daniel", "Albert"]);
+    expect(pickVoices(safari)[0]?.voiceURI).toBe("com.apple.voice.compact.en-US.Samantha");
+    expect(names([...safari, voice("Zoe", "en-US", { default: true, voiceURI: "com.apple.voice.premium.en-US.Zoe" })])[0]).toBe("Zoe");
+    // Chrome: one default, and remote voices only when the device has none.
+    const remote = voice("Google US English", "en-US", { localService: false });
+    expect(names([remote, voice("Samantha", "en-US"), voice("Daniel", "en-GB", { default: true })])).toEqual(["Daniel", "Samantha", "Google US English"]);
+    expect(names([remote, voice("Fred", "en-US")])).toEqual(["Fred", "Google US English"]);
   });
 
   it("measures digits at one tabular width, as the stage draws them", () => {

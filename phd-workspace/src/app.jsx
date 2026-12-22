@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  ArrowRight, BookOpen, ChevronDown, FileUser, GraduationCap, LayoutGrid, LockKeyhole, Menu, PencilLine,
+  ArrowRight, BookOpen, ChevronDown, CircleStop, FileUser, GraduationCap, LayoutGrid, LockKeyhole, Menu, PencilLine,
   Radar, RefreshCw, X,
 } from 'lucide-react';
 import { CVTailor } from './cv/editor.jsx';
@@ -11,6 +11,7 @@ import { Studio, Library } from './studio.jsx';
 import { formatDate, Section } from './ui.jsx';
 import { useRefresh } from './refresh.jsx';
 import { eligibleGRE, matchesFor, starterState, targetName } from './model.mjs';
+import { desktop, here, refreshHelp } from './platform.mjs';
 import ranking from '../data/ranking.json';
 import programs from '../data/programs.json';
 import faculty from '../data/faculty.json';
@@ -45,21 +46,27 @@ function normalizePrivate(value) {
   return { evidence, cvReference: value.cvReference, insights: value.insights && typeof value.insights === 'object' ? value.insights : null, claimAudit };
 }
 
-function Monitoring({ refresh, monitor, connection, live, refresher }) {
+function Monitoring({ refresh, monitor, connection, live, refresher, sourceCheck }) {
   const checks = Object.values(monitor?.checks ?? {});
   const count = checks.filter(item => item.status === 'review').length;
   const candidates = monitor?.discoveries ?? [];
   return <>
     <section className="page-heading"><div><div className="heading-meta"><span className="accent-dot" /> RESEARCH SOURCES</div>
       <h1>Source Monitoring</h1><p>Check admissions and faculty pages for changes that affect your shortlist.</p></div>
-      <button type="button" className="btn outline" onClick={refresh} disabled={connection === 'loading'}><RefreshCw size={15} />{connection === 'loading' ? 'Checking…' : 'Reload results'}</button></section>
+      {!desktop ? <button type="button" className="btn outline" onClick={refresh} disabled={connection === 'loading'}><RefreshCw size={15} />{connection === 'loading' ? 'Checking…' : 'Reload results'}</button>
+        : monitor?.check?.running ? <button type="button" className="btn outline" onClick={() => sourceCheck.send('DELETE')}><CircleStop size={15} />Stop checking</button>
+          : <button type="button" className="btn primary" onClick={() => sourceCheck.send('POST')} disabled={!monitor}><RefreshCw size={15} />Check sources now</button>}</section>
+    {sourceCheck.error && <p className="notice" role="alert">{sourceCheck.error}</p>}
     <div className="monitor-grid">
-      <Section title="Scheduled checks">
-        <div className="monitor-line"><span>Connection</span><strong>{connection === 'live' ? 'Source monitor active' : connection === 'loading' ? 'Connecting' : 'Seed research available'}</strong></div>
-        <div className="monitor-line"><span>Latest scheduled run</span><strong>{monitor?.lastRun ? formatDate(monitor.lastRun) : 'Awaiting first run'}</strong></div>
+      <Section title={desktop ? 'Source checks' : 'Scheduled checks'}>
+        {!desktop && <div className="monitor-line"><span>Connection</span><strong>{connection === 'live' ? 'Source monitor active' : connection === 'loading' ? 'Connecting' : 'Seed research available'}</strong></div>}
+        {monitor?.check?.running && <div className="monitor-line" role="status"><span>Reading official pages</span><strong>{monitor.check.done} of {monitor.check.total}</strong></div>}
+        <div className="monitor-line"><span>{desktop ? 'Latest check' : 'Latest scheduled run'}</span><strong>{monitor?.lastRun ? formatDate(monitor.lastRun) : desktop ? 'Not run yet' : 'Awaiting first run'}</strong></div>
         <div className="monitor-line"><span>Records checked</span><strong>{checks.length}</strong></div>
         <div className="monitor-line"><span>Changes to review</span><strong>{count}</strong></div>
-        {monitor?.cadence && <div className="monitor-line"><span>Batch cadence</span><strong>{monitor.cadence}</strong></div>}
+        {!desktop && monitor?.cadence && <div className="monitor-line"><span>Batch cadence</span><strong>{monitor.cadence}</strong></div>}
+        {desktop && <label className="check-field"><input type="checkbox" checked={Boolean(monitor?.hourly)} disabled={!monitor}
+          onChange={event => sourceCheck.send('PUT', { hourly: event.target.checked })} /> Check a few sources every hour while the app is open</label>}
         <p className="muted">If a page changes around its admissions or recruiting language, open the official source before relying on the previous finding.</p>
       </Section>
       <Section title="Manual deep refresh">
@@ -71,7 +78,7 @@ function Monitoring({ refresh, monitor, connection, live, refresher }) {
         <div className="monitor-line"><span>Explicit openings for {live?.run?.cycle ?? 'the intake'}</span><strong>{live?.run?.openingsForCycle ?? 0}</strong></div>
         <div className="monitor-line"><span>Faculty with recent papers</span><strong>{Object.keys(live?.works ?? {}).length}</strong></div>
         <div className="monitor-line"><span>New faculty leads</span><strong>{live?.leads?.length ?? 0}</strong></div>
-        <p className="muted">{refresher.available ? 'Use Refresh openings on the tracker to read every PI’s own pages, admissions and AI-policy pages, faculty directories and recent papers now.' : 'Deep refresh runs in the local workspace (npm run dev). This copy shows the last saved results.'} The scheduled GitHub workflow is paused; from the terminal, <code>node phd-workspace/scripts/scrape.mjs --deep</code> runs the same refresh.</p>
+        <p className="muted">{refresher.available ? 'Use Refresh openings on the tracker to read every PI’s own pages, admissions and AI-policy pages, faculty directories and recent papers now.' : refreshHelp}{!desktop && <> The scheduled GitHub workflow is paused; from the terminal, <code>node phd-workspace/scripts/scrape.mjs --deep</code> runs the same refresh.</>}</p>
       </Section>
       {live?.changes && (live.changes.openings?.length > 0 || live.changes.closures?.length > 0 || live.changes.statementChanges?.length > 0) && <Section title="Changed in the latest refresh">
         <div className="alert-list">{[...(live.changes.openings ?? []).map(item => ({ ...item, kind: 'New opening' })), ...(live.changes.closures ?? []).map(item => ({ ...item, kind: 'Closed' })),
@@ -156,6 +163,23 @@ function App() {
       setConnection(value.configured ? 'live' : 'seed');
     } catch { setConnection('seed'); }
   }, []);
+  // The Mac app checks the sources when asked instead of on a server's schedule.
+  const [checkError, setCheckError] = useState('');
+  const sendCheck = useCallback(async (method, body) => {
+    try {
+      const res = await fetch('/api/updates', { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body ?? {}) });
+      const value = await res.json();
+      if (!res.ok) throw new Error(value.error);
+      setCheckError('');
+      setMonitor(value);
+    } catch (reason) { setCheckError(reason.message || 'The sources could not be checked.'); }
+  }, []);
+  const checking = Boolean(monitor?.check?.running);
+  useEffect(() => {
+    if (!checking) return undefined;
+    const timer = window.setInterval(() => { void refresh(); }, 1000);
+    return () => window.clearInterval(timer);
+  }, [checking, refresh]);
 
   useEffect(() => {
     const pending = window.setTimeout(() => { void refresh(); }, 0);
@@ -185,6 +209,7 @@ function App() {
   useEffect(() => {
     const listener = () => { setTab(route()); setCvId(cvRoute()); setBuilderId(builderRoute()); setMobile(false); };
     window.addEventListener('hashchange', listener);
+    queueMicrotask(listener); // The address may have changed since the first render.
     return () => window.removeEventListener('hashchange', listener);
   }, []);
 
@@ -238,7 +263,7 @@ function App() {
         {Object.entries(nav).slice(3).map(([id, { icon: Icon, label }]) =>
           <a className={tab === id ? 'current' : ''} key={id} href={`#${id}`} onClick={() => go(id)} aria-current={tab === id ? 'page' : undefined}><Icon size={18} />{label}</a>)}
       </nav>
-      <div className="sidebar-bottom"><div className="privacy"><LockKeyhole size={14} /><span>Drafts saved in this browser</span></div>
+      <div className="sidebar-bottom"><div className="privacy"><LockKeyhole size={14} /><span>Drafts saved {here}</span></div>
         <div className="user-card"><span className="avatar">NS</span><span><strong>{profile.name}</strong><small>Doctoral applicant</small></span></div></div>
     </aside>
     {mobile && <button type="button" aria-label="Close navigation" className="nav-overlay" onClick={() => setMobile(false)} />}
@@ -270,7 +295,8 @@ function App() {
         {tab === 'studio' && <Studio openCV={openCV} key={state.targetId} profile={profile} rows={rows} state={state} update={update} target={target} go={go}
           canPolish={Boolean(monitor?.aiConfigured)} privateData={privateData} live={live} policies={policies} refresher={refresher} />}
         {tab === 'library' && <Library profile={profile} localEvidence={state.localEvidence} update={update} privateData={privateData} usePrivate={usePrivate} />}
-        {tab === 'sources' && <Monitoring refresh={() => { setConnection('loading'); void refresh(); void loadLive(); }} monitor={monitor} connection={connection} live={live} refresher={refresher} />}
+        {tab === 'sources' && <Monitoring refresh={() => { setConnection('loading'); void refresh(); void loadLive(); }} monitor={monitor} connection={connection} live={live} refresher={refresher}
+          sourceCheck={{ send: sendCheck, error: checkError || monitor?.check?.error }} />}
       </main>
     </div>
   </div>;

@@ -8,6 +8,7 @@ import {
   echoCheck, lenses, modeLabels, paperKey, pipelineStages, probesFor, readingQuestions, whyPhdQuestions,
 } from './coach.mjs';
 import { formatDate, SourceLink } from './ui.jsx';
+import { desktop, here } from './platform.mjs';
 
 const toneIcon = { green: BadgeCheck, amber: CircleHelp, red: AlertTriangle, neutral: Clock3 };
 
@@ -128,13 +129,22 @@ function PaperReader({ paper, entry = {}, save, defaultOpen = false }) {
       setUnsaved(0);
       saveRef.current(previous => ({ ...previous, title: paper.title, seconds: (previous.seconds ?? 0) + seconds }));
     };
+    // The paper covers this page while you read it, and browsers slow a covered page's timers down. So each tick adds
+    // the time on the clock since the tick before. A gap of minutes means that the computer slept.
+    let last = Date.now();
+    const count = () => {
+      const seconds = Math.floor((Date.now() - last) / 1000);
+      last += seconds * 1000;
+      if (seconds < 1 || seconds > 120) return;
+      pending.current += seconds;
+      setElapsed(value => value + seconds);
+      setUnsaved(value => value + seconds);
+    };
     const timer = window.setInterval(() => {
-      pending.current += 1;
-      setElapsed(value => value + 1);
-      setUnsaved(value => value + 1);
+      count();
       if (pending.current >= 15) flush();
     }, 1000);
-    return () => { window.clearInterval(timer); flush(); };
+    return () => { window.clearInterval(timer); count(); flush(); };
   }, [running, paper.title]);
   const seconds = (entry.seconds ?? 0) + unsaved;
   const answers = entry.answers ?? {};
@@ -209,7 +219,7 @@ export function ReadThink({
       <div className="field-foot"><Words text={voice} range={[300, 500]} />{voiceSummary && <span className="muted">Your sentences average {voiceSummary.sentenceMean} words; {voiceSummary.contractions} contractions and {voiceSummary.dashes} dashes per 100 words.</span>}</div>
     </section>
     <section className="coach-panel privacy-panel"><h3><LockKeyhole size={17} /> Your coaching data</h3>
-      <p className="muted">Reading answers, idea notes, Why-PhD answers and your writing sample stay in this browser. They are never sent to the server or to an AI service.</p>
+      <p className="muted">Reading answers, idea notes, Why-PhD answers and your writing sample stay {here}. They are never sent {desktop ? 'anywhere' : 'to the server or to an AI service'}.</p>
       <div className="heading-actions"><button type="button" className="btn outline" onClick={clearTarget}><Trash2 size={14} /> Delete notes for this PI</button>
         <button type="button" className="btn blank-btn" onClick={clearAll}><Trash2 size={14} /> Delete all coaching data</button></div>
     </section>

@@ -8,6 +8,7 @@ import { findLab } from "@/lib/labs";
 import { defaultParameters, normalizeParameters, type LabDefinition, type LabParameters, type LabPrediction, type LabResult } from "@/lib/labs/types";
 import { useClientProgress } from "@/lib/progress/hooks";
 import { actions } from "@/lib/progress/store";
+import { STORED_HERE } from "@/lib/platform";
 import { Callout } from "@/components/ui/primitives";
 import { DataTable } from "@/components/analytics/charts";
 import { ConfidencePicker } from "@/components/practice/Confidence";
@@ -114,7 +115,7 @@ export function LabWorkspace({ labId, topics }: { labId: string; topics: { id: s
   const setParameters = (next: LabParameters) => { setDraft(normalizeParameters(lab, next)); setSavedMessage(""); };
   const persist = (nextBaseline = baseline) => {
     actions.saveLabNote(lab.id, { parameters, baseline: nextBaseline, note });
-    setSavedMessage("Experiment and notes saved in this browser. Progress export includes them.");
+    setSavedMessage(`Experiment and notes saved ${STORED_HERE}. Progress export includes them.`);
   };
   return <div className="grid gap-10">
     <Callout tone="note" title="Predict, change one thing, explain the result">This is a deterministic teaching model that runs locally. Predict before opening the outcome, then compare a counterexample. The controls change real calculations; they do not provision infrastructure or call a model provider.</Callout>

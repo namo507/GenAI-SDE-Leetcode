@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/primitives";
 import { TopicsView } from "@/components/topics/TopicsView";
 import { catalogWithoutPractice, contentCounts } from "@/lib/site";
+import { RUNS_HERE } from "@/lib/platform";
 
 export const metadata: Metadata = {
   title: "Topics",
@@ -12,7 +13,7 @@ export default function TopicsPage() {
   return (
     <>
       <PageHeader eyebrow={`${contentCounts.topics} topics · ${contentCounts.pairedExamples} with Python and R`} title="Topics">
-        Each topic explains itself twice (like you are five, then at senior depth), animates the idea step by step, and runs real Python and R in your browser.
+        Each topic explains itself twice (like you are five, then at senior depth), animates the idea step by step, and runs real Python and R {RUNS_HERE}.
       </PageHeader>
       <TopicsView topics={catalogWithoutPractice.topics} />
     </>

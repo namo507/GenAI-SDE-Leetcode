@@ -20,6 +20,7 @@ import {
   formatMinutes,
 } from "@/lib/progress/metrics";
 import { useClientProgress, useToday } from "@/lib/progress/hooks";
+import { RUNS_HERE } from "@/lib/platform";
 import { Callout, EmptyState, Meter, pct } from "@/components/ui/primitives";
 import { CalibrationChart, ChartFrame, DataTable, LegendItem, TimeVsPlanChart } from "./charts";
 
@@ -225,7 +226,7 @@ export function AnalyticsView({ catalog }: { catalog: Catalog }) {
       </section>
 
       <Callout tone="note" title="Where these numbers come from">
-        Everything is computed in your browser from what you record here. Self-grading is honest only if you are, and small samples swing a lot: treat any measure based on a
+        Everything is computed {RUNS_HERE} from what you record here. Self-grading is honest only if you are, and small samples swing a lot: treat any measure based on a
         handful of attempts as a rough signal.
       </Callout>
     </div>

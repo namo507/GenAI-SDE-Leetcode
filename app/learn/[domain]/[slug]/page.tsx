@@ -15,6 +15,7 @@ import { CodeBlock } from "@/components/ui/CodeBlock";
 import { Callout, SectionHeading } from "@/components/ui/primitives";
 import { TeachBack } from "@/components/learn/TeachBack";
 import { labsForTopic } from "@/lib/labs";
+import { DESKTOP } from "@/lib/platform";
 import { Stage } from "@/components/watch/Stage";
 import { lessonFor, runtimeLabel, sceneFrame, watchHref } from "@/lib/watch/catalog";
 
@@ -239,7 +240,7 @@ export default async function LearnPage({ params }: Params) {
                 {impl ? undefined : topic.referenceSnippet.label}
               </SectionHeading>
               <Callout tone="note" title="Read-only">
-                This code uses a library that does not run in the browser, so it is shown for reference and not executed here. Library APIs change between versions; check the version you install.
+                This code uses a library that does not run {DESKTOP ? "in this app" : "in the browser"}, so it is shown for reference and not executed here. Library APIs change between versions; check the version you install.
               </Callout>
               <CodeBlock code={topic.referenceSnippet.code} language={topic.referenceSnippet.language} label={topic.referenceSnippet.language} />
             </section>

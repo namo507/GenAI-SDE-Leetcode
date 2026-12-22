@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CircleStop, Loader2, Radar, RefreshCw, X } from 'lucide-react';
+import { refreshHelp } from './platform.mjs';
 import { formatDate } from './ui.jsx';
 
 const modes = {
@@ -114,7 +115,7 @@ export function RefreshControl({ refresher, cycle, shortlist = [], selected, onS
   const [closed, setClosed] = useState('');
   const custom = selected?.custom && selected.faculty?.url ? [{ id: selected.id, name: selected.faculty.name, url: selected.faculty.url, labUrl: selected.faculty.labUrl, programId: selected.program.id }] : [];
   if (refresher.available === false) {
-    return <button className="btn outline refresh-btn" type="button" disabled title="Deep refresh runs in the local workspace (npm run dev)."><RefreshCw size={16} /> Refresh openings</button>;
+    return <button className="btn outline refresh-btn" type="button" disabled title={refreshHelp}><RefreshCw size={16} /> Refresh openings</button>;
   }
   function begin() {
     const ids = scope === 'shortlist' ? shortlist.filter(row => !row.custom).map(row => row.id) : scope === 'selected' && selected && !selected.custom ? [selected.id] : [];

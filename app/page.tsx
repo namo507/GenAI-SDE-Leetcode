@@ -5,6 +5,7 @@ import { LeetCodeAtlasSection } from "@/components/practice/LeetCodeAtlasSection
 import { catalog, contentCounts, practiceSets } from "@/lib/site";
 import { Onboarding } from "@/components/onboarding/Onboarding";
 import { films } from "@/content/watch";
+import { RUNS_HERE } from "@/lib/platform";
 
 const FEATURES = [
   {
@@ -25,7 +26,7 @@ const FEATURES = [
   {
     icon: Code,
     title: "Python and R that really run",
-    body: `${contentCounts.pairedExamples} paired programs run in your browser through Pyodide and webR. Both print identical output, and CI checks that on every change.`,
+    body: `${contentCounts.pairedExamples} paired programs run ${RUNS_HERE} through Pyodide and webR. Both print identical output, and CI checks that on every change.`,
   },
   {
     icon: Repeat,

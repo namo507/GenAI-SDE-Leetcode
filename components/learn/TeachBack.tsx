@@ -5,6 +5,7 @@ import { Check, Save, Sparkles } from "lucide-react";
 import type { Topic } from "@/lib/curriculum";
 import { useClientProgress } from "@/lib/progress/hooks";
 import { actions } from "@/lib/progress/store";
+import { STORED_HERE } from "@/lib/platform";
 import { Countdown, useStopwatch } from "@/components/ui/Stopwatch";
 import { Callout } from "@/components/ui/primitives";
 import { PracticeCard } from "@/components/practice/PracticeCard";
@@ -47,7 +48,7 @@ export function TeachBack({ topic }: { topic: Topic }) {
         <div className="flex flex-wrap items-center gap-3">
           <button className="tp-btn tp-btn--primary" type="button" disabled={!progress} onClick={() => { actions.saveReflection(topic.id, value); setSaved(true); }}><Save className="tp-icon" aria-hidden />Save explanation</button>
           <button className="tp-btn tp-btn--secondary" type="button" aria-expanded={showRubric} onClick={() => setShowRubric((s) => !s)}>{showRubric ? "Hide the self-check" : "Compare with the self-check"}</button>
-          <span role="status" className="t-caption tp-muted">{saved ? "Explanation saved in this browser and included in progress exports." : draft ? "Unsaved changes. Save before leaving this lesson." : progress?.reflections[topic.id] ? "Your saved explanation is restored." : "Your words stay in this browser when you save."}</span>
+          <span role="status" className="t-caption tp-muted">{saved ? `Explanation saved ${STORED_HERE} and included in progress exports.` : draft ? "Unsaved changes. Save before leaving this lesson." : progress?.reflections[topic.id] ? "Your saved explanation is restored." : `Your words stay ${STORED_HERE} when you save.`}</span>
         </div>
         {showRubric && <Callout tone="note" title="Check the reasoning, not the vocabulary"><ul className="grid list-disc gap-2 pl-4">{topic.objectives.map((o) => <li key={o}>{o}</li>)}<li>Name an assumption: {topic.senior.invariants[0]}</li><li>Keep the analogy honest: {topic.eli5.analogyLimit}</li></ul></Callout>}
       </div>
