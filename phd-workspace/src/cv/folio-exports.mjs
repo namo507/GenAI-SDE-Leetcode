@@ -23,6 +23,7 @@ function documentRows(profile) {
     if (!section.entries.length) continue;
     add("heading", section.title);
     for (const entry of section.entries) {
+      if (entry.groupStart) add("subheading", entry.groupStart);
       add("entry", entry.title, { right: entry.date });
       add("meta", entry.subtitle);
       for (const detail of entry.details) add("body", detail);
@@ -129,6 +130,7 @@ export function latex(profile) {
         break;
       }
       case "meta": lines.push(`{\\small\\itshape ${escaped}}\\par\\nopagebreak[3]`); break;
+      case "subheading": lines.push(`\\addvspace{4pt}{\\bfseries\\itshape ${escaped}}\\par\\nopagebreak[4]`); break;
       default: lines.push(`${latexInline(row)}\\par`);
     }
   }
@@ -153,6 +155,7 @@ const WORD_STYLES = {
   heading: ["Heading1", "heading 1", 23, 106, 24, "<w:b/>", true],
   entry: ["Entry", "Role or qualification", 21, 44, 0, "<w:b/>", true],
   meta: ["EntryDetails", "Employer and dates", 18, 0, 18, "<w:i/>", true],
+  subheading: ["Subheading", "Group heading", 20, 80, 10, "<w:b/><w:i/>", true],
   body: ["Normal", "Normal", 21, 0, 16, ""],
   bullet: ["ResumeBullet", "Resume bullet", 21, 0, 15, ""],
 };

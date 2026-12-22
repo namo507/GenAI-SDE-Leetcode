@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  ArrowRight, BookOpen, ChevronDown, GraduationCap, LayoutGrid, LockKeyhole, Menu, PencilLine,
+  ArrowRight, BookOpen, ChevronDown, FileUser, GraduationCap, LayoutGrid, LockKeyhole, Menu, PencilLine,
   Radar, RefreshCw, X,
 } from 'lucide-react';
 import { CVTailor } from './cv/editor.jsx';
+import { masterTarget } from './cv/tailoring.mjs';
 import { Tracker } from './tracker.jsx';
 import { Studio, Library } from './studio.jsx';
 import { formatDate, Section } from './ui.jsx';
@@ -20,6 +21,7 @@ const data = { ranking, programs, faculty, profile };
 const storeKey = 'phd-workspace.state.v1';
 const nav = {
   tracker: { label: 'PI & Program Tracker', icon: LayoutGrid },
+  cv: { label: 'CV Builder', icon: FileUser },
   studio: { label: 'Application Studio', icon: PencilLine },
   library: { label: 'Evidence Library', icon: BookOpen },
   sources: { label: 'Live Monitoring', icon: Radar },
@@ -39,7 +41,8 @@ function normalizePrivate(value) {
   if (!value || typeof value !== 'object') return null;
   const evidence = (Array.isArray(value.evidence) ? value.evidence : []).filter(item => item?.title && item?.summary)
     .map((item, index) => ({ ...item, id: item.id || `lab-${index + 1}`, kind: item.kind || 'Experience', themeIds: Array.isArray(item.themeIds) ? item.themeIds : [], private: true }));
-  return { evidence, cvReference: value.cvReference, insights: value.insights && typeof value.insights === 'object' ? value.insights : null };
+  const claimAudit = value.claimAudit && typeof value.claimAudit === 'object' && !Array.isArray(value.claimAudit) ? value.claimAudit : null;
+  return { evidence, cvReference: value.cvReference, insights: value.insights && typeof value.insights === 'object' ? value.insights : null, claimAudit };
 }
 
 function Monitoring({ refresh, monitor, connection, live, refresher }) {
@@ -96,9 +99,15 @@ function Monitoring({ refresh, monitor, connection, live, refresher }) {
 function cvRoute() {
   return route() === 'tracker' ? new URLSearchParams(location.hash.split('?')[1]).get('cv') : null;
 }
+// #cv opens the master CV; #cv?for=<target> opens the builder tailored for one professor or program.
+function builderRoute() {
+  return route() === 'cv' ? new URLSearchParams(location.hash.split('?')[1]).get('for') || 'master' : 'master';
+}
+const master = masterTarget();
 
 function App() {
   const [cvId, setCvId] = useState(cvRoute);
+  const [builderId, setBuilderId] = useState(builderRoute);
   const [state, update] = useState(readState);
   const [tab, setTab] = useState(route);
   const [monitor, setMonitor] = useState(null);
@@ -135,6 +144,7 @@ function App() {
   }, [live, monitor]);
   const target = rows.find(row => row.id === state.targetId);
   const cvTarget = cvId && rows.find(row => row.id === cvId);
+  const builderTarget = (builderId !== 'master' && rows.find(row => row.id === builderId)) || master;
   const eligible = cvTarget ? rows : rows.filter(row => eligibleGRE.has(row.gre));
   const cvEvidence = useMemo(() => [...state.localEvidence, ...catalog.privateEvidence], [state.localEvidence, catalog]);
   const refresh = useCallback(async () => {
@@ -173,7 +183,7 @@ function App() {
     catch { queueMicrotask(() => setStorageError(true)); }
   }, [state]);
   useEffect(() => {
-    const listener = () => { setTab(route()); setCvId(cvRoute()); setMobile(false); };
+    const listener = () => { setTab(route()); setCvId(cvRoute()); setBuilderId(builderRoute()); setMobile(false); };
     window.addEventListener('hashchange', listener);
     return () => window.removeEventListener('hashchange', listener);
   }, []);
@@ -200,6 +210,14 @@ function App() {
     setTab('tracker');
     setCvId(id);
   }
+  function openBuilder(id) {
+    if (id && id !== 'master') update(current => ({ ...current, selectedId: id, targetId: id }));
+    location.hash = id && id !== 'master' ? 'cv?for=' + encodeURIComponent(id) : 'cv';
+    window.scrollTo(0, 0);
+    setTab('cv');
+    setCvId(null);
+    setBuilderId(id || 'master');
+  }
   function openStudio(id) {
     update(current => ({ ...current, targetId: id, selectedId: id }));
     go('studio');
@@ -214,10 +232,10 @@ function App() {
       <a className="brand" href="#tracker" onClick={() => go('tracker')}><span className="brand-mark"><GraduationCap size={23} /></span><span><strong>PhD Workspace</strong><small>NAMIT SHRIVASTAVA</small></span></a>
       <nav aria-label="Main navigation">
         <p className="nav-label">WORKSPACE</p>
-        {Object.entries(nav).slice(0, 2).map(([id, { icon: Icon, label }]) =>
+        {Object.entries(nav).slice(0, 3).map(([id, { icon: Icon, label }]) =>
           <a className={tab === id ? 'current' : ''} key={id} href={`#${id}`} onClick={() => go(id)} aria-current={tab === id ? 'page' : undefined}><Icon size={18} />{label}</a>)}
         <p className="nav-label utility-label">RESOURCES</p>
-        {Object.entries(nav).slice(2).map(([id, { icon: Icon, label }]) =>
+        {Object.entries(nav).slice(3).map(([id, { icon: Icon, label }]) =>
           <a className={tab === id ? 'current' : ''} key={id} href={`#${id}`} onClick={() => go(id)} aria-current={tab === id ? 'page' : undefined}><Icon size={18} />{label}</a>)}
       </nav>
       <div className="sidebar-bottom"><div className="privacy"><LockKeyhole size={14} /><span>Drafts saved in this browser</span></div>
@@ -228,12 +246,13 @@ function App() {
       <header className="topbar"><div className="breadcrumb"><button type="button" className="icon-btn mobile-toggle" onClick={() => setMobile(!mobile)} aria-label={mobile ? 'Close navigation' : 'Open navigation'}>{mobile ? <X size={20} /> : <Menu size={20} />}</button>
         <span>Workspace</span><span className="slash">/</span><strong>{nav[tab].label}</strong></div>
         <label className="target-picker"><span className="target-dot" /><span className="target-caption">ACTIVE TARGET</span>
-          <select id="active-target" value={cvTarget?.id || state.targetId} onChange={e => {
+          <select id="active-target" value={tab === 'cv' ? (builderTarget.master ? '' : builderTarget.id) : cvTarget?.id || state.targetId} onChange={e => {
             const targetId = e.target.value;
+            if (tab === 'cv') return openBuilder(targetId || 'master');
             if (cvTarget) return openCV(targetId);
             update(s => ({ ...s, targetId, selectedId: targetId || s.selectedId }));
           }} aria-label="Active target">
-            {!cvTarget && <option value="">Master profile</option>}
+            {(!cvTarget || tab === 'cv') && <option value="">{tab === 'cv' ? 'Master CV' : 'Master profile'}</option>}
             {eligible.map(row => <option value={row.id} key={row.id}>{targetName(row)} · {row.school.name}</option>)}
             {target && !eligible.some(row => row.id === target.id) && <option value={target.id}>{targetName(target)} · review needed</option>}
           </select><ChevronDown size={14} /></label>
@@ -242,8 +261,11 @@ function App() {
         {storageError && <p role="alert" className="alert">Browser storage is unavailable. Download your work before closing this page.</p>}
         {tab === 'tracker' && cvTarget && <CVTailor key={cvTarget.id + state.preferredCycle} row={cvTarget} rows={rows} profile={profile}
           live={live} policies={policies} state={state} update={update} reference={privateData?.cvReference} library={cvEvidence}
-          openCV={openCV} back={() => go('tracker')} />}
-        <div hidden={tab !== 'tracker' || Boolean(cvTarget)}><Tracker openCV={openCV} data={catalog} rows={rows} leads={leads} live={live} state={state} update={update} openStudio={openStudio}
+          openCV={openCV} back={() => go('tracker')} claimAudit={privateData?.claimAudit} />}
+        {tab === 'cv' && <CVTailor key={'builder-' + builderTarget.id + state.preferredCycle} mode="builder" row={builderTarget} rows={rows}
+          profile={profile} live={live} policies={policies} state={state} update={update} reference={privateData?.cvReference}
+          library={cvEvidence} openCV={openBuilder} back={() => go('tracker')} claimAudit={privateData?.claimAudit} />}
+        <div hidden={tab !== 'tracker' || Boolean(cvTarget)}><Tracker openCV={openCV} openBuilder={openBuilder} data={catalog} rows={rows} leads={leads} live={live} state={state} update={update} openStudio={openStudio}
           toggleSave={toggleSave} refreshInfo={monitor} checkSources={() => go('sources')} policies={policies} refresher={refresher} /></div>
         {tab === 'studio' && <Studio openCV={openCV} key={state.targetId} profile={profile} rows={rows} state={state} update={update} target={target} go={go}
           canPolish={Boolean(monitor?.aiConfigured)} privateData={privateData} live={live} policies={policies} refresher={refresher} />}

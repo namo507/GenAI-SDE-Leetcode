@@ -2,7 +2,9 @@ import { candidateMethods, complementaryMethods, contentWords, findTerms, themeL
 import { themeAffinity } from '../fit.mjs';
 import { metricTokens } from './folio-text.mjs';
 import { layout } from './folio-pdf.mjs';
-import { cvRecord, sectionNames } from './record.mjs';
+import { categoryNames, cvRecord, datedSections, entryRecency, sectionNames } from './record.mjs';
+import { categoryOrder } from '../work.mjs';
+import { conceptScore, matchWork } from '../match.mjs';
 
 // These are editorial starting points, separate from sourced program rules.
 const fields = {
@@ -75,7 +77,20 @@ const unique = terms => [...new Map(terms.filter(Boolean).map(term => [term.toLo
 const tokens = text => [...findTerms(text, vocabulary).keys()].map(term => text.match(termPattern(term))[0]);
 const entryText = entry => [entry.title, entry.subtitle, ...entry.details, ...entry.bullets.map(b => b.text)].join(' ');
 
+// A CV that is not aimed at anyone yet: every role and the strongest projects, to tailor from.
+export function masterTarget() {
+  return {
+    id: 'master', master: true, faculty: null, works: [], evidence: [], overlap: [], gre: 'notRequired', family: 'Data Science',
+    program: { id: 'master', universityId: '', name: 'Master CV', field: 'Survey and data science', department: '', url: '' },
+    school: { name: 'All programs' }, fit: { affinity: {}, score: 0 },
+  };
+}
+
 export function cvRules(row, guidance = {}) {
+  if (row.master) {
+    return { completeWork: true, rackham: false, ownWriting: false, suggested: 4, url: '',
+      note: 'Your master CV keeps all of your work in one place. Tailored versions for a program or a professor start from it.' };
+  }
   const { id, universityId } = row.program;
   const school = guidance[id] ?? {};
   const completeWork = ['uf', 'ucsb', 'princeton'].includes(universityId) || ['cmu-info-systems', 'osu-biostat', 'msu-information-media'].includes(id);
@@ -121,12 +136,15 @@ function focusFor(row, settings, rules) {
       + ids.reduce((sum, t) => sum + (weights[t] ?? 0), 0) * 2 / Math.sqrt(ids.length || 1)
       + (metricTokens(text).length ? 1 : 0);
   };
-  return { score, themes, terms, bridges };
+  // Shared concepts with the professor's own words and papers (see match.mjs).
+  const match = matchWork(row, { keywords: settings.keywords, prompt, note: rules.note });
+  const entryBoost = id => Math.min(18, (match.byId.get(id)?.conceptScore ?? 0) * 9);
+  const bulletBoost = (on = []) => Math.min(10, conceptScore(match.target, on) * 5);
+  return { score, themes, terms, bridges, match, entryBoost, bulletBoost, focus };
 }
 
 export function prepareCV({ profile, row, settings = {}, rules, localEvidence = [], reference, base = {} }) {
-  const focus = focusFor(row, settings, rules);
-  const { score, themes, terms, bridges } = focus;
+  const { score, themes, terms, bridges, match, entryBoost, bulletBoost, focus } = focusFor(row, settings, rules);
   const portalLimit = promptPageLimit(settings.prompt);
   const autoPages = Math.min(rules.suggested, portalLimit || Infinity);
   const pages = Math.min(settings.pages || autoPages, rules.maxPages ?? Infinity);
@@ -140,15 +158,19 @@ export function prepareCV({ profile, row, settings = {}, rules, localEvidence = 
     const selected = { ...source, ...base.entries?.[id] };
     const raw = reference?.bullets?.[id];
     const useRaw = original && Array.isArray(raw);
-    const bullets = (useRaw ? raw : source.bullets).map((text, i) => {
+    const options = (useRaw ? raw : source.bullets).map((text, i) => {
       let key = source.bulletIds?.[i] ?? id;
+      const meta = useRaw ? {} : source.bulletMeta?.[i] ?? {};
       if (useRaw) {
         key = id;
         if (id === 'jpsm-course-support' && /SURV\s?735/.test(text)) key = 'privacy-instruction';
         if (id === 'usc-developmental-data' && /risk stratification|biomarker/i.test(text)) key = 'usc-developmental-ml';
       }
-      return { text, score: score(text, useRaw ? themeIds : source.bulletThemes?.[i] ?? themeIds, key), key };
-    }).sort(byScore);
+      return { text, id: meta.id ?? id + '-' + i, check: meta.check, on: meta.on ?? [], key,
+        score: score(text, useRaw ? themeIds : source.bulletThemes?.[i] ?? themeIds, key) + bulletBoost(meta.on) };
+    });
+    // Bullets flagged for checking are offered in the builder but never chosen automatically.
+    const bullets = options.filter(b => !b.check).sort(byScore);
     if (source.courses && !short) {
       const n = full ? 9 : section === 'education' && id === 'umd-survey-ms' ? 4 : 3;
       const courses = rankStrings(source.courses).slice(0, n);
@@ -160,17 +182,30 @@ export function prepareCV({ profile, row, settings = {}, rules, localEvidence = 
     if (full) count = bullets.length;
     else if (!short && !useRaw && section === 'research') count = pages > 2 || id === 'usc-developmental-data' ? 3 : 2;
     else if (!short && !useRaw && section === 'teaching') count = 2;
-    const picks = short && ['working', 'publications', 'presentations'].includes(section) ? [] : bullets.slice(0, count);
+    else if (!useRaw && section === 'projects' && pages >= 3 && source.strength >= 2) count = 2;
+    const chosen = settings.picks?.[id];
+    // Choose by relevance, then print in the order the bullets were written (method before result).
+    const autoPicks = short && ['working', 'publications', 'presentations'].includes(section) ? []
+      : bullets.slice(0, count).sort((a, b) => options.indexOf(a) - options.indexOf(b));
+    // A list chosen in the builder replaces the automatic choice, in the chosen order.
+    const picks = !useRaw && Array.isArray(chosen) ? chosen.map(key => options.find(b => b.id === key)).filter(Boolean) : autoPicks;
     selected.bullets = picks.map(b => b.text);
+    selected.options = options.map(b => ({ ...b, picked: picks.includes(b), auto: autoPicks.includes(b) }));
+    selected.chosen = Array.isArray(chosen);
     const hit = bridges.has(id) || picks.some(b => bridges.has(b.key));
-    const recentProject = section === 'projects' && /202[56]/.test(source.title);
+    const recentProject = section === 'projects' && (source.end ?? '') >= '2025';
+    const requested = focus.length > 0 && focus.some(term => termPattern(term).test(entryText({ ...source, bullets: options })));
     const relevance = Math.max(score([source.title, ...selected.details].join(' '), themeIds, id), bullets[0]?.score ?? 0)
-      + (recentProject ? 6 : 0);
+      + (recentProject ? 6 : 0) + entryBoost(id) + (section === 'projects' ? ((source.strength ?? 1) - 1) * 4 : 0);
+    const matchInfo = match.byId.get(id);
     const allRoles = rules.completeWork && (['experience', 'teaching', 'research'].includes(section)
       || (row.program.universityId === 'ucsb' && section === 'service'));
     const priority = priorities[section] + (favored.has(section) ? 13 : 0)
       + (allRoles ? 60 : 0) + (section === 'projects' ? relevance : Math.min(relevance, 24));
-    return { ...selected, score: priority, relevance, hit, allRoles, useRaw };
+    // Old or weak work stays out unless the user asks for it by name or ticks it.
+    const optional = source.hiddenByDefault && !requested;
+    return { ...selected, score: priority, relevance, hit, allRoles, useRaw, requested, optional,
+      matched: matchInfo?.shared ?? [], paper: matchInfo?.paper, reason: matchInfo?.reason ?? '' };
   });
   // Restricted routes use verbatim reference bullets or factual labels only.
   if (rules.ownWriting) {
@@ -202,6 +237,8 @@ export function prepareCV({ profile, row, settings = {}, rules, localEvidence = 
     if (favored.has(id) && group.length) group[0].score = Math.max(group[0].score, 85);
     if (id === 'service' && !full && row.program.universityId !== 'ucsb') group.slice(favored.has(id) ? 2 : 1).forEach(item => { item.optional = true; });
     if (id === 'skills' && short) group.slice(1).forEach(item => { item.optional = true; });
+    // Which entries make the cut is decided by score above; the page shows them newest first.
+    if (datedSections.has(id) && !(id === 'projects' && settings.sort === 'match')) sortByDate(group);
     const boost = favored.has(id) ? 7 : 0;
     const piPriority = group.some(item => item.hit) ? 19 : 0;
     const outputPriority = ['working', 'presentations'].includes(id) && group[0]?.relevance >= 14 ? 9 : 0;
@@ -210,7 +247,30 @@ export function prepareCV({ profile, row, settings = {}, rules, localEvidence = 
   const ordered = grouped.sort(byScore);
   if (settings.order) ordered.sort((a, b) => settings.order.indexOf(a.id) - settings.order.indexOf(b.id));
   const summary = row.program.id === 'cmu-hci' ? profile.summary : themes.slice(0, 2).map(id => interests[id]).join(' · ');
-  return { sections: ordered, terms, themes, pages, autoPages, portalLimit, summary: rules.ownWriting || short ? '' : summary };
+  return { sections: ordered, terms, themes, pages, autoPages, portalLimit, summary: rules.ownWriting || short ? '' : summary,
+    match, groups: settings.groups ?? 'auto' };
+}
+
+// Newest first by end date, then start date. Undated entries keep their place at the end.
+function sortByDate(group) {
+  const indexed = group.map((item, index) => ({ item, index, key: entryRecency(item) }));
+  indexed.sort((a, b) => (b.key[0] - a.key[0]) || (b.key[1] - a.key[1]) || (a.index - b.index));
+  group.splice(0, group.length, ...indexed.map(x => x.item));
+}
+
+// Projects read better under category headings once there are several of them. The best
+// matched category comes first; inside each, the section's own order (newest first) holds.
+export function groupProjects(entries, mode = 'auto') {
+  if (mode === 'off' || (mode === 'auto' && entries.length < 5)) return entries;
+  const cat = entry => entry.category ?? 'other';
+  const best = new Map();
+  for (const entry of entries) best.set(cat(entry), Math.max(best.get(cat(entry)) ?? -Infinity, entry.score ?? 0));
+  const rank = c => (categoryOrder.includes(c) ? categoryOrder.indexOf(c) : categoryOrder.length);
+  const sorted = entries.map((entry, index) => ({ entry, index }))
+    .sort((a, b) => (best.get(cat(b.entry)) - best.get(cat(a.entry))) || (rank(cat(a.entry)) - rank(cat(b.entry))) || (a.index - b.index))
+    .map(x => x.entry);
+  return sorted.map((entry, i) => (i === 0 || cat(sorted[i - 1]) !== cat(entry)
+    ? { ...entry, groupStart: categoryNames[cat(entry)] ?? 'Other projects' } : entry));
 }
 
 export function editFields(entry) {
@@ -249,9 +309,10 @@ export function composeCV({ plan, settings = {}, profile, row, rules, contact = 
   const candidates = sections.flatMap(section => section.entries).filter(entry => !entry.hidden && !entry.pinned).sort(byScore);
   const documentFor = count => {
     const included = new Set(candidates.slice(0, count));
-    return { ...header, sections: sections.map(section => ({
-      ...section, entries: section.entries.filter(entry => !entry.hidden && (entry.pinned || included.has(entry))),
-    })).filter(section => section.entries.length) };
+    return { ...header, sections: sections.map(section => {
+      const shown = section.entries.filter(entry => !entry.hidden && (entry.pinned || included.has(entry)));
+      return { ...section, entries: section.id === 'projects' ? groupProjects(shown, plan.groups) : shown };
+    }).filter(section => section.entries.length) };
   };
   // Monotone search trims whole optional entries. User edits stay pinned even on overflow.
   let low = 0, high = candidates.length, error;

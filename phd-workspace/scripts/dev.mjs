@@ -37,8 +37,11 @@ async function localData(pathname) {
     const evidence = await readOptionalJson('private/slack-evidence.json');
     const insights = await readOptionalJson('private/slack-insights.json');
     const cvReference = await readOptionalJson('private/cv-reference.json');
-    if (!evidence && !insights && !cvReference) return null;
-    return { cvReference, evidence: Array.isArray(evidence) ? evidence : evidence?.evidence ?? [], insights: insights ?? evidence?.insights ?? null };
+    // Notes on figures that conflict with the source documents; the CV checks show them as detail.
+    const claimAudit = await readOptionalJson('private/claim-audit.json');
+    if (!evidence && !insights && !cvReference && !claimAudit) return null;
+    return { cvReference, evidence: Array.isArray(evidence) ? evidence : evidence?.evidence ?? [], insights: insights ?? evidence?.insights ?? null,
+      claimAudit: claimAudit?.checks ?? null };
   }
   return undefined;
 }

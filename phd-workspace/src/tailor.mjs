@@ -1,5 +1,7 @@
 import { familyTraining } from './lexicon.mjs';
 import { rankEvidence, targetText, themeAffinity, themeStrength } from './fit.mjs';
+import { conceptLearn } from './concepts.mjs';
+import { bestPairings, matchWork } from './match.mjs';
 
 /* Writing rules: every factual sentence comes from approved evidence; bracketed text marks what only Namit can add.
    Hooks, questions and connectors are suggestions the editor shows with their source. */
@@ -41,9 +43,9 @@ const connectors = {
   survey: 'That work made me treat collection and measurement decisions as part of the analysis rather than a step before it.',
   causal: 'It made me careful about which conclusions a design can support.',
   health: 'It showed me how much of the value of health and developmental data depends on how carefully it is integrated and checked.',
-  'responsible-ai': 'It made evaluation, not accuracy alone, the part of modeling I care most about.',
+  'responsible-ai': 'It made evaluation the part of modeling I care most about.',
   social: 'It left me asking what a computational measure actually captures about people.',
-  'data-systems': 'It convinced me that research infrastructure is a methodological contribution, not only support work.',
+  'data-systems': 'It convinced me that research infrastructure is part of the method.',
 };
 
 export const positionings = {
@@ -339,7 +341,13 @@ export function buildBrief({ profile, target, settings = {}, context = {} }) {
   const works = sortWorks([...(target?.faculty?.recentWorks ?? []), ...(target?.works ?? [])]);
   const text = target ? targetText(target.faculty, target.program, works) : '';
   const evidence = rankEvidence(pool, fit, text, settings.priority);
-  const stories = evidence.filter(item => !storyExcluded.has(item.kind));
+  // The work that matches this target best, from the dated work record, leads the stories
+  // unless the applicant has set their own priority.
+  const pairs = target ? bestPairings(matchWork(target), 3) : [];
+  const ranked = evidence.filter(item => !storyExcluded.has(item.kind));
+  const pairIds = pairs.flatMap(pair => [pair.item.id, pair.parent.id]);
+  const stories = settings.priority?.length ? ranked
+    : [...new Set([...pairIds.map(id => ranked.find(item => item.id === id)).filter(Boolean), ...ranked])];
   const evidenceIds = new Set(evidence.map(item => item.id));
   const hooks = chooseFrom(hookOptions(profile, context.insights).filter(hook => !hook.evidenceId || evidenceIds.has(hook.evidenceId)),
     fit, settings.hook, hook => (hook.source === 'From your drafts' ? 0.4 : 0) + (evidence.slice(0, 3).some(item => item.id === hook.evidenceId) ? 0.5 : 0));
@@ -413,7 +421,7 @@ export function buildBrief({ profile, target, settings = {}, context = {} }) {
   }));
 
   return {
-    target, faculty, last, topic, work, works, fit, evidence, stories, hooks, hook: hooks[0], questions, bridges, peers,
+    target, faculty, last, topic, work, works, fit, evidence, stories, pairs, hooks, hook: hooks[0], questions, bridges, peers,
     positioning, risks, talkingPoints, checklist, matrix, days, expectations: context.expectations ?? null,
     family: fit.family, introduction: profile.introduction || profile.headline, cycle: context.cycle || 'Fall 2027',
   };
@@ -436,8 +444,26 @@ function bridgeSentence(bridge, last, technical = false, index = 0) {
       : `${lead} could grow into a project on ${bridge.question.short} in Professor ${last}’s group.`;
     return [text, technical && bridge.question.approach].filter(Boolean).join(' ');
   }
-  if (index) return `A second direction builds on ${evidencePhrase(bridge.evidence)}: ${sentence(bridge.angle)}`;
-  return `${lead} suggests a concrete direction in Professor ${last}’s group: ${sentence(bridge.angle)}`;
+  // Reviewed links are written as a question or as a project that starts with its verb.
+  const angle = bridge.angle.trim().replace(/[.?]+$/, '');
+  if (/^(?:can|how|which|when|what|why|does|do|is|are|whether|where)\b/i.test(angle)) {
+    return index ? `${lead} raises a second one: ${angle}?` : `${lead} raises a question I would like to take up in Professor ${last}’s group: ${angle}?`;
+  }
+  if (index) return `${lead} suggests a second project: I would ${lowerFirst(angle)}.`;
+  return `${lead} points to the project I would most like to start in Professor ${last}’s group. I would ${lowerFirst(angle)}.`;
+}
+
+// A stable choice per professor, so two drafts for different people do not share one frame.
+const pickFor = (key, options) => options[[...String(key ?? '')].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7) % options.length];
+
+function workSentence(brief) {
+  const { faculty, last, topic, work } = brief;
+  const paper = work ? `“${work.title}” (${work.year})` : '';
+  return pickFor(faculty.id ?? faculty.name, [
+    `Professor ${last}’s work on ${topic}${paper ? `, including ${paper},` : ''} is where these questions lead.`,
+    `These questions sit close to Professor ${last}’s work on ${topic}${paper ? `, for example ${paper}` : ''}.`,
+    `Professor ${last} works on ${topic}${paper ? `, and ${paper} is the paper I would most like to talk about` : ''}.`,
+  ]);
 }
 
 function fitParagraph(brief, settings, short = false) {
@@ -449,7 +475,7 @@ function fitParagraph(brief, settings, short = false) {
       named.length ? `In particular, I hope to learn from ${list(named)}.` : '[Name one or two faculty members whose recent work fits your questions.]'].join(' ');
   }
   const parts = [`I am applying to ${programPhrase(target)} to work with Professor ${faculty.name}.`,
-    `Professor ${last}’s work on ${topic}${work ? `, including “${work.title}” (${work.year}),` : ''} connects directly to these questions.`];
+    workSentence(brief)];
   if (bridges[0]) parts.push(bridgeSentence(bridges[0], last, settings.depth === 'Technical'));
   if (bridges[1] && !short && settings.depth !== 'Concise') parts.push(bridgeSentence(bridges[1], last, false, 1));
   if (peers.length && !short && settings.peers !== false) {
@@ -470,8 +496,13 @@ function trainingParagraph(brief) {
 
 function closingParagraph(brief, profile) {
   const goal = profile.narratives?.careerGoals?.[0]?.text ?? defaultCareerGoal;
-  const offers = brief.fit.focusThemes.slice(0, 3).map(id => contributions[id]).filter(Boolean);
   const group = brief.faculty ? `Professor ${brief.last}’s group` : brief.target ? 'the program' : 'a doctoral program';
+  const top = brief.pairs?.find(pair => pair.item.offer);
+  if (top) {
+    const learn = conceptLearn(top.shared[0]);
+    return [sentence(goal), learn && `I need to learn ${sentence(learn)}`, `What I can offer ${group} from the first year is ${sentence(top.item.offer)}`].filter(Boolean).join(' ');
+  }
+  const offers = brief.fit.focusThemes.slice(0, 2).map(id => contributions[id]).filter(Boolean);
   return `${sentence(goal)} To ${group}, I would bring ${list(offers)}.`;
 }
 
@@ -570,6 +601,9 @@ const signature = profile => [
   [profile.links?.portfolio, profile.links?.orcid, profile.links?.github].filter(Boolean).join(' · '),
 ].filter(Boolean).join('\n');
 
+// Long titles read better cut at the colon in a sentence: the reader knows the paper.
+const shortTitle = title => title.length > 70 && /[:?]/.test(title.slice(20)) ? title.slice(0, 20) + title.slice(20).split(/[:?]/)[0].trim() : title;
+
 function outreach(brief, settings, profile, limit) {
   const { target, faculty, last, topic, work } = brief;
   const expectations = brief.expectations;
@@ -581,22 +615,25 @@ function outreach(brief, settings, profile, limit) {
   const destination = target ? programPhrase(target) : 'doctoral programs';
   const question = settings.question.trim() || brief.questions[0]?.text;
   const reason = faculty
-    ? work ? `your ${work.year} paper “${work.title}” connects closely to my own work` : `your work on ${topic} connects closely to my own work`
-    : 'the program’s research directions connect closely to my own work';
+    ? work ? `your ${work.year} paper “${shortTitle(work.title)}” is close to a question from my own work` : `your work on ${topic} is close to the questions in my own work`
+    : 'faculty in the program work on the questions I want to study';
   const committee = expectations?.rules?.some(rule => rule.id === 'committeeDecides');
   const ask = !faculty ? `Could you tell me whether faculty in the program are considering new students for ${brief.cycle} in this area? I have attached my CV and a one-page research summary.`
     : committee || expectations?.recruiting?.state === 'current'
       ? `${expectations?.recruiting?.state === 'current' ? `I saw that your group is recruiting for ${brief.cycle}, and I plan to apply. ` : ''}Would this direction be worth developing further with your group, or is there a part of it you would approach differently?`
       : `Are you considering new PhD students for ${brief.cycle}? If so, I would be grateful for a brief conversation about whether this direction could fit your group. I have attached my CV and a one-page research summary.`;
-  return fitToLimit([
+  // One thread: who I am, one or two pieces of work, the question they lead to, a small ask.
+  // When the email runs long, the second story goes before the question does.
+  const parts = count => [
     { text: `Subject: ${work && expectations ? `A question about “${work.title.split(/[:?]/)[0].trim()}” from a ${brief.cycle} applicant` : subjectLine(brief)}`, keep: 1 },
     { text: greeting, keep: 1 },
     { text: `${sentence(brief.introduction)} I am applying to ${destination} for ${brief.cycle}, and I am writing because ${reason}.`, keep: 1 },
-    { text: brief.stories.slice(0, 2).map(item => evidenceLine(item, 'Concise')).join(' '), keep: 1 },
+    { text: brief.stories.slice(0, count).map(item => evidenceLine(item, 'Concise')).join(' '), keep: 1 },
     { text: question && `The question I would most like to pursue is this: ${question}`, keep: 2 },
     { text: ask, keep: 1 },
     { text: signature(profile), keep: 1 },
-  ], limit);
+  ];
+  return fitToLimit(parts(limit && wordCount(fitToLimit(parts(2), 0)) > limit ? 1 : 2), limit);
 }
 
 function followup(brief, settings, profile, limit) {

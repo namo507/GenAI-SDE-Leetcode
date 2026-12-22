@@ -1,0 +1,1674 @@
+{
+  "about": "One record per piece of work, newest first. The CV builder draws dates, categories and bullet options from here, and the tracker uses the plain explanations to help explain each piece of work to a professor. Bullets with a check note are never chosen automatically. Records with an entry field explain part of a larger role and carry no bullets of their own.",
+  "categories": {
+    "survey": "Survey design and measurement",
+    "language": "Language models and text as data",
+    "statistics": "Statistical modeling and forecasting",
+    "ml": "Machine learning and computer vision",
+    "environment": "Environment and infrastructure",
+    "tools": "Research software and privacy tools"
+  },
+  "items": [
+    {
+      "id": "usc-developmental-data",
+      "section": "research",
+      "start": "2026-05",
+      "end": "present",
+      "title": "Institute for Mind and Brain, University of South Carolina",
+      "subtitle": "Data Scientist II · Early Social Development Lab",
+      "credit": "Lab staff role on an NIH-funded study",
+      "strength": 3,
+      "concepts": [
+        "child-development",
+        "longitudinal",
+        "wearables",
+        "multimodal",
+        "data-systems",
+        "data-quality",
+        "privacy",
+        "missing-data",
+        "clinical-prediction",
+        "metadata"
+      ],
+      "plain": "I build the data system behind a long-running study of how babies develop socially, so that the lab's measurements can be trusted and analyzed together.",
+      "story": "The lab follows infants across many visits and records heart signals, temperature, coded behavior and clinical forms, each in its own system. I wrote the pipelines that line these up into one de-identified dataset with checks at every step, and I model biomarkers for 260 participants on top of it.",
+      "learned": "Most of the decisions that shape a result are made before anyone fits a model, in how visits are aligned and what counts as a missing measurement.",
+      "limit": "I am the data scientist on the study, not a developmental psychologist, so the theory behind what we measure comes from the lab's investigators.",
+      "ask": "How did you handle infants who missed visits or had unusable heart-rate recordings?",
+      "answer": "Explain how missed visits and unusable recordings are coded in the pipeline, then how the multiple imputation and mixed-effects models treat them. Name one decision you would revisit.",
+      "offer": "someone who can take raw multimodal study data to an analysis-ready, documented dataset and then run the longitudinal models on it",
+      "next": {
+        "default": "The question I keep returning to is how alignment and missing-data decisions in data like this move the estimates downstream, and whether we can report that uncertainty instead of hiding it.",
+        "wearables": "I want to study how sensor dropout and alignment choices change what physiological signals appear to say about behavior.",
+        "clinical-prediction": "I want to know when early-risk models built on small cohorts can be trusted, and what an honest evaluation of them looks like."
+      },
+      "bullets": [
+        {
+          "id": "usc-pipelines",
+          "text": "Build Python and R pipelines that join REDCap, ECG, temperature, behavioral coding and clinical records for an NIH-funded longitudinal infant study.",
+          "on": [
+            "data-systems",
+            "multimodal",
+            "child-development",
+            "longitudinal",
+            "wearables"
+          ]
+        },
+        {
+          "id": "usc-deidentified",
+          "text": "Produce de-identified Parquet datasets with schema validation, automated quality checks and audit logging.",
+          "on": [
+            "privacy",
+            "data-quality",
+            "metadata",
+            "data-systems"
+          ]
+        },
+        {
+          "id": "usc-biomarkers",
+          "text": "Model biomarkers across 260 participants with multiple imputation, mixed-effects models, latent growth curves and continuous-time Markov chains.",
+          "on": [
+            "missing-data",
+            "multilevel",
+            "longitudinal",
+            "child-development"
+          ],
+          "as": "usc-developmental-ml"
+        },
+        {
+          "id": "usc-risk-models",
+          "text": "Compare scikit-learn, CNN-LSTM and Transformer risk models using cross-validation, AUROC, AUPRC, bootstrap intervals and subgroup checks.",
+          "on": [
+            "clinical-prediction",
+            "uncertainty",
+            "fairness",
+            "robustness",
+            "llm-evaluation"
+          ],
+          "as": "usc-developmental-ml"
+        },
+        {
+          "id": "usc-ecg",
+          "text": "Wrote ECG preprocessing that extracts heart-rate variability and respiratory sinus arrhythmia and aligns them with coded behavior.",
+          "on": [
+            "wearables",
+            "multimodal",
+            "child-development"
+          ]
+        },
+        {
+          "id": "usc-metadata",
+          "text": "Set up a read-only REDCap workspace that compares instruments across studies, produces NIH recruitment tables and shows counts, never participant rows.",
+          "on": [
+            "metadata",
+            "privacy",
+            "data-systems",
+            "reproducibility"
+          ],
+          "as": "usc-metadata-governance"
+        },
+        {
+          "id": "usc-platform",
+          "text": "Built a React, TypeScript and Python platform that tracks enrollment, visits, attrition and model results, with a local LLM assistant grounded in study data.",
+          "on": [
+            "data-systems",
+            "visualization",
+            "human-ai",
+            "llm-evaluation",
+            "longitudinal"
+          ],
+          "as": "usc-cohort-analytics-platform"
+        }
+      ]
+    },
+    {
+      "id": "usc-developmental-ml",
+      "entry": "usc-developmental-data",
+      "start": "2026-05",
+      "end": "present",
+      "title": "Early risk models for the infant cohort",
+      "strength": 3,
+      "concepts": [
+        "clinical-prediction",
+        "longitudinal",
+        "missing-data",
+        "multilevel",
+        "fairness",
+        "uncertainty",
+        "robustness",
+        "child-development"
+      ],
+      "plain": "I test whether early measurements can flag infants who may need closer follow-up, and how far the models that try can be trusted.",
+      "story": "I compared simple scikit-learn models with CNN-LSTM and Transformer models on the cohort's longitudinal data. Most of my effort went into making the evaluation honest, with stratified cross-validation, bootstrap intervals and checks by subgroup, because a small cohort makes it easy to fool yourself.",
+      "learned": "With a few hundred infants, the width of the interval is often the finding.",
+      "limit": "The cohort is small and comes from one site, so none of these models is ready for clinical use, and I would say that plainly.",
+      "ask": "With 260 participants, why try deep sequence models at all?",
+      "answer": "Say they were benchmarks, report how they compared with the simpler models and with what uncertainty, and explain what you would need before trusting either.",
+      "offer": "careful evaluation of models for small longitudinal health samples, including subgroup checks and honest intervals",
+      "next": {
+        "default": "I want to work out what a defensible evaluation of early-risk models looks like when the sample is small and the outcome is rare."
+      }
+    },
+    {
+      "id": "usc-metadata-governance",
+      "entry": "usc-developmental-data",
+      "start": "2026-05",
+      "end": "present",
+      "title": "REDCap metadata and reporting workspace",
+      "strength": 2,
+      "concepts": [
+        "metadata",
+        "data-systems",
+        "privacy",
+        "data-quality",
+        "reproducibility"
+      ],
+      "plain": "A read-only tool that shows how the lab's study forms differ across projects and produces reporting tables without showing anyone's record.",
+      "story": "Each study in the lab had drifted into its own version of the same forms. I built a read-only REDCap workspace that compares instruments across studies and produces NIH recruitment tables, and it renders counts only, so no participant row reaches a chart.",
+      "learned": "The version history of a form is data too, and it explains more analysis problems than people expect.",
+      "limit": "It is internal infrastructure, so its value shows in the lab's daily work rather than in a paper.",
+      "ask": "Why did you make it read-only?",
+      "answer": "Give the privacy and audit reasons: exports only, counts only, and nothing that could change the study's source of truth.",
+      "offer": "metadata and reporting tools that keep a lab's data documented and auditable",
+      "next": {
+        "default": "I would like to treat instrument versions and form changes as measurement variables in their own right, and ask how much they explain."
+      }
+    },
+    {
+      "id": "usc-cohort-analytics-platform",
+      "entry": "usc-developmental-data",
+      "start": "2026-05",
+      "end": "present",
+      "title": "Cohort analytics platform with a grounded assistant",
+      "strength": 2,
+      "concepts": [
+        "data-systems",
+        "visualization",
+        "llm-evaluation",
+        "human-ai",
+        "longitudinal"
+      ],
+      "plain": "A dashboard for the study team that shows enrollment, completed visits, dropout and model results, with an assistant that answers questions from the study's own data.",
+      "story": "I built the platform in React, TypeScript and Python and deployed it with Docker and Kubernetes. The assistant runs on a local model and answers only from the study's data, which was the condition for using it at all.",
+      "learned": "An assistant that can say it does not know is worth more to a research team than one that always answers.",
+      "limit": "I have not formally evaluated the assistant's answers yet, and that would be the obvious next study.",
+      "ask": "How do you know the assistant's answers are right?",
+      "answer": "Be direct that it has not been formally evaluated, describe how it is grounded, and say how you would test it against questions the team can already answer.",
+      "offer": "research tools that study staff actually use, and a ready testbed for evaluating grounded assistants",
+      "next": {
+        "default": "I want to evaluate grounded assistants the way we would evaluate a survey instrument: against known answers, by subgroup of question, with error rates reported."
+      }
+    },
+    {
+      "id": "umd-ckan",
+      "section": "research",
+      "start": "2026-01",
+      "end": "2026-05",
+      "title": "Social Data Science Center, University of Maryland",
+      "subtitle": "Graduate Research Assistant",
+      "credit": "Research assistant role",
+      "strength": 2,
+      "concepts": [
+        "metadata",
+        "data-systems",
+        "reproducibility",
+        "data-quality"
+      ],
+      "plain": "I kept a university's public research data catalog accurate and working, mostly by automating checks that had been done by hand.",
+      "story": "The center's CKAN repository had metadata that drifted and links that broke without anyone noticing. I automated bulk metadata updates through the API with schema checks, tested 592 links across 420 pages, and set up scheduled monitoring of 12 public routes.",
+      "learned": "A data catalog is only as findable as its metadata is consistent, and consistency does not survive without automation.",
+      "limit": "This was maintenance and engineering work rather than a research study.",
+      "ask": "What did the new taxonomy change for people looking for data?",
+      "answer": "Describe the topic taxonomy and the validation rules, and be honest that you did not measure search behavior before and after.",
+      "offer": "someone who keeps research data findable and documented without being asked",
+      "next": {
+        "default": "I am interested in how metadata quality decides which data gets reused, and whether that can be measured."
+      },
+      "bullets": [
+        {
+          "id": "ckan-catalog",
+          "text": "Automated a CKAN research data catalog through its API, with schema-checked bulk metadata updates, a topic taxonomy and release validation.",
+          "on": [
+            "metadata",
+            "data-systems",
+            "data-quality"
+          ]
+        },
+        {
+          "id": "ckan-monitoring",
+          "text": "Tested 592 links across 420 repository pages with Python and Playwright and monitored 12 public routes with scheduled GitHub Actions.",
+          "on": [
+            "data-quality",
+            "reproducibility",
+            "data-systems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "michigan-geospatial",
+      "section": "research",
+      "start": "2025-05",
+      "end": "2025-12",
+      "title": "Institute for Social Research, University of Michigan",
+      "subtitle": "Research Assistant",
+      "credit": "Research assistant role",
+      "strength": 3,
+      "concepts": [
+        "spatial",
+        "epidemiology",
+        "health-disparities",
+        "data-integration",
+        "data-quality",
+        "missing-data",
+        "data-systems"
+      ],
+      "plain": "I combined internet access, census and COVID-19 data for neighborhoods to see whether broadband was related to how hard places were hit.",
+      "story": "I joined FCC broadband, American Community Survey and CDC data by census tract and fit stratified models for 2,788 tracts in three rural-urban strata. The association with broadband was nonlinear in rural areas and changed with urbanicity, which is a good reason to distrust a single national estimate.",
+      "learned": "Place-level data can look complete nationally and still be thin exactly where you need it, so I check missing data inside each stratum before modeling anything.",
+      "limit": "These are tract-level associations. They say nothing about individuals and do not show that broadband caused anything.",
+      "ask": "Could the broadband association be confounded by income or age?",
+      "answer": "Agree that it could. Explain what the models adjusted for, why the analysis was stratified, and what design a causal claim would need.",
+      "offer": "reproducible linkage of public data sources at small geographies, with the diagnostics done first",
+      "next": {
+        "default": "I want to ask how much of what we call a place effect is really a coverage or measurement difference between places.",
+        "small-area": "The natural next step is small area estimation, which would let tract estimates borrow strength instead of standing alone."
+      },
+      "bullets": [
+        {
+          "id": "michigan-linkage",
+          "text": "Joined FCC broadband, American Community Survey and CDC data by census tract across three rural-urban strata in a reproducible pipeline.",
+          "on": [
+            "data-integration",
+            "spatial",
+            "data-systems",
+            "health-disparities"
+          ]
+        },
+        {
+          "id": "michigan-models",
+          "text": "Fit stratified models of COVID-19 incidence for 2,788 census tracts. Associations with broadband were nonlinear in rural areas and varied by urbanicity.",
+          "on": [
+            "epidemiology",
+            "spatial",
+            "health-disparities"
+          ]
+        },
+        {
+          "id": "michigan-checks",
+          "text": "Checked spatial autocorrelation with Moran's I, coverage over time and missing data within each stratum before modeling.",
+          "on": [
+            "spatial",
+            "missing-data",
+            "data-quality"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jpsm-course-support",
+      "section": "teaching",
+      "start": "2025-02",
+      "end": "2026-05",
+      "title": "Joint Program in Survey Methodology, University of Maryland",
+      "subtitle": "Teaching and Graduate Assistant",
+      "credit": "Teaching assistant",
+      "strength": 2,
+      "concepts": [
+        "privacy",
+        "education",
+        "survey-measurement",
+        "llm-evaluation"
+      ],
+      "plain": "I helped teach a graduate course on data privacy and helped set up two new courses on AI and surveys.",
+      "story": "In spring 2025 I assisted Dr. Jörg Drechsler with SURV 735, Data Privacy and Confidentiality, for 23 students, preparing rubrics and commented R solutions. I later helped launch two 2026 courses, one on benchmarking AI models with surveys and one on AI-assisted surveys.",
+      "learned": "Explaining disclosure risk to students made me understand why the methods work, not only how to run them.",
+      "limit": "I was a teaching assistant, not the instructor of record.",
+      "ask": "What did students find hardest about disclosure control?",
+      "answer": "Give one concrete example from the assignments, such as the trade-off between masking a variable and keeping the released data useful.",
+      "offer": "teaching support in privacy, survey methods and AI courses from the first semester",
+      "next": {
+        "default": "Teaching the privacy course left me with a question I still want to work on: how much each protection costs the analyst who uses the released data."
+      },
+      "bullets": [
+        {
+          "id": "jpsm-surv735",
+          "text": "Assisted Dr. Jörg Drechsler in teaching SURV 735, Data Privacy and Confidentiality, to 23 students in spring 2025.",
+          "on": [
+            "privacy",
+            "education"
+          ],
+          "as": "privacy-instruction"
+        },
+        {
+          "id": "jpsm-rubrics",
+          "text": "Prepared rubrics and commented R solutions for assignments on disclosure risk, masking and synthetic data.",
+          "on": [
+            "privacy",
+            "education"
+          ],
+          "as": "privacy-instruction"
+        },
+        {
+          "id": "jpsm-ai-courses",
+          "text": "Helped launch two 2026 courses, Benchmarking AI Models Using Surveys and AI-Assisted Surveys, through Qualtrics setup, Canvas modules and accessibility reviews.",
+          "on": [
+            "llm-evaluation",
+            "survey-measurement",
+            "education",
+            "hci"
+          ]
+        },
+        {
+          "id": "jpsm-sites",
+          "text": "Maintained program course sites and Qualtrics registration.",
+          "on": [
+            "data-systems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "privacy-instruction",
+      "entry": "jpsm-course-support",
+      "start": "2025-01",
+      "end": "2025-05",
+      "title": "Teaching assistant, SURV 735 Data Privacy and Confidentiality",
+      "strength": 2,
+      "concepts": [
+        "privacy",
+        "survey-measurement",
+        "education"
+      ],
+      "plain": "Teaching assistant for a graduate course on how statistical agencies release data without exposing the people in it.",
+      "story": "I supported 23 graduate students through assignments on disclosure risk, masking and synthetic data, with rubrics and commented R solutions, under Dr. Jörg Drechsler of the Institute for Employment Research.",
+      "learned": "Every privacy protection changes what the data can still tell you, so privacy is a measurement decision as much as a legal one.",
+      "limit": "Teaching support, not original research on privacy methods.",
+      "ask": "Which disclosure method would you choose for a small survey with rare subgroups?",
+      "answer": "Talk through the risk for rare subgroups, what masking or synthesis would cost them, and why you would measure utility on the analyses people actually run.",
+      "offer": "working knowledge of disclosure risk, masking and synthetic data for any lab that shares data",
+      "next": {
+        "default": "I want to measure what synthetic data and masking cost the subgroups that are already hardest to see."
+      }
+    },
+    {
+      "id": "legistify-ml",
+      "section": "experience",
+      "start": "2024-01",
+      "end": "2024-06",
+      "title": "Legistify Services, Gurugram, India",
+      "subtitle": "Machine Learning Engineer",
+      "credit": "Industry role",
+      "strength": 1,
+      "concepts": [
+        "computer-vision",
+        "data-systems",
+        "multilingual"
+      ],
+      "plain": "I built search tools that check whether a new trademark looks or sounds like one that already exists.",
+      "story": "I built a FastAPI service that compares a new logo against 2.4 million registered trademark images using perceptual hashing, SIFT features and Faiss search, plus phonetic matching for names and English and Hindi OCR for filings.",
+      "learned": "Production work taught me to care most about the errors a model makes quietly, because those are the ones that reach a client.",
+      "limit": "This was industry engineering, and the evaluation was practical rather than a study.",
+      "ask": "Why does an industry job matter for a PhD?",
+      "answer": "Tie it to scale and reliability: you built systems other people depended on, and you know what breaks when a method meets real data.",
+      "offer": "engineering discipline, meaning tested code that runs on real data at scale",
+      "next": {
+        "default": "That job left me curious about how retrieval systems fail on scripts and languages they were not tuned for."
+      },
+      "bullets": [
+        {
+          "id": "legistify-images",
+          "text": "Built a FastAPI image-similarity service with perceptual hashing, SIFT features and Faiss nearest-neighbor search over 2.4 million trademark images.",
+          "on": [
+            "computer-vision",
+            "data-systems"
+          ]
+        },
+        {
+          "id": "legistify-ocr",
+          "text": "Added phonetic matching of trademark names and bilingual English and Hindi OCR for legal filings.",
+          "on": [
+            "multilingual",
+            "nlp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accenture-security",
+      "section": "experience",
+      "start": "2023-06",
+      "end": "2023-08",
+      "title": "Accenture, Bangalore, India",
+      "subtitle": "Advanced Application Engineering Analyst (Cybersecurity)",
+      "credit": "Industry role",
+      "strength": 1,
+      "concepts": [
+        "data-systems",
+        "data-quality"
+      ],
+      "plain": "A summer role writing scripts that sift security logs for signs of an incident.",
+      "story": "I wrote Python and KQL automation for incident-response log analysis in Azure Sentinel, over more than 10 million events a day.",
+      "learned": "Large logs are mostly noise, and the useful work is deciding what deserves a second look.",
+      "limit": "A short role outside research.",
+      "ask": "",
+      "answer": "",
+      "offer": "comfort with very large, messy operational data",
+      "next": {
+        "default": ""
+      },
+      "bullets": [
+        {
+          "id": "accenture-logs",
+          "text": "Wrote Python and KQL automation for incident-response log analysis in Azure Sentinel over more than 10 million daily events.",
+          "on": [
+            "data-systems",
+            "data-quality"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ircs-web",
+      "section": "experience",
+      "start": "2022-05",
+      "end": "2022-07",
+      "title": "Indian Red Cross Society, Bangalore, India",
+      "subtitle": "Web Developer",
+      "credit": "Volunteer team of five students",
+      "strength": 1,
+      "concepts": [
+        "multilingual",
+        "hci"
+      ],
+      "plain": "With four other students, I translated the Red Cross branch website so people could read it in Hindi and Kannada.",
+      "story": "Our five-person team translated 13 pages of the branch website into Hindi and the home and contact pages into Kannada. It was a small job, but it made the first point of contact usable for people who do not read English.",
+      "learned": "Inclusion is often an infrastructure decision. Who gets reached depends on what the system was built to accept.",
+      "limit": "A short student project, and the Kannada translation covered only two pages.",
+      "ask": "",
+      "answer": "",
+      "offer": "experience making a service usable in more than one language",
+      "next": {
+        "default": "It is the reason I pay attention to which languages a survey or a model actually works in."
+      },
+      "bullets": [
+        {
+          "id": "ircs-localization",
+          "text": "Translated 13 pages of the branch website into Hindi and the home and contact pages into Kannada with a five-person student team.",
+          "on": [
+            "multilingual",
+            "hci"
+          ]
+        },
+        {
+          "id": "ircs-drupal",
+          "text": "Built a Drupal system for volunteer and donor records.",
+          "on": [
+            "data-systems"
+          ],
+          "check": "The project report does not describe this system. Confirm it before listing."
+        }
+      ]
+    },
+    {
+      "id": "nonresponse-simulation",
+      "section": "working",
+      "start": "2026-01",
+      "end": "2026-04",
+      "date": "",
+      "title": "",
+      "name": "Working paper: machine-learning imputation for item nonresponse",
+      "credit": "Sole author",
+      "strength": 3,
+      "concepts": [
+        "missing-data",
+        "uncertainty",
+        "llm-measurement",
+        "survey-measurement",
+        "robustness"
+      ],
+      "plain": "A simulation study asking whether a fast machine-learning shortcut can replace the standard way of filling in missing survey answers, and what it costs in honest uncertainty.",
+      "story": "I compared chained-equation imputation with a single-shot gradient-boosted surrogate for in-context learning, over 100 simulation runs per condition. Prediction error was similar, but at 30% missing at random the surrogate's intervals covered the true value 84% of the time, while multiple imputation covered it every time.",
+      "learned": "Filling in values accurately and getting the final inference right are different targets, and a method can win the first while losing the second.",
+      "limit": "The in-context learner is approximated by a gradient-boosted surrogate rather than run directly, so the result is about that approximation.",
+      "ask": "Why would 100% coverage be a problem too?",
+      "answer": "Nominal coverage is 95%, so 100% means the intervals are wider than they need to be, which costs power. Say that the over-coverage is the next thing you would study.",
+      "offer": "simulation design for survey inference, and a concrete question about machine-learning imputation that I can keep working on",
+      "next": {
+        "default": "The next step I want to take is to test a real in-context learner under missingness that depends on the answer itself, and ask whether any combining rule can repair its intervals.",
+        "llm-measurement": "The same question applies to language models used as measurement tools: their outputs need their error carried into the estimate, not assumed away.",
+        "uncertainty": "I want to know whether conformal or bootstrap corrections can give single-shot imputation honest intervals, and at what cost."
+      },
+      "bullets": [
+        {
+          "id": "paper-design",
+          "text": "Compared chained-equation imputation (PMM, random forest, LASSO) with a single-shot gradient-boosted surrogate of in-context learning over 100 simulation runs per condition.",
+          "on": [
+            "missing-data",
+            "llm-measurement",
+            "survey-measurement"
+          ]
+        },
+        {
+          "id": "paper-coverage",
+          "text": "Found similar prediction error but 84% interval coverage for the surrogate at 30% missing at random, against full coverage for multiple imputation with Rubin's rules.",
+          "on": [
+            "uncertainty",
+            "missing-data"
+          ]
+        },
+        {
+          "id": "paper-bias",
+          "text": "Showed coefficient error about four times larger for the surrogate than for chained equations in the hardest condition.",
+          "on": [
+            "missing-data",
+            "robustness"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aapor-sentiment",
+      "section": "presentations",
+      "start": "2025-01",
+      "end": "2025-05",
+      "date": "",
+      "title": "",
+      "name": "AAPOR 2025 talk: electric-vehicle sentiment and language models",
+      "credit": "Second author with Sagnik Chakravarty (first author)",
+      "team": true,
+      "strength": 3,
+      "concepts": [
+        "llm-measurement",
+        "social-media",
+        "public-opinion",
+        "nlp",
+        "llm-evaluation",
+        "transport"
+      ],
+      "plain": "We compared how people talk about electric vehicles online and in the news with what language models say when asked the same thing.",
+      "story": "With Sagnik Chakravarty as first author, we scored about 550,000 Reddit comments and 40 New York Times articles with a sentiment model and compared them with answers from 10 hosted language models. The models were clearly more positive than either human source, which matters if anyone hopes to use them as stand-ins for public opinion.",
+      "learned": "The models were not neutral instruments. They carried a positive tilt that would bias any estimate built on their answers.",
+      "limit": "Sentiment scores from one classifier are a coarse measure, and the comparison is descriptive.",
+      "ask": "Could the difference come from the sentiment classifier rather than the language models?",
+      "answer": "Acknowledge it, explain how each source was scored, and say that validating the scores against human coding is the next step.",
+      "offer": "a finished, presented project on language models as stand-ins for survey respondents",
+      "next": {
+        "default": "I want to find out when a language model's answers can stand in for a population and how to measure the gap when they cannot.",
+        "llm-measurement": "My next question is how to correct estimates built on model-generated answers, the way we would correct for any other measurement error.",
+        "public-opinion": "I want to test whether the positive tilt we saw shows up across topics, and whether it tracks the political lean of the source data."
+      },
+      "bullets": [
+        {
+          "id": "aapor-design",
+          "text": "Scored sentiment about electric vehicles in Reddit comments and 40 New York Times articles and compared it with answers from 10 hosted language models.",
+          "on": [
+            "social-media",
+            "nlp",
+            "llm-measurement",
+            "public-opinion"
+          ]
+        },
+        {
+          "id": "aapor-result",
+          "text": "Found language-model answers more positive (+0.34) than Reddit (−0.18) or the Times (−0.23), F(2, 549) = 28.4, p < .001.",
+          "on": [
+            "llm-measurement",
+            "llm-evaluation",
+            "public-opinion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "springer-supply-chain",
+      "section": "publications",
+      "start": "2023-08",
+      "end": "2024-02",
+      "date": "",
+      "title": "",
+      "name": "Springer chapter: Industry 4.0 and green supply chains",
+      "credit": "First author with Dr. M. K. Srivastava",
+      "strength": 2,
+      "concepts": [
+        "decision-models",
+        "labor",
+        "environment"
+      ],
+      "plain": "A published study of which digital technologies help car-industry supply chains become greener, based on structured judgments from industry experts.",
+      "story": "With Dr. M. K. Srivastava, I used fuzzy AHP and interpretive structural modeling to rank five Industry 4.0 technologies and six green supply chain practices from five automotive experts' judgments. IoT and big data ranked highest, and government regulation came out as the strongest driver.",
+      "learned": "An expert panel is a measurement instrument, and with five experts the method has to be transparent about how much rests on each judgment.",
+      "limit": "Five experts from one sector, so the rankings describe their judgments, not the industry.",
+      "ask": "How stable are the rankings with only five experts?",
+      "answer": "Say plainly that they may not be. Explain the consistency checks in fuzzy AHP and how you would test stability with a larger or resampled panel.",
+      "offer": "experience taking a study through peer review to publication",
+      "next": {
+        "default": "It made me want to study expert and respondent judgments with designs that can show how stable they are."
+      },
+      "bullets": [
+        {
+          "id": "springer-ahp",
+          "text": "Ranked five Industry 4.0 technologies and six green supply chain practices with fuzzy AHP, using pairwise judgments from five automotive experts.",
+          "on": [
+            "decision-models",
+            "labor",
+            "environment"
+          ]
+        },
+        {
+          "id": "springer-ism",
+          "text": "Mapped how the enabling factors drive one another with interpretive structural modeling and MICMAC; government regulation was the strongest driver.",
+          "on": [
+            "decision-models",
+            "ai-governance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psid-question-selection",
+      "section": "projects",
+      "category": "survey",
+      "start": "2026-01",
+      "end": "2026-04",
+      "date": "Spring 2026",
+      "title": "PSID crisis module question selection",
+      "subtitle": "Team client project for the Panel Study of Income Dynamics",
+      "credit": "Client project team",
+      "team": true,
+      "strength": 3,
+      "concepts": [
+        "survey-measurement",
+        "nlp",
+        "longitudinal",
+        "decision-models"
+      ],
+      "plain": "We helped a long-running national panel survey decide which questions to keep in a shorter module on household crises.",
+      "story": "The client had 52 candidate questions from five past instruments and too little interview time. Our team scored each question by text-based utility per minute of respondent burden, with a penalty for questions that repeat each other, and cut a 68.6-minute pool to a 28-question module under 30 minutes.",
+      "learned": "Respondent time is the scarcest resource in a panel study, and every question has to earn it.",
+      "limit": "The utility score comes from text features, so it measures how distinct a question is, not how well it measures its construct.",
+      "ask": "How would you check that the shorter module still measures the same things?",
+      "answer": "Propose a split-sample or cognitive-testing comparison with the full module, and say that the project stopped before validation.",
+      "offer": "practical questionnaire design under burden limits for panel surveys",
+      "next": {
+        "default": "I want to know whether text-based scores of a question's value agree with what the answers later turn out to be worth."
+      },
+      "bullets": [
+        {
+          "id": "psid-ranking",
+          "text": "Ranked 52 candidate crisis questions by text-based utility per minute of respondent burden for the Panel Study of Income Dynamics.",
+          "on": [
+            "survey-measurement",
+            "nlp",
+            "decision-models"
+          ]
+        },
+        {
+          "id": "psid-module",
+          "text": "Cut a 68.6-minute question pool to a 28-question module under 30 minutes, with a penalty for questions that repeat each other.",
+          "on": [
+            "survey-measurement",
+            "longitudinal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "detroit-sampling",
+      "section": "projects",
+      "category": "survey",
+      "start": "2026-01",
+      "end": "2026-04",
+      "date": "Spring 2026",
+      "title": "Detroit transportation security survey design",
+      "subtitle": "Course project with Nicholas Reign Lugu, SURV 745",
+      "credit": "Two-person team",
+      "team": true,
+      "strength": 3,
+      "concepts": [
+        "survey-sampling",
+        "transport",
+        "health-disparities",
+        "spatial"
+      ],
+      "plain": "We designed how to select households in Detroit for a survey on whether people can get where they need to go.",
+      "story": "With a classmate I designed a multistage area sample of 1,000 Detroit adults: 40 census tracts drawn with probability proportional to size, and one block group in each. An equal sampling rate would have missed the 35 to 49 age group by about 22 completes, so we set age-specific rates and kept margins of error between 2.4 and 3.0 points.",
+      "learned": "A survey's fairness to small groups is decided in the sample design, long before anyone analyzes the data.",
+      "limit": "A course design that was never fielded.",
+      "ask": "Why probability proportional to a composite size measure?",
+      "answer": "It lets you hit the age-group targets while keeping interviewer workloads equal. Walk through how the composite measure was built.",
+      "offer": "sample design for studies that need precise estimates for subgroups",
+      "next": {
+        "default": "I would like to work on designs that protect precision for small groups without letting cost decide who gets counted."
+      },
+      "bullets": [
+        {
+          "id": "detroit-design",
+          "text": "Designed a multistage area sample of Detroit adults: 40 census tracts drawn with probability proportional to a composite size, one block group in each.",
+          "on": [
+            "survey-sampling",
+            "spatial",
+            "transport"
+          ]
+        },
+        {
+          "id": "detroit-rates",
+          "text": "Set age-specific sampling rates to reach 250 completes per age group with equal interviewer workloads of about 25 completes per tract.",
+          "on": [
+            "survey-sampling",
+            "health-disparities"
+          ]
+        },
+        {
+          "id": "detroit-precision",
+          "text": "Projected margins of error of 2.4 to 3.0 points for a 15% prevalence under design effects from 1.2 to 1.8.",
+          "on": [
+            "survey-sampling",
+            "uncertainty"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cttransit-rfp",
+      "section": "projects",
+      "category": "survey",
+      "start": "2026-03",
+      "end": "2026-03",
+      "date": "Mar 2026",
+      "title": "CTtransit rider satisfaction survey proposal",
+      "subtitle": "Course project, mock response to a state request for proposals",
+      "credit": "Solo course project",
+      "strength": 2,
+      "concepts": [
+        "survey-sampling",
+        "survey-measurement",
+        "multilingual",
+        "transport"
+      ],
+      "plain": "A mock proposal for surveying bus riders across Connecticut in six languages.",
+      "story": "I wrote a mock response to a real request for proposals: a six-language rider survey for 183 bus routes in 10 service areas, with 9,000 completes on paper, tablet and phone and a cost per complete. Working through the numbers showed that only two service areas would reach a five-point margin of error at the planned sizes.",
+      "learned": "Precision targets and budgets have to be negotiated together, area by area.",
+      "limit": "A course exercise. The firm's staffing and credentials in a real proposal would not be mine.",
+      "ask": "How would you reach riders who speak none of the six languages?",
+      "answer": "Talk about identifying the language at intercept, interviewer-administered options, and measuring who you still miss.",
+      "offer": "survey operations thinking that keeps modes, languages, cost and precision in one design",
+      "next": {
+        "default": "It left me interested in how mode and language choices change who answers a transit survey."
+      },
+      "bullets": [
+        {
+          "id": "cttransit-design",
+          "text": "Planned a six-language rider survey for Connecticut's 183 bus routes in a mock proposal: 9,000 completes on paper, tablet and phone, with a cost per complete.",
+          "on": [
+            "survey-sampling",
+            "multilingual",
+            "transport",
+            "survey-measurement"
+          ]
+        },
+        {
+          "id": "cttransit-precision",
+          "text": "Calculated that only two of the 10 service areas would reach a five-point margin of error at the planned sample sizes.",
+          "on": [
+            "survey-sampling",
+            "uncertainty"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gmu-cherry-blossom",
+      "section": "projects",
+      "category": "statistics",
+      "start": "2026-02",
+      "end": "2026-02",
+      "date": "Feb 2026",
+      "title": "Cherry blossom peak-bloom prediction",
+      "subtitle": "Team entry (Team 5103), George Mason University prediction competition",
+      "credit": "Competition team",
+      "team": true,
+      "strength": 2,
+      "concepts": [
+        "forecasting",
+        "uncertainty",
+        "environment"
+      ],
+      "plain": "Our team predicted when cherry trees in five cities would reach peak bloom in 2026, with honest ranges around each date.",
+      "story": "We blended a recency-weighted trend with a pooled additive model across five cities, backtested every forecast year by year from 1900, and reported split-conformal 90% intervals. An independent Python model served as a check on the R ensemble.",
+      "learned": "A backtest that respects time is the only evaluation of a forecast I now trust.",
+      "limit": "Competition forecasts for five sites, with one bloom date per city per year.",
+      "ask": "Why conformal intervals instead of model-based ones?",
+      "answer": "They give coverage under exchangeability with few assumptions. Be clear about when a time series breaks that assumption.",
+      "offer": "forecasting with calibrated uncertainty and careful backtests",
+      "next": {
+        "default": "I want to know how far conformal guarantees survive when the data has a trend, which most environmental series do."
+      },
+      "bullets": [
+        {
+          "id": "bloom-models",
+          "text": "Forecast 2026 peak-bloom dates for five cities by blending a recency-weighted trend with a pooled additive model.",
+          "on": [
+            "forecasting",
+            "environment",
+            "multilevel"
+          ]
+        },
+        {
+          "id": "bloom-intervals",
+          "text": "Backtested every forecast year by year from 1900 and reported split-conformal 90% intervals.",
+          "on": [
+            "uncertainty",
+            "forecasting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "football-multilevel",
+      "section": "projects",
+      "category": "statistics",
+      "start": "2025-09",
+      "end": "2025-12",
+      "date": "Sep – Dec 2025",
+      "title": "Player market value in European football",
+      "subtitle": "Course project, team of four",
+      "credit": "Team of four with Kevin Linares, Jianing Zou and Sagnik Chakravarty",
+      "team": true,
+      "strength": 2,
+      "concepts": [
+        "multilevel",
+        "longitudinal",
+        "labor"
+      ],
+      "plain": "We asked how much of a footballer's market value belongs to the player and how much to the club they play for.",
+      "story": "We fit cross-classified multilevel models to 7,023 player-seasons from 2,159 players, 20% of whom changed clubs, which is what makes player and club effects separable. Players accounted for 78% of the variation and clubs for 5%, and value peaked near age 27.",
+      "learned": "Cross-classified data can only separate the two effects because some people move, so the movers carry the identification.",
+      "limit": "Market values are estimates published by one website, not transfer fees.",
+      "ask": "Why not a fixed-effects model?",
+      "answer": "Explain partial pooling for players with few seasons, and that the variance components were the question, not only the coefficients.",
+      "offer": "multilevel modeling of people nested in more than one kind of group, which carries over to students in schools or patients in clinics",
+      "next": {
+        "default": "The same structure shows up in health and education data, where people move between clinics or schools and the movers decide what can be estimated."
+      },
+      "bullets": [
+        {
+          "id": "football-models",
+          "text": "Fit cross-classified multilevel models to 7,023 player-seasons from 2,159 footballers, 20% of whom changed clubs.",
+          "on": [
+            "multilevel",
+            "longitudinal"
+          ]
+        },
+        {
+          "id": "football-variance",
+          "text": "Attributed 78% of the variation in market value to players and 5% to clubs, with value peaking near age 27.",
+          "on": [
+            "multilevel",
+            "labor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "office-doc-redactor",
+      "section": "projects",
+      "category": "tools",
+      "start": "2025-06",
+      "end": "2025-06",
+      "date": "2025",
+      "monthUnknown": true,
+      "title": "Office document redactor",
+      "subtitle": "McCarren Applied AI Challenge entry",
+      "credit": "Solo",
+      "strength": 1,
+      "concepts": [
+        "privacy",
+        "data-systems"
+      ],
+      "plain": "A Word add-in that removes emails, phone numbers and Social Security numbers from documents and records every change for review.",
+      "story": "I built it in TypeScript with Office.js. Every redaction is made with Track Changes on, so a person can review it, and the document gets a confidentiality header.",
+      "learned": "Redaction that a person cannot review is not something an office will trust.",
+      "limit": "Pattern matching catches formatted identifiers and misses identifying details written in prose.",
+      "ask": "",
+      "answer": "",
+      "offer": "practical privacy tooling",
+      "next": {
+        "default": "It made me curious about how often identifying details hide in free text that no pattern would catch."
+      },
+      "bullets": [
+        {
+          "id": "redactor-addin",
+          "text": "Wrote a TypeScript Word add-in that redacts emails, phone numbers and Social Security numbers and records every change for review.",
+          "on": [
+            "privacy",
+            "data-systems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reddit-stance-classification",
+      "section": "projects",
+      "category": "language",
+      "start": "2025-01",
+      "end": "2025-05",
+      "date": "Spring 2025",
+      "title": "Human, machine-learning and language-model text coding",
+      "subtitle": "Team course project, SURV 622",
+      "credit": "Course team",
+      "team": true,
+      "strength": 2,
+      "concepts": [
+        "llm-measurement",
+        "nlp",
+        "social-media",
+        "active-learning"
+      ],
+      "plain": "We compared how people, standard classifiers and a language model label the stance of Reddit posts about phones.",
+      "story": "We hand-coded 652 Reddit posts about iPhones and Android phones and compared those labels with KNN, SVM and XGBoost classifiers in R and with a language model. Most posts turned out to be irrelevant to the question, and how each method handled them told us more than accuracy on the rest.",
+      "learned": "Agreement statistics can hide the cases where a model confidently answers a question the text never asked.",
+      "limit": "A small hand-coded set on one topic, coded by students.",
+      "ask": "What would you change about the coding scheme?",
+      "answer": "Add an explicit irrelevant category to the model's instructions, and measure agreement among the human coders first.",
+      "offer": "hands-on comparison of human and machine coding, which is the central question in work on language models as annotators",
+      "next": {
+        "default": "I want to study when model-generated labels can replace human coding and how to carry their errors into the estimates built on them."
+      },
+      "bullets": [
+        {
+          "id": "reddit-compare",
+          "text": "Compared hand-coded stance labels for 652 Reddit posts with a language model and with KNN, SVM and XGBoost classifiers.",
+          "on": [
+            "llm-measurement",
+            "nlp",
+            "social-media"
+          ]
+        },
+        {
+          "id": "reddit-irrelevant",
+          "text": "Found that the language model assigned a stance to 335 of 527 posts that human coders had marked irrelevant.",
+          "on": [
+            "llm-measurement",
+            "llm-evaluation"
+          ],
+          "check": "These counts were recomputed from the project files. Confirm them before listing."
+        }
+      ]
+    },
+    {
+      "id": "epl-forecasting",
+      "section": "projects",
+      "category": "statistics",
+      "start": "2025-01",
+      "end": "2025-04",
+      "date": "Jan – Apr 2025",
+      "title": "Premier League spending and league position",
+      "subtitle": "Course project, sports analytics",
+      "credit": "Solo course project",
+      "strength": 1,
+      "concepts": [
+        "forecasting"
+      ],
+      "plain": "I linked 30 seasons of club spending to final league positions to test whether spending predicts success.",
+      "story": "I scraped 30 Premier League seasons from Transfermarkt into 606 club-season records, trained a random forest on seasons before 2017 and tested it on later ones, and ran ARIMA forecasts for the long run.",
+      "learned": "It is easy to leak the future into a sports model, and checking the split taught me more than the model did.",
+      "limit": "Thirty seasons is a short series for long forecasts, and spending is only one input.",
+      "ask": "",
+      "answer": "",
+      "offer": "building a clean longitudinal dataset from scraped public sources",
+      "next": {
+        "default": ""
+      },
+      "bullets": [
+        {
+          "id": "epl-dataset",
+          "text": "Combined 30 Premier League seasons into 606 club-season records linking spending to final position, and tested a random forest on later seasons.",
+          "on": [
+            "forecasting",
+            "data-integration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bits-air-pollution-thesis",
+      "section": "projects",
+      "category": "environment",
+      "start": "2023-08",
+      "end": "2023-12",
+      "date": "Aug – Dec 2023",
+      "title": "Air pollution abatement and modeling",
+      "subtitle": "Undergraduate thesis, BITS Pilani",
+      "credit": "Thesis",
+      "strength": 2,
+      "concepts": [
+        "environment",
+        "forecasting",
+        "epidemiology"
+      ],
+      "plain": "For my undergraduate thesis I measured dust in the air around Pilani and compared ways of predicting and reducing it.",
+      "story": "I collected 26 ambient air samples over 766 hours, compared machine learning forecasts with a Gaussian plume dispersion model, and evaluated four emission-reduction scenarios.",
+      "learned": "Field measurement is slow and expensive, and it changed how I think about every row in a dataset.",
+      "limit": "Twenty-six samples from one town.",
+      "ask": "How did you choose the emission-reduction scenarios?",
+      "answer": "Describe the four scenarios, the sources each one targeted, and what the plume model assumed.",
+      "offer": "experience collecting the data myself, not only analyzing it",
+      "next": {
+        "default": "It is where I first saw how much a measurement campaign's design limits what the model can say."
+      },
+      "bullets": [
+        {
+          "id": "thesis-samples",
+          "text": "Collected 26 ambient air samples over 766 hours in Pilani for an undergraduate thesis on particulate pollution.",
+          "on": [
+            "environment",
+            "epidemiology"
+          ]
+        },
+        {
+          "id": "thesis-models",
+          "text": "Compared machine learning forecasts with a Gaussian plume model and evaluated four emission-reduction scenarios.",
+          "on": [
+            "environment",
+            "forecasting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bits-lexnet",
+      "section": "projects",
+      "category": "ml",
+      "start": "2023-08",
+      "end": "2023-12",
+      "date": "Aug – Dec 2023",
+      "title": "Explainable internet traffic classification",
+      "subtitle": "Undergraduate study of a published model, BITS Pilani",
+      "credit": "Study of published work",
+      "hidden": true,
+      "strength": 0,
+      "concepts": [
+        "interpretability",
+        "computer-vision"
+      ],
+      "plain": "I studied a published neural network that classifies internet traffic and explains its decisions with prototypes.",
+      "story": "I studied LEXNet, a lightweight convolutional network with prototype-based explanations from Fauvel, Chen and Rossi's KDD 2023 paper, and how its design trades model size against accuracy.",
+      "learned": "Prototype explanations are easier to read than saliency maps, but whether they are faithful is a separate question.",
+      "limit": "This was a study of someone else's model, so it belongs with coursework and reading rather than research contributions.",
+      "ask": "",
+      "answer": "",
+      "offer": "background reading in interpretable neural networks",
+      "next": {
+        "default": ""
+      },
+      "advice": "Keep this off a PhD CV unless the program asks for coursework. If you list it, name the original authors.",
+      "bullets": [
+        {
+          "id": "lexnet-study",
+          "text": "Studied LEXNet, a lightweight convolutional network with prototype-based explanations for classifying internet traffic (Fauvel, Chen and Rossi, KDD 2023).",
+          "on": [
+            "interpretability",
+            "computer-vision"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bits-road-distress-cnn",
+      "section": "projects",
+      "category": "ml",
+      "start": "2023-05",
+      "end": "2023-12",
+      "date": "May – Dec 2023",
+      "title": "Road-surface distress classification",
+      "subtitle": "Undergraduate research, BITS Pilani",
+      "credit": "Undergraduate project",
+      "hidden": true,
+      "strength": 1,
+      "concepts": [
+        "computer-vision"
+      ],
+      "plain": "I trained image models to recognize kinds of damage in photographs of roads.",
+      "story": "I trained multilabel ResNet classifiers to recognize types of road-surface distress in photographs.",
+      "learned": "Labels for real-world damage are ambiguous, and multilabel models are a more honest fit than forcing one category.",
+      "limit": "Confirm the dataset and scores against your own runs before quoting numbers.",
+      "ask": "",
+      "answer": "",
+      "offer": "applied image classification experience",
+      "next": {
+        "default": ""
+      },
+      "advice": "Quote figures only from your own runs.",
+      "bullets": [
+        {
+          "id": "road-models",
+          "text": "Trained multilabel ResNet classifiers to recognize types of road-surface distress in photographs.",
+          "on": [
+            "computer-vision"
+          ]
+        },
+        {
+          "id": "road-numbers",
+          "text": "Trained the classifiers on 42,520 road images and reached an F1 score of 88.19%.",
+          "on": [
+            "computer-vision"
+          ],
+          "check": "Confirm these figures against your own runs before using them."
+        }
+      ]
+    },
+    {
+      "id": "western-ghats",
+      "section": "projects",
+      "category": "environment",
+      "start": "2023-04",
+      "end": "2023-04",
+      "date": "Apr 2023",
+      "title": "Western Ghats conservation policy",
+      "subtitle": "Course project",
+      "credit": "Course project",
+      "strength": 1,
+      "concepts": [
+        "environment",
+        "spatial"
+      ],
+      "plain": "A comparison of two government reports on protecting the Western Ghats mountain range.",
+      "story": "I compared how the Gadgil and Kasturirangan reports would zone and govern the Western Ghats across six states and 44 districts.",
+      "learned": "Where a boundary is drawn decides who carries the cost of conservation.",
+      "limit": "A document analysis for a course.",
+      "ask": "",
+      "answer": "",
+      "offer": "comfort reading policy documents closely",
+      "next": {
+        "default": ""
+      },
+      "bullets": [
+        {
+          "id": "ghats-compare",
+          "text": "Compared how the Gadgil and Kasturirangan reports would zone and govern the Western Ghats across six states and 44 districts.",
+          "on": [
+            "environment",
+            "spatial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forest-cover",
+      "section": "projects",
+      "category": "ml",
+      "start": "2022-09",
+      "end": "2022-12",
+      "date": "Sep – Dec 2022",
+      "title": "Active learning for forest cover classification",
+      "subtitle": "Course project, BITS F464 Machine Learning, team of three",
+      "credit": "Team of three with Aryan Raj and Yashvardhan Prasad",
+      "team": true,
+      "strength": 1,
+      "concepts": [
+        "active-learning",
+        "uncertainty",
+        "environment"
+      ],
+      "plain": "We tested whether a model learns faster when it chooses which examples a person labels next.",
+      "story": "On 581,012 forest plots, entropy sampling reached about 85% accuracy with 10,000 labels, against about 68% when the labeled plots were chosen at random.",
+      "learned": "Labeling is a budget decision, and the order in which data gets labeled changes what a model learns.",
+      "limit": "A benchmark dataset with clean labels, which real annotation rarely has.",
+      "ask": "",
+      "answer": "",
+      "offer": "a first look at annotation cost as a design problem",
+      "next": {
+        "default": "It is an early version of a question I still care about: what to label when labels are expensive."
+      },
+      "bullets": [
+        {
+          "id": "forest-active",
+          "text": "Compared active learning with random labeling on 581,012 forest plots. Entropy sampling reached about 85% accuracy at 10,000 labels against about 68% at random.",
+          "on": [
+            "active-learning",
+            "uncertainty"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plagiarism",
+      "section": "projects",
+      "category": "tools",
+      "start": "2022-09",
+      "end": "2022-12",
+      "date": "Sep – Dec 2022",
+      "title": "Text and image plagiarism detection",
+      "subtitle": "Course project, team of three",
+      "credit": "Team of three with Mohit Gupta and Sahil Shah",
+      "team": true,
+      "strength": 1,
+      "concepts": [
+        "nlp",
+        "computer-vision"
+      ],
+      "plain": "A tool that flags copied text and copied images in student submissions.",
+      "story": "We used Winnowing fingerprints for text and average hashing for images, and compared four classifiers for deciding whether a pair was copied.",
+      "learned": "",
+      "limit": "A course project with modest accuracy.",
+      "ask": "",
+      "answer": "",
+      "offer": "",
+      "next": {
+        "default": ""
+      },
+      "bullets": [
+        {
+          "id": "plagiarism-detect",
+          "text": "Detected copied text with Winnowing fingerprints and copied images with average hashing, and compared four classifiers (best accuracy 68%).",
+          "on": [
+            "nlp",
+            "computer-vision"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solar",
+      "section": "projects",
+      "category": "statistics",
+      "start": "2022-09",
+      "end": "2022-12",
+      "date": "Sep – Dec 2022",
+      "title": "Solar radiation forecasting",
+      "subtitle": "Course project, MATH F432 Applied Statistical Methods, team of seven",
+      "credit": "Team of seven",
+      "team": true,
+      "strength": 1,
+      "concepts": [
+        "forecasting",
+        "environment"
+      ],
+      "plain": "We forecast weekly solar radiation in Rajasthan with time series models.",
+      "story": "We compared ARIMA-family models on 781 weekly values from 2000 to 2014, and a seasonal model reached 5.9% mean absolute percentage error.",
+      "learned": "",
+      "limit": "A course project with a large team.",
+      "ask": "",
+      "answer": "",
+      "offer": "",
+      "next": {
+        "default": ""
+      },
+      "bullets": [
+        {
+          "id": "solar-sarima",
+          "text": "Compared ARIMA-family models for weekly solar radiation in Rajasthan, 2000 to 2014; a seasonal model reached 5.9% mean absolute percentage error.",
+          "on": [
+            "forecasting",
+            "environment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voice-classification",
+      "section": "projects",
+      "category": "ml",
+      "start": "2022-06",
+      "end": "2022-07",
+      "date": "Jun – Jul 2022",
+      "title": "Voice classification from acoustic features",
+      "subtitle": "Training project, SmartKnower data science program",
+      "credit": "Training project",
+      "hidden": true,
+      "strength": 0,
+      "concepts": [
+        "multimodal"
+      ],
+      "plain": "A training exercise that classifies voice recordings from acoustic measurements.",
+      "story": "I compared five classifiers on 3,168 labeled voice recordings described by 20 acoustic features.",
+      "learned": "",
+      "limit": "A guided training project on a public dataset.",
+      "ask": "",
+      "answer": "",
+      "offer": "",
+      "next": {
+        "default": ""
+      },
+      "advice": "Training projects rarely help a PhD application. Leave this off unless a program asks for everything.",
+      "bullets": [
+        {
+          "id": "voice-models",
+          "text": "Compared five classifiers on 3,168 labeled voice recordings described by 20 acoustic features; a random forest reached 98.3% test accuracy.",
+          "on": [
+            "multimodal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adult-income",
+      "section": "projects",
+      "category": "ml",
+      "start": "2022-06",
+      "end": "2022-07",
+      "date": "Jun – Jul 2022",
+      "title": "Income prediction from census data",
+      "subtitle": "Training project, SmartKnower data science program",
+      "credit": "Training project",
+      "hidden": true,
+      "strength": 0,
+      "concepts": [
+        "labor"
+      ],
+      "plain": "A training exercise predicting whether a person's income is above $50,000 from census variables.",
+      "story": "I cleaned the UCI Adult census extract and compared decision tree and random forest classifiers.",
+      "learned": "",
+      "limit": "A guided training project on a public dataset.",
+      "ask": "",
+      "answer": "",
+      "offer": "",
+      "next": {
+        "default": ""
+      },
+      "advice": "Training projects rarely help a PhD application. Leave this off unless a program asks for everything.",
+      "bullets": [
+        {
+          "id": "income-models",
+          "text": "Compared decision tree and random forest classifiers for predicting incomes above $50,000 in the UCI Adult census extract.",
+          "on": [
+            "labor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seismic-design",
+      "section": "projects",
+      "category": "environment",
+      "start": "2022-01",
+      "end": "2022-05",
+      "date": "Jan – May 2022",
+      "title": "Performance-based seismic design",
+      "subtitle": "Undergraduate study project with Dr. Dipendu Bhunia, BITS Pilani",
+      "credit": "Supervised study project",
+      "hidden": true,
+      "strength": 0,
+      "concepts": [
+        "decision-models"
+      ],
+      "plain": "A study project on designing buildings for how they should perform in an earthquake.",
+      "story": "I studied performance-based seismic design and ran a pushover analysis in STAAD Pro against FEMA 356 criteria.",
+      "learned": "",
+      "limit": "A civil engineering study project, far from my current research.",
+      "ask": "",
+      "answer": "",
+      "offer": "",
+      "next": {
+        "default": ""
+      },
+      "advice": "Useful only for engineering programs that value your civil engineering background.",
+      "bullets": [
+        {
+          "id": "seismic-pushover",
+          "text": "Studied performance-based seismic design and ran a pushover analysis in STAAD Pro against FEMA 356 criteria.",
+          "on": [
+            "decision-models"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cnn-report",
+      "section": "projects",
+      "category": "ml",
+      "start": "2022-09",
+      "end": "2022-12",
+      "date": "Sep – Dec 2022",
+      "title": "Convolutional neural networks report",
+      "subtitle": "Course report, BITS F464 Machine Learning, team of three",
+      "credit": "Team of three",
+      "team": true,
+      "hidden": true,
+      "strength": 0,
+      "concepts": [
+        "computer-vision"
+      ],
+      "plain": "A course report explaining how convolutional neural networks work.",
+      "story": "Our team wrote an explanatory report on convolutional network architectures for a machine learning course.",
+      "learned": "",
+      "limit": "An explainer, not original work.",
+      "ask": "",
+      "answer": "",
+      "offer": "",
+      "next": {
+        "default": ""
+      },
+      "advice": "An explainer report does not belong on a research CV.",
+      "bullets": [
+        {
+          "id": "cnn-explainer",
+          "text": "Wrote a team report explaining convolutional neural network architectures for a machine learning course.",
+          "on": [
+            "computer-vision"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doe-report",
+      "section": "projects",
+      "category": "statistics",
+      "start": "2022-06",
+      "end": "2022-06",
+      "date": "2022",
+      "monthUnknown": true,
+      "title": "Design of experiments report",
+      "subtitle": "Course report, BITS Pilani",
+      "credit": "Solo course report",
+      "hidden": true,
+      "strength": 0,
+      "concepts": [
+        "experiments"
+      ],
+      "plain": "A course report on the principles of experimental design with a worked analysis of variance.",
+      "story": "I wrote a report on randomization, replication and blocking, with a worked ANOVA for a randomized block design.",
+      "learned": "",
+      "limit": "A course report.",
+      "ask": "",
+      "answer": "",
+      "offer": "",
+      "next": {
+        "default": ""
+      },
+      "advice": "Recheck the worked example's conclusion before listing this.",
+      "bullets": [
+        {
+          "id": "doe-anova",
+          "text": "Wrote a report on experimental design principles with a worked ANOVA for a randomized block design.",
+          "on": [
+            "experiments"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taj-mahal-eia",
+      "section": "projects",
+      "category": "environment",
+      "start": "2022-06",
+      "end": "2022-06",
+      "date": "2022",
+      "monthUnknown": true,
+      "title": "Taj Mahal marble discoloration: environmental impact review",
+      "subtitle": "Course project, CE F434 Environmental Impact Assessment, team of four",
+      "credit": "Team of four with Kavya Mishra, Prashansa Mamgain and Palak Solanki",
+      "team": true,
+      "hidden": true,
+      "strength": 0,
+      "concepts": [
+        "environment"
+      ],
+      "plain": "A team review of why the Taj Mahal's marble is discoloring and what could be done about it.",
+      "story": "Our team reviewed published explanations for the discoloration and the mitigation measures proposed for it.",
+      "learned": "",
+      "limit": "A literature review for a course.",
+      "ask": "",
+      "answer": "",
+      "offer": "",
+      "next": {
+        "default": ""
+      },
+      "advice": "Describe this as a literature review if you list it.",
+      "bullets": [
+        {
+          "id": "taj-review",
+          "text": "Reviewed published explanations and proposed mitigation for marble discoloration at the Taj Mahal in an environmental impact assessment.",
+          "on": [
+            "environment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oneaid-blog",
+      "section": "writing",
+      "start": "2026-05",
+      "end": "2026-05",
+      "date": "May 2026",
+      "title": "The future of international aid and development",
+      "subtitle": "Guest blog, OneAID Community, written with six classmates in a University of Maryland seminar",
+      "credit": "One of seven co-authors",
+      "team": true,
+      "hidden": true,
+      "strength": 1,
+      "concepts": [
+        "ai-governance",
+        "health-disparities"
+      ],
+      "plain": "A co-written blog post on what happens to US foreign aid after 2025.",
+      "story": "In a Maryland graduate seminar on US international development and foreign aid after 2025, I co-wrote a guest post for OneAID Community with six classmates.",
+      "learned": "",
+      "limit": "A seminar blog with seven authors.",
+      "ask": "",
+      "answer": "",
+      "offer": "",
+      "next": {
+        "default": ""
+      },
+      "bullets": []
+    },
+    {
+      "id": "nss-service",
+      "section": "service",
+      "start": "2022-03",
+      "end": "2023-12",
+      "title": "National Service Scheme, BITS Pilani",
+      "subtitle": "Executive committee and blood donation camp core team",
+      "credit": "Student committee",
+      "team": true,
+      "strength": 1,
+      "concepts": [
+        "epidemiology"
+      ],
+      "plain": "A student service group that ran blood donation camps and English-skills sessions in villages near campus.",
+      "story": "I helped run a two-day blood donation camp that coordinated more than 60 volunteers and collected 844 donations.",
+      "learned": "",
+      "limit": "",
+      "ask": "",
+      "answer": "",
+      "offer": "",
+      "next": {
+        "default": ""
+      },
+      "bullets": [
+        {
+          "id": "nss-camp",
+          "text": "Helped run a two-day blood donation camp with more than 60 volunteers that collected 844 donations.",
+          "on": []
+        }
+      ]
+    },
+    {
+      "id": "bits-peer-mentor",
+      "section": "service",
+      "start": "2021-08",
+      "end": "2023-12",
+      "title": "Peer Mentorship Program, BITS Pilani",
+      "subtitle": "Peer mentor",
+      "credit": "",
+      "strength": 0,
+      "concepts": [
+        "education"
+      ],
+      "plain": "I mentored incoming students as they moved into college.",
+      "story": "",
+      "learned": "",
+      "limit": "",
+      "ask": "",
+      "answer": "",
+      "offer": "",
+      "next": {
+        "default": ""
+      },
+      "bullets": [
+        {
+          "id": "mentor-first-year",
+          "text": "Mentored incoming students through their move into college.",
+          "on": [
+            "education"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrapin-leadership",
+      "section": "service",
+      "start": "2024-08",
+      "end": "2025-05",
+      "title": "Terrapin Leadership Institute, University of Maryland",
+      "subtitle": "Member",
+      "credit": "",
+      "strength": 0,
+      "concepts": [],
+      "plain": "A university leadership program with workshops on leadership, ethics, inclusion and resilience.",
+      "story": "",
+      "learned": "",
+      "limit": "",
+      "ask": "",
+      "answer": "",
+      "offer": "",
+      "next": {
+        "default": ""
+      },
+      "details": [
+        "Workshops on leadership, ethics, inclusion and resilience."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "certificates",
+      "section": "certifications",
+      "start": "2021-01",
+      "end": "2023-01",
+      "title": "Online certificates",
+      "subtitle": "",
+      "credit": "",
+      "hidden": true,
+      "strength": 0,
+      "concepts": [],
+      "plain": "Short online courses taken during the undergraduate degree.",
+      "story": "",
+      "learned": "",
+      "limit": "",
+      "ask": "",
+      "answer": "",
+      "offer": "",
+      "next": {
+        "default": ""
+      },
+      "advice": "PhD committees rarely weigh online certificates. Keep them off unless a program asks for them.",
+      "details": [
+        "Microsoft Azure AI Fundamentals (2023); AI For Everyone, DeepLearning.AI on Coursera (2022); Foundations: Data, Data, Everywhere, Google on Coursera (2022)",
+        "Data science training, SmartKnower (2022); Internshala trainings in data science, machine learning and deep learning (2021); API-based programming, BITS Pilani Postman Classroom Program (2021)"
+      ],
+      "bullets": []
+    }
+  ]
+}

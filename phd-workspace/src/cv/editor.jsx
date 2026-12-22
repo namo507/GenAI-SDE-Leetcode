@@ -1,14 +1,16 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
-  ArrowDown, ArrowLeft, ArrowUp, BookOpen, Check, ChevronRight, CircleCheck, FileText, GraduationCap,
-  ListChecks, PencilLine, Plus, RotateCcw, SlidersHorizontal, Trash2, Undo2,
+  ArrowDown, ArrowLeft, ArrowUp, BookOpen, Check, ChevronRight, CircleCheck, CircleX, FileText, GraduationCap, Hammer,
+  Info, ListChecks, PencilLine, Plus, RotateCcw, SlidersHorizontal, TriangleAlert, Trash2, Undo2,
 } from 'lucide-react';
 import { expectationsFor } from '../coach.mjs';
 import { eligibleGRE, shorten } from '../model.mjs';
 import { SourceLink, Status } from '../ui.jsx';
 import guidance from '../../data/cv-guidance.json';
 import { composeCV, cvRules, editFields, prepareCV } from './tailoring.mjs';
-import { sectionNames } from './record.mjs';
+import { checkCounts, checkCV } from './checks.mjs';
+import { applyRecommendation, recommendFor } from './recommend.mjs';
+import { BuildPanel, Recommendation } from './builder.jsx';
 import { Exports, Preview } from './preview.jsx';
 
 const writingSources = {
@@ -19,7 +21,17 @@ const writingSources = {
 };
 const defaultSettings = {};
 const titles = { title: 'Heading', date: 'Dates', subtitle: 'Role or degree', details: 'Details or citations', bullets: 'Bullets · one per line' };
-const tabs = [['Tailor', SlidersHorizontal], ['Edit CV', PencilLine], ['Review', ListChecks]];
+const tabSets = {
+  builder: [['Build', Hammer], ['Tailor', SlidersHorizontal], ['Edit CV', PencilLine], ['Review', ListChecks]],
+  tracker: [['Tailor', SlidersHorizontal], ['Build', Hammer], ['Edit CV', PencilLine], ['Review', ListChecks]],
+};
+const checkIcons = { fail: CircleX, warn: TriangleAlert, info: Info, pass: CircleCheck };
+const cvGuide = 'https://careercentral.pitt.edu/resources/writing-an-effective-cv-for-your-graduate-school-application-and-how-this-differs-from-a-resume/';
+// Choices that belong to the CV itself and carry over when a tailored copy starts from the master CV.
+function carriedChoices(settings = {}) {
+  const { pages, summary, theme, keywords, prompt, umid, ...choices } = settings;
+  return choices;
+}
 function entryLabel(entry) {
   return entry.title || entry.details[0] || entry.bullets[0] || 'New entry';
 }
@@ -64,10 +76,10 @@ function TailorPanel({ row, rows, openCV, plan, settings, patch, profile, rules,
   const cap = rules.maxPages;
   return <>
     <div className="cv-block">
-      <label className="field">Audience<select value={row.id} onChange={event => openCV(event.target.value)}>
+      {!row.master && <label className="field">Audience<select value={row.id} onChange={event => openCV(event.target.value)}>
         <option value={row.program.id}>Admissions committee</option>
         {options.filter(peer => peer.faculty).map(peer => <option key={peer.id} value={peer.id}>PI · {peer.faculty.name}</option>)}
-      </select></label>
+      </select></label>}
       <div className="cv-pair">
         <label className="field">Page target<select aria-label="Page target" value={settings.pages ?? 0} onChange={e => patch({ pages: Number(e.target.value) })}>
           <option value={0}>Auto · {plan.autoPages} {plan.autoPages === 1 ? 'page' : 'pages'}</option>
@@ -214,30 +226,29 @@ function EditPanel({ profile, rules, settings, contact, plan, result, patch, foc
   </div>;
 }
 
-function Review({ plan, settings, result, row, rules, edit }) {
-  const { found, absent, metrics, document: cv, included, missing, trimmed } = result;
+function Review({ plan, settings, result, row, rules, edit, checks }) {
+  const { found, absent, metrics, included, trimmed } = result;
   const entries = plan.sections.flatMap(section => section.entries);
   const piLinks = entries.filter(e => e.hit && included.has(e.id) && !settings.edits?.[e.id]);
-  const omissions = entries.filter(e => e.allRoles && !included.has(e.id));
-  const notices = [];
-  if (!cv.contact.some(item => item.includes('@'))) notices.push(['header', 'Add a current contact email.']);
-  if (rules.rackham && settings.umid && settings.umid.length !== 8) notices.push(['header', 'Check your eight-digit UMID.']);
-  if (row.program.id === 'stanford-cs' && settings.links?.trim() === '') notices.push(['header', 'Include your website and list all publications on the supplementary form.']);
-  if (rules.ownWriting) notices.push(['research', 'Review all entries for authorship. Add your own descriptions wherever only titles are listed.']);
-  if (row.program.id === 'cmu-hci') notices.push(['presentations', 'Include the meetings and conferences you attended, even where you did not present.']);
-  if (!cv.sections.some(section => section.id === 'education')) notices.push(['education', 'Your degrees are missing from this draft.']);
-  if (included.has('aapor-sentiment') && !settings.confirmed?.['aapor-sentiment']) notices.push(['aapor-sentiment', 'The AAPOR title differs across records. Check the wording against the conference program.']);
-  if (included.has('usc-developmental-data') && !settings.confirmed?.['usc-developmental-data']) notices.push(['usc-developmental-data', 'Confirm your South Carolina start date. Your CV says May 2026 and earlier notes also mention July.']);
-  if (row.program.universityId === 'ucsb') notices.push(['experience', 'Add weekly hours and duties for each paid and volunteer role.']);
-  if (row.program.universityId === 'uf') notices.push(['research', 'Include any ongoing international affiliations and research funding.']);
-  for (const entry of omissions) notices.push([entry.id, 'Check omitted history · ' + entryLabel(entry)]);
-  for (const section of missing) notices.push([section, 'Check whether to include ' + sectionNames[section].toLowerCase() + '.']);
+  const counts = checkCounts(checks);
+  const open = checks.filter(check => check.level !== 'pass');
   return <>
     <div className="cv-block">
-      <h3><ListChecks size={16} /> Before submitting</h3>
-      <p>Check the official portal, authorship rules, dates, publication status and all figures. Your own edits are saved as entered.</p>
-      {notices.map(([id, message]) => <button key={message} className="cv-review-item" onClick={() => edit(id)}>{message}<ChevronRight size={15} /></button>)}
-      <SourceLink url={rules.url || row.program.url}>Program guidance</SourceLink>
+      <h3><ListChecks size={16} /> Guideline checks</h3>
+      <p>{counts.fail ? counts.fail + ' to fix · ' : ''}{counts.warn} to review · {counts.info} to consider · {counts.pass} passed. The checks read the exact file you will download.</p>
+      <div className="cvc-list">{open.map(check => {
+        const Icon = checkIcons[check.level];
+        return <div key={check.id} className={'cvc-item ' + check.level}>
+          <button disabled={!check.target} onClick={() => check.target && edit(check.target)}>
+            <Icon size={14} /><span><strong>{check.title}</strong>{check.detail && <small>{check.detail}</small>}</span>
+            {check.target && <ChevronRight size={14} />}
+          </button>
+          {check.url && <SourceLink url={check.url}>Source</SourceLink>}
+        </div>;
+      })}</div>
+      {counts.pass > 0 && <details className="cv-disclosure"><summary>Passed · {counts.pass}</summary>
+        {checks.filter(check => check.level === 'pass').map(check => <p key={check.id} className="cvc-pass"><CircleCheck size={12} /> {check.title}</p>)}</details>}
+      <div className="cv-sources"><SourceLink url={rules.url || row.program.url}>Program guidance</SourceLink><SourceLink url={cvGuide}>Academic CV guide</SourceLink></div>
     </div>
     <div className="cv-block">
       <h3><CircleCheck size={16} /> Evidence in this draft</h3>
@@ -260,26 +271,38 @@ function Review({ plan, settings, result, row, rules, edit }) {
   </>;
 }
 
-export function CVTailor({ row, rows, profile, state, update, reference, library, openCV, back, live, policies }) {
+export function CVTailor({ row, rows, profile, state, update, reference, library, openCV, back, live, policies, mode = 'tracker', claimAudit }) {
   const cycle = state.preferredCycle;
   const key = cycle + '/' + row.id;
   const settings = state.cvs?.[key] ?? defaultSettings;
+  const masterSettings = state.cvs?.[cycle + '/master'];
   const base = state.cvBase ?? defaultSettings;
+  const tabs = tabSets[mode] ?? tabSets.tracker;
   const [savedMessage, setSavedMessage] = useState('');
-  const [tab, setTab] = useState('Tailor');
+  const [tab, setTab] = useState(tabs[0][0]);
   const [focus, setFocus] = useState('');
   const [page, setPage] = useState(0);
   const [undo, setUndo] = useState(null);
+  const [recTarget, setRecTarget] = useState(row.master ? (state.targetId || '') : row.id);
   const panel = useRef(null);
   const rules = useMemo(() => cvRules(row, guidance), [row]);
   const expectations = useMemo(() => expectationsFor(row, live ?? {}, policies, cycle), [row, live, policies, cycle]);
   const contact = base.contact ?? (state.prefs?.contact || reference?.email || '');
   const defaults = useMemo(() => ({ name: base.name, links: base.links, ...settings }), [base, settings]);
-  const { pages, theme, keywords, prompt, useOriginal, order, extra } = settings;
+  const { pages, theme, keywords, prompt, useOriginal, order, extra, picks, sort, groups } = settings;
   const plan = useMemo(() => prepareCV({ profile, row, rules, localEvidence: library, reference, base,
-    settings: { pages, theme, keywords, prompt, useOriginal, order, extra } }),
-    [profile, row, rules, library, reference, base, pages, theme, keywords, prompt, useOriginal, order, extra]);
+    settings: { pages, theme, keywords, prompt, useOriginal, order, extra, picks, sort, groups } }),
+    [profile, row, rules, library, reference, base, pages, theme, keywords, prompt, useOriginal, order, extra, picks, sort, groups]);
   const result = useMemo(() => composeCV({ plan, settings: defaults, profile, row, rules, contact }), [plan, defaults, profile, row, rules, contact]);
+  const checks = useMemo(() => checkCV({ result, plan, settings: defaults, row, rules, expectations, confirmed: base.entries ?? {}, claimAudit }),
+    [result, plan, defaults, row, rules, expectations, base, claimAudit]);
+  const counts = checkCounts(checks);
+  const recRow = row.master ? rows.find(item => item.id === recTarget) : row;
+  const recommendation = useMemo(() => {
+    if (!recRow || tab !== 'Build') return null;
+    return recommendFor({ profile, row: recRow, rules: recRow === row ? rules : cvRules(recRow, guidance), settings: defaults,
+      pages: row.master ? undefined : settings.pages, current: { plan, result }, library, reference, base, contact, own: !row.master });
+  }, [recRow, tab, profile, row, rules, defaults, settings.pages, plan, result, library, reference, base, contact]);
   function saveBase(cvBase) {
     update(current => ({ ...current, cvBase }));
     setSavedMessage('CV defaults updated in this browser.');
@@ -306,17 +329,46 @@ export function CVTailor({ row, rows, profile, state, update, reference, library
     show('Edit CV', id);
     if (matchMedia('(max-width: 900px)').matches) panel.current.scrollIntoView({ block: 'start' });
   }
-  return <section className="cv-workbench" aria-label="Academic CV tailoring">
-    <button type="button" className="cv-back" onClick={back}><ArrowLeft size={14} /> PI &amp; Program Tracker</button>
+  function remember(label) {
+    setUndo({ settings, label });
+  }
+  function applyRec() {
+    remember('Undo recommendation');
+    save(applyRecommendation(settings, recommendation));
+    setSavedMessage('Recommendation applied. Undo restores your previous choices.');
+  }
+  function createTailored() {
+    const next = applyRecommendation(carriedChoices(settings), recommendation, { keepPages: false });
+    update(current => ({ ...current, cvs: { ...current.cvs, [cycle + '/' + recRow.id]: next } }));
+    openCV(recRow.id);
+  }
+  function startFromMaster() {
+    remember('Undo');
+    save({ ...carriedChoices(masterSettings), pages: settings.pages });
+    setSavedMessage('Copied your master CV choices. The recommendation below now compares against them.');
+  }
+  const recommendationCard = <Recommendation {...{ row, rows, recommendation, recTarget, setRecTarget, startFromMaster }}
+    apply={applyRec} create={createTailored} master={Boolean(masterSettings) && !row.master}
+    undo={undo?.label === 'Undo recommendation' ? () => { save(undo.settings); setUndo(null); } : null} />;
+  const title = row.master ? 'Master CV' : row.faculty?.name ?? row.school.name;
+  return <section className="cv-workbench" aria-label={mode === 'builder' ? 'CV builder' : 'Academic CV tailoring'}>
+    {mode !== 'builder' && <button type="button" className="cv-back" onClick={back}><ArrowLeft size={14} /> PI &amp; Program Tracker</button>}
     <div className="cv-heading">
-      <div><div className="heading-meta"><FileText size={13} /> ACADEMIC CV · {cycle.toUpperCase()}</div>
-        <h1>{row.faculty?.name ?? row.school.name}</h1>
-        <p>{row.faculty && row.school.name + ' · '}{row.program.name}</p>
-        {!eligibleGRE.has(row.gre) && <Status value={row.gre} kind="gre" />}
+      <div><div className="heading-meta"><FileText size={13} /> {mode === 'builder' ? 'CV BUILDER' : 'ACADEMIC CV'} · {cycle.toUpperCase()}</div>
+        <h1>{title}</h1>
+        <p>{row.master ? 'Every role, paper and project in one dated record. Tailor it for any professor or program.'
+          : <>{row.faculty && row.school.name + ' · '}{row.program.name}</>}</p>
+        {!row.master && !eligibleGRE.has(row.gre) && <Status value={row.gre} kind="gre" />}
+        {mode === 'builder' && <label className="field cvb-target">CV for<select value={row.id} onChange={e => openCV(e.target.value)}>
+          <option value="master">Master CV · all of my work</option>
+          <optgroup label="Professors">{rows.filter(item => item.faculty).map(item => <option key={item.id} value={item.id}>{item.faculty.name} · {item.school.name}</option>)}</optgroup>
+          <optgroup label="Admissions committees">{rows.filter(item => !item.faculty).map(item => <option key={item.id} value={item.id}>{item.program.name} · {item.school.name}</option>)}</optgroup>
+        </select></label>}
       </div>
       <div className="cv-output">
         <Exports result={result} row={row} pages={plan.pages} cycle={cycle} />
-        <button className="cv-inline" onClick={() => show('Review')}><ListChecks size={14} /> Check facts before submitting</button>
+        <button className="cv-inline" onClick={() => show('Review')}><ListChecks size={14} />
+          {counts.fail ? counts.fail + ' to fix before submitting' : counts.warn ? counts.warn + ' checks to review' : 'Guideline checks passed'}</button>
       </div>
     </div>
     <div className="cv-grid">
@@ -324,16 +376,17 @@ export function CVTailor({ row, rows, profile, state, update, reference, library
         <div className="cv-tabs">{tabs.map(([name, Icon]) => <button key={name} aria-pressed={tab === name}
           onClick={() => show(name)}><Icon size={15} />{name}</button>)}</div>
         <div ref={panel} className="cv-panel">
+          {tab === 'Build' && <BuildPanel {...{ plan, result, patch, edit, row, rules, recommendationCard }} settings={defaults} />}
           {tab === 'Tailor' && <TailorPanel {...{ row, rows, openCV, plan, settings, patch, profile, rules, reference, expectations, cycle }} />}
           {tab === 'Edit CV' && <EditPanel settings={defaults} {...{ profile, rules, contact, plan, result, patch, focus, edit, reference, saveBase, base }} />}
-          {tab === 'Review' && <Review settings={{ ...settings, confirmed: base.entries }} {...{ plan, result, row, rules, edit }} />}
+          {tab === 'Review' && <Review settings={{ ...settings, confirmed: base.entries }} {...{ plan, result, row, rules, edit, checks }} />}
         </div>
         {savedMessage && <p className="notice" role="status">{savedMessage}</p>}
         <div className="cv-bottom">
           <small>{result.included.size} entries · {result.metrics} measured bullets</small>
-          {undo && <button className="cv-inline" onClick={() => { save(undo); setUndo(null); show('Tailor'); }}><Undo2 size={13} /> Undo reset</button>}
+          {undo && <button className="cv-inline" onClick={() => { save(undo.settings); setUndo(null); }}><Undo2 size={13} /> {undo.label}</button>}
           <button className="cv-inline" disabled={!Object.keys(settings).length} onClick={() => {
-            setUndo(settings); save({}); show('Tailor'); setPage(0);
+            setUndo({ settings, label: 'Undo reset' }); save({}); setPage(0);
           }}><RotateCcw size={13} /> Reset</button>
         </div>
       </aside>

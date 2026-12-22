@@ -9,11 +9,12 @@ import { computeFit } from './fit.mjs';
 import { families, familyFor } from './lexicon.mjs';
 import { buildBrief, daysLeft, eligibleGRE, migrateStage, peersFor, shorten, stages, topicPhrase } from './model.mjs';
 import { RefreshControl } from './refresh.jsx';
+import { ExplainWork, WorkPairs } from './explain.jsx';
 import {
   Blank, CheckNote, DeadlinePill, FitBadge, FitBreakdown, formatDate, Section, SourceLink, Status,
 } from './ui.jsx';
 
-const viewLabels = { matches: 'Faculty & programs', openings: 'Openings', saved: 'Shortlist', leads: 'New leads', schools: 'Top 50 universities' };
+const viewLabels = { matches: 'Faculty & programs', explain: 'Explain my work', openings: 'Openings', saved: 'Shortlist', leads: 'New leads', schools: 'Top 50 universities' };
 const contactLabels = { welcome: 'Email welcome', conditional: 'Email if specific', discouraged: 'Asks not to email', unknown: 'Email policy not stated' };
 const contactTone = { welcome: 'green', conditional: 'amber', discouraged: 'red', unknown: 'neutral' };
 const aiLabels = { strict: 'Strict on AI-written text', conditional: 'AI only for language help', permissive: 'AI use stated as fine', unknown: 'No AI stance stated' };
@@ -107,7 +108,7 @@ function Card({ row, active, select, toggleSave }) {
   </article>;
 }
 
-function FitSection({ row, data, peers }) {
+function FitSection({ row, data, peers, explain }) {
   const brief = useMemo(() => buildBrief({ profile: data.profile, target: row, context: { peers } }), [row, data.profile, peers]);
   const works = brief.works.slice(0, 4);
   return <div className="dossier-section"><h3><Sparkles size={16} /> Fit analysis</h3>
@@ -117,6 +118,7 @@ function FitSection({ row, data, peers }) {
     <div className="theme-list">{row.overlap.map(theme => <span className="theme" key={theme.id}>{theme.label}</span>)}</div>
     {brief.bridges.length > 0 && <div className="bridge-list"><small>WHY YOU FIT</small>
       {brief.bridges.slice(0, 3).map((bridge, index) => <p key={index}><Lightbulb size={13} /> <span><strong>{bridge.evidence.title}</strong> → {bridge.question?.short ?? bridge.angle}</span></p>)}</div>}
+    <WorkPairs row={row} skip={brief.bridges.slice(0, 3).map(bridge => bridge.evidence.id)} explain={explain} />
     {works.length > 0 && <div className="works-list"><small>RECENT WORK</small>
       {works.map(work => <p key={work.title}>{work.url ? <SourceLink url={work.url}>{work.title}</SourceLink> : work.title}{work.year ? ` (${work.year})` : ''}</p>)}</div>}
     {row.faculty?.seeking && <p className="seeking"><strong>They look for:</strong> {row.faculty.seeking}</p>}
@@ -215,7 +217,7 @@ function Openings({ rows, live, policies, cycle, openCV, openStudio, select, ref
   </div>;
 }
 
-function Panel({ row, rows, data, state, openCV, openStudio, setStage, setNote, toggleSave, removeCustom, live, policies, refresher }) {
+function Panel({ row, rows, data, state, openCV, openStudio, setStage, setNote, toggleSave, removeCustom, live, policies, refresher, explain }) {
   if (!row) return <aside className="dossier"><Blank title="Select a match" message="Open a faculty member or doctoral program to review the sources and tailor your documents." /></aside>;
   const { faculty, program, school } = row;
   const title = faculty?.name ?? program.name;
@@ -236,7 +238,9 @@ function Panel({ row, rows, data, state, openCV, openStudio, setStage, setNote, 
       </div>
     </div>
     <div className="dossier-body">
-      {faculty && <FitSection row={row} data={data} peers={peers} />}
+      {faculty && <FitSection row={row} data={data} peers={peers} explain={explain} />}
+      {!faculty && <div className="dossier-section"><h3><Lightbulb size={16} /> Your work for this committee</h3>
+        <WorkPairs row={row} explain={explain} /></div>}
       <div className="dossier-section"><h3><ShieldCheck size={16} /> Admissions</h3>
         <div className="badges"><Status value={row.gre} kind="gre" /><DeadlinePill deadline={program.deadline} closed={row.deadlineClosed} /></div>
         <p>{program.greEvidence || 'No applicable GRE policy has been verified for this route.'}</p>
@@ -346,7 +350,7 @@ function Leads({ data, leads, promote, dismiss }) {
   </article>)}</div>;
 }
 
-export function Tracker({ data, rows, leads, state, update, toggleSave, openCV, openStudio, refreshInfo, live, checkSources, policies, refresher }) {
+export function Tracker({ data, rows, leads, state, update, toggleSave, openCV, openBuilder, openStudio, refreshInfo, live, checkSources, policies, refresher }) {
   const [view, setView] = useState('matches');
   const [search, setSearch] = useState('');
   const [scope, setScope] = useState('eligible');
@@ -376,6 +380,7 @@ export function Tracker({ data, rows, leads, state, update, toggleSave, openCV, 
     });
   }, [rows, view, scope, recruiting, family, search, sort]);
   const selected = shown.find(row => row.id === state.selectedId) ?? shown[0];
+  const explainRow = rows.find(row => row.id === state.selectedId) ?? rows.find(row => row.id === state.targetId) ?? rows[0];
   const totalPages = Math.ceil(shown.length / pageSize);
   const activePage = Math.min(page, Math.max(1, totalPages));
   const visibleLeads = leads.filter(lead => !state.dismissedLeads?.includes(lead.id));
@@ -425,6 +430,8 @@ export function Tracker({ data, rows, leads, state, update, toggleSave, openCV, 
     </div><span className="source-indicator"><span className={refreshInfo?.lastRun || live?.generatedAt ? 'live-dot' : 'accent-dot'} />
       {live?.generatedAt ? `Pages read ${formatDate(live.generatedAt)}` : refreshInfo?.lastRun ? `Checked ${formatDate(refreshInfo.lastRun)}` : `Research checked ${formatDate(data.ranking.checkedAt)}`}</span></div>
     {view === 'schools' ? <SchoolList data={data} rows={rows} openSchool={openSchool} />
+      : view === 'explain' ? <ExplainWork rows={rows} row={explainRow} state={state} update={update} openBuilder={openBuilder} profile={data.profile}
+        select={id => update(current => ({ ...current, selectedId: id }))} />
       : view === 'openings' ? <section className="matches-panel leads-panel" aria-label={`Openings for ${state.preferredCycle}`}>
         <Openings rows={rows} live={live} policies={policies} cycle={state.preferredCycle} openCV={openCV} openStudio={openStudio} refresher={refresher}
           select={row => { update(current => ({ ...current, selectedId: row.id })); setView('matches'); setSearch(row.faculty.name); setScope('any'); setRecruiting('any'); setFamily('all'); setPage(1); }} />
@@ -460,6 +467,7 @@ export function Tracker({ data, rows, leads, state, update, toggleSave, openCV, 
               <button type="button" className="btn outline" disabled={activePage === totalPages} onClick={() => setPage(activePage + 1)}>Next</button></div>}
           </section>
           <Panel row={selected} rows={rows} data={data} state={state} openCV={openCV} openStudio={openStudio} toggleSave={() => toggleSave(selected.id)} live={live} policies={policies} refresher={refresher}
+            explain={() => { if (selected) update(current => ({ ...current, selectedId: selected.id })); setView('explain'); window.scrollTo(0, 0); }}
             removeCustom={id => update(current => ({ ...current, customTargets: (current.customTargets ?? []).filter(item => item.id !== id), targetId: current.targetId === id ? '' : current.targetId }))}
             setStage={(id, stage) => update(s => ({ ...s, saved: { ...s.saved, [id]: { ...s.saved[id], stage } } }))}
             setNote={(id, note) => update(s => ({ ...s, saved: { ...s.saved, [id]: { ...s.saved[id], note } } }))} />

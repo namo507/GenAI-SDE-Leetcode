@@ -219,8 +219,14 @@ function draftBlocks(profile, size) {
   for (const section of profile.sections) {
     if (!section.entries.length) continue;
     heading(section.title, section.id);
-    for (const entry of section.entries) {
+    section.entries.forEach((entry, index) => {
       const rows = joinParts(glyphs(clean(entry.title), "F2", uri(entry.href)), glyphs(clean(entry.date), "F3"), config);
+      // A category label sits in the same block as its first entry, so it never ends a page alone.
+      if (entry.groupStart) {
+        const label = paragraph(glyphs(clean(entry.groupStart), "F3"), { size, leading, color: NAVY });
+        if (label.length) label.at(-1).height += 1.5;
+        rows.unshift(...label);
+      }
       if (entry.subtitle) rows.push(...paragraph(glyphs(clean(entry.subtitle), "F3"), config));
       for (const detail of entry.details) rows.push(...paragraph(glyphs(clean(detail), "F1", uri(entry.detailHref)), config));
       for (const bullet of entry.bullets) {
@@ -231,8 +237,8 @@ function draftBlocks(profile, size) {
         bulletRows.at(-1).height += 1;
         rows.push(...bulletRows);
       }
-      add(rows, entry.id, section.id === "skills" ? 2 : 4);
-    }
+      add(rows, entry.id, section.id === "skills" ? 2 : entry.groupStart && index ? 8 : 4);
+    });
   }
   return blocks;
 }

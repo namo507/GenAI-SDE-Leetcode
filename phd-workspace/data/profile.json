@@ -154,7 +154,7 @@
       "category": "tool"
     },
     {
-      "name": "TabPFN",
+      "name": "XGBoost",
       "category": "tool"
     },
     {
@@ -248,7 +248,7 @@
         "source": "SOP master"
       },
       {
-        "text": "Data integration is where inference is won or lost. At the University of Michigan’s Institute for Social Research, aligning broadband, census, and public health records across 129,572 census tracts taught me that alignment choices, missingness models, and stratification decisions can carry more weight than any downstream estimator.",
+        "text": "Data integration is where inference is won or lost. At the University of Michigan’s Institute for Social Research, aligning broadband, census, and public health records across thousands of census tracts taught me that alignment choices, missingness models, and stratification decisions can carry more weight than any downstream estimator.",
         "themeIds": [
           "causal",
           "survey",
@@ -351,7 +351,7 @@
     ],
     "formative": [
       {
-        "text": "The first time I saw what data work means for actual people was at the Indian Red Cross Society in Bangalore, where I worked as a web developer in the summer of 2022. I built a Drupal system for volunteer and donor records and localized the website into Hindi and Kannada, because the people the organization served did not fill out forms in English. That project taught me that inclusion is often an infrastructure decision. Who gets counted depends on what the system was built to accept.",
+        "text": "The first time I saw what data work means for actual people was at the Indian Red Cross Society in Bangalore, where I worked as a web developer in the summer of 2022. With four other students I translated the branch website into Hindi and Kannada, because the people the organization served did not fill out forms in English. That small project taught me that inclusion is often an infrastructure decision. Who gets counted depends on what the system was built to accept.",
         "source": "Personal statement"
       }
     ],
@@ -452,7 +452,7 @@
         "dates": "May – Dec 2025",
         "bullets": [
           {
-            "text": "Built a reproducible pipeline integrating FCC broadband, American Community Survey, and CDC data across 129,572 census tracts in three rural-urban strata.",
+            "text": "Built a reproducible pipeline integrating FCC broadband, American Community Survey, and CDC data by census tract across three rural-urban strata.",
             "themeIds": [
               "data-systems",
               "health",
@@ -534,7 +534,7 @@
         "dates": "May – Jul 2022",
         "bullets": [
           {
-            "text": "Built a Drupal system for volunteer and donor records and localized the website into Hindi and Kannada.",
+            "text": "Translated 13 pages of the branch website into Hindi and the home and contact pages into Kannada with a five-person student team.",
             "themeIds": [
               "social",
               "data-systems"
@@ -548,7 +548,7 @@
         "citation": "Shrivastava, N., & Srivastava, M. K. (2024). Achieving sustainability in supply chain during disruption times: Role of Industry 4.0. In Advances in Data-Driven Computing and Intelligent Systems (ADCIS 2023), Lecture Notes in Networks and Systems (pp. 239–250). Springer. https://doi.org/10.1007/978-981-99-9521-9_19"
       },
       {
-        "citation": "Shrivastava, N. (2026). Benchmarking in-context learning against chained equations: A simulation study on item nonresponse adjustment. Working paper, University of Maryland.",
+        "citation": "Shrivastava, N. (2026). Benchmarking a gradient-boosted surrogate of in-context learning against chained equations: A Monte Carlo study on item nonresponse adjustment. Working paper, University of Maryland.",
         "status": "Working paper"
       }
     ],
@@ -594,7 +594,7 @@
       },
       {
         "title": "Player market value in European football (collaborative project, 2025)",
-        "summary": "Cross-classified multilevel models separating player-, club-, and league-level variation in market values.",
+        "summary": "Cross-classified multilevel models separating player and club variation in market values across 7,023 player-seasons.",
         "themeIds": [
           "causal",
           "social"
@@ -609,7 +609,7 @@
       },
       {
         "title": "Premier League spending and forecasting (course project, 2025)",
-        "summary": "Compared random forest, ARIMA, Prophet, LSTM, and SVR models for long-horizon forecasts over 30 seasons.",
+        "summary": "Linked 30 seasons of club spending to final league position and tested a random forest on later seasons.",
         "themeIds": [
           "causal"
         ]
@@ -631,15 +631,15 @@
         ]
       },
       {
-        "title": "LEXNet: explainable traffic classification (undergraduate research, 2023)",
-        "summary": "Lightweight convolutional network with prototype-based explanations for classifying internet traffic on resource-constrained routers.",
+        "title": "Study of LEXNet for explainable traffic classification (undergraduate, 2023)",
+        "summary": "Studied a lightweight convolutional network with prototype-based explanations for internet traffic classification (Fauvel, Chen and Rossi, KDD 2023).",
         "themeIds": [
           "responsible-ai"
         ]
       },
       {
         "title": "Road distress detection (undergraduate research, 2023)",
-        "summary": "ResNet-based multilabel classifiers for five categories of road-surface distress.",
+        "summary": "ResNet-based multilabel classifiers for types of road-surface distress.",
         "themeIds": [
           "data-systems"
         ]
@@ -675,7 +675,7 @@
         "scikit-learn",
         "Hugging Face Transformers",
         "LLM evaluation against human benchmarks",
-        "TabPFN",
+        "XGBoost",
         "Text as data"
       ],
       "Research data systems": [
@@ -749,14 +749,14 @@
       "id": "usc-metadata-governance",
       "title": "Read-only REDCap metadata and reporting workspace for the ESD Lab",
       "kind": "Project",
-      "summary": "Public repository of read-only REDCap tooling for the Early Social Development Lab: a cross-study metadata dashboard plus reporting and analysis projects.",
+      "summary": "Read-only REDCap tooling for the Early Social Development Lab: a cross-study metadata dashboard plus reporting and analysis projects.",
       "details": "Every REDCap call is a read-only PyCap export. A Streamlit dashboard compares completion and instruments across studies, and the workspace adds visit-volume forecasting with backtests, shared modules with unit tests, and counts-only rendering so participant rows never reach a chart.",
       "themeIds": [
         "data-systems",
         "survey",
         "health"
       ],
-      "sourceUrl": "https://github.com/namo507/esd-redcap-metadata-watcher",
+      "sourceUrl": "https://namo507.github.io/cv/",
       "year": 2026,
       "applicationLine": "I built a read-only REDCap workspace for my lab that compares study instruments and metadata across projects, produces recruitment tables for NIH reporting, and keeps participant-level data out of every dashboard.",
       "phrase": "the metadata governance dashboard I built for the lab"
@@ -790,15 +790,15 @@
       ],
       "sourceUrl": "https://namo507.github.io/cv/",
       "year": 2025,
-      "applicationLine": "As a research assistant at Michigan's Institute for Social Research, I integrated FCC broadband, American Community Survey, and CDC data across 129,572 census tracts and diagnosed missingness and spatial clustering across rural and urban strata.",
+      "applicationLine": "As a research assistant at Michigan's Institute for Social Research, I integrated FCC broadband, American Community Survey, and CDC data by census tract and diagnosed missingness and spatial clustering across rural and urban strata.",
       "phrase": "my geospatial epidemiology work at Michigan's Institute for Social Research"
     },
     {
       "id": "nonresponse-simulation",
-      "title": "Benchmarking In-Context Learning against Chained Equations: A Simulation Study on Item Nonresponse Adjustment",
+      "title": "Benchmarking a Gradient-Boosted Surrogate of In-Context Learning against Chained Equations: A Monte Carlo Study on Item Nonresponse Adjustment",
       "kind": "Working paper",
-      "summary": "Working paper (University of Maryland, 2026) benchmarking chained-equation imputation against TabPFN-based in-context learning for item nonresponse.",
-      "details": "The Monte Carlo design spans 24 MCAR and MAR conditions with up to 30 percent missingness, framed through total survey error, and compares MICE with predictive mean matching, LASSO, and random forests against in-context learning.",
+      "summary": "Sole-authored working paper (University of Maryland, April 2026) comparing chained-equation imputation with a single-shot gradient-boosted surrogate of in-context learning for survey item nonresponse.",
+      "details": "The Monte Carlo design crosses 10, 20 and 30 percent missingness with MCAR and MAR mechanisms, with 100 runs per condition, and compares MICE with predictive mean matching, random forests and LASSO (five imputations combined with Rubin's rules) against a single-shot XGBoost surrogate with bootstrap intervals. Prediction error was similar, but at 30 percent MAR the surrogate's intervals covered the true coefficient 84 percent of the time and its coefficient error was about four times larger.",
       "themeIds": [
         "survey",
         "causal",
@@ -806,8 +806,8 @@
       ],
       "sourceUrl": "https://namo507.github.io/portfolio/portfolio-18-imputation-benchmarking/",
       "year": 2026,
-      "applicationLine": "In a working paper, I ran a Monte Carlo study comparing chained-equation imputation with TabPFN-based in-context learning for item nonresponse, and found that skipping Rubin's combining rules degraded confidence-interval validity.",
-      "phrase": "my working paper on in-context learning for survey item nonresponse"
+      "applicationLine": "In a sole-authored working paper, I ran a Monte Carlo study comparing chained-equation imputation with a single-shot gradient-boosted surrogate of in-context learning, and found similar prediction error but intervals that covered the true value only 84 percent of the time at 30 percent missing at random.",
+      "phrase": "my working paper on machine-learning imputation for survey item nonresponse"
     },
     {
       "id": "aapor-sentiment",
@@ -908,14 +908,14 @@
       "title": "Player market value in elite European football: a multilevel approach (Moneyball_FC)",
       "kind": "Project",
       "summary": "Graduate research project at Maryland (Sep to Dec 2025) modeling player market values with multilevel models.",
-      "details": "The models used lme4 in R to separate player-, club-, and league-level variance across player-season observations.",
+      "details": "The models used lme4 in R to separate player and club variance across 7,023 player-season observations from 2,159 players, 20 percent of whom changed clubs.",
       "themeIds": [
         "causal",
         "social"
       ],
       "sourceUrl": "https://github.com/namo507/Project_Moneyball_FC",
       "year": 2025,
-      "applicationLine": "In a collaborative graduate project, I developed cross-classified multilevel models separating player-, club-, and league-level variation in the market values of elite European football players.",
+      "applicationLine": "In a four-person graduate project, I fit cross-classified multilevel models that separate player and club variation in the market values of elite European football players.",
       "phrase": "our multilevel modeling project on player market values"
     },
     {
@@ -929,7 +929,7 @@
       ],
       "sourceUrl": "https://namo507.github.io/files/namit-shrivastava-cv.pdf",
       "year": 2025,
-      "applicationLine": "In a sports analytics course project, I combined 30 Premier League seasons into one dataset and compared random forest, ARIMA, Prophet, LSTM, and SVR models for long-horizon forecasting.",
+      "applicationLine": "In a sports analytics course project, I combined 30 Premier League seasons into 606 club-season records and tested whether spending predicts final position in later seasons.",
       "phrase": "my long-horizon sports forecasting project"
     },
     {
@@ -994,14 +994,14 @@
       "title": "Web Developer, Indian Red Cross Society (Bangalore)",
       "kind": "Experience",
       "summary": "Web Developer, Indian Red Cross Society, Bangalore, May to Jul 2022.",
-      "details": "The system reduced manual data entry for volunteer and donor records and made the website usable in regional languages.",
+      "details": "Our five-person team translated 13 pages into Hindi and the home and contact pages into Kannada, so the first point of contact worked for people who do not read English.",
       "themeIds": [
         "data-systems",
         "social"
       ],
       "sourceUrl": "https://github.com/namo507/Website-Development-IRCS",
       "year": 2022,
-      "applicationLine": "At the Indian Red Cross Society in Bangalore, I built a Drupal system for volunteer and donor records and localized the website into Hindi and Kannada.",
+      "applicationLine": "At the Indian Red Cross Society in Bangalore, I worked with four other students to translate the branch website into Hindi and Kannada.",
       "phrase": "my web work for the Indian Red Cross Society"
     },
     {
@@ -1021,16 +1021,16 @@
     },
     {
       "id": "bits-lexnet",
-      "title": "LEXNet: Lightweight Explainable CNNs for Internet Traffic Classification",
+      "title": "Study of LEXNet, a lightweight explainable CNN for internet traffic classification (Fauvel, Chen and Rossi, KDD 2023)",
       "kind": "Research",
-      "summary": "Undergraduate research project at BITS Pilani (2023) on lightweight, explainable neural networks for internet traffic classification.",
-      "details": "The network pairs a compact convolutional backbone with prototype-based explanations so operators can see why a flow was classified.",
+      "summary": "Undergraduate study (2023) at BITS Pilani of LEXNet, a lightweight explainable network for internet traffic classification published by Fauvel, Chen and Rossi at KDD 2023.",
+      "details": "The paper pairs a compact convolutional backbone with prototype-based explanations so operators can see why a flow was classified.",
       "themeIds": [
         "responsible-ai"
       ],
       "sourceUrl": "https://namo507.github.io/files/namit-shrivastava-cv.pdf",
       "year": 2023,
-      "applicationLine": "As an undergraduate, I worked on LEXNet, a lightweight convolutional network with prototype-based explanations for classifying internet traffic on resource-constrained routers.",
+      "applicationLine": "As an undergraduate, I studied LEXNet, a lightweight convolutional network with prototype-based explanations for classifying internet traffic, published by Fauvel, Chen and Rossi at KDD 2023.",
       "phrase": "my undergraduate work on explainable traffic classification"
     },
     {
@@ -1044,7 +1044,7 @@
       ],
       "sourceUrl": "https://namo507.github.io/files/namit-shrivastava-cv.pdf",
       "year": 2023,
-      "applicationLine": "In undergraduate research on machine learning for structural health monitoring, I trained ResNet-based multilabel classifiers to detect five categories of road-surface distress.",
+      "applicationLine": "In undergraduate research on machine learning for structural health monitoring, I trained ResNet-based multilabel classifiers to recognize types of road-surface distress.",
       "phrase": "my undergraduate work on road distress detection"
     },
     {

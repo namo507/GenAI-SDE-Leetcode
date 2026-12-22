@@ -74,6 +74,20 @@ Select a professor or program in the [PI & Program Tracker](http://127.0.0.1:417
 - **Review** shows terms actually present, missing terms, measurements, relevant faculty work, possible omissions and facts to verify. Check the current portal and authorship requirements. In particular, confirm the AAPOR title and the May 2026 start date before submitting.
 - **Download** offers PDF, Word, LaTeX and plain text. The preview and direct PDF share Folio's text measurements, line breaks and link positions. A PDF that exceeds the selected page target requires editing or a longer permitted target. Word and LaTeX may paginate differently.
 
+### CV Builder
+
+Open **CV Builder** in the sidebar ([#cv](http://127.0.0.1:4178/#cv)) to work on one master CV or on a CV for any professor or committee (`#cv?for=<target id>`). It uses the same editor, exports and page measurements as **Tailor CV**, with a **Build** tab first:
+
+- **Sections** list every entry from `data/work.json`, newest first within each dated section. Projects sit under category headings (survey design, language models and text, statistical modeling, machine learning, environment, research software). Tick an entry to keep it, untick to leave it out, and choose which bullets print. The bullets suggested for the current target are marked; bullets marked **Check first** are never chosen automatically. Older or smaller work is folded away under **Show older or smaller items** and comes with advice on whether to include it.
+- **Instant recommendation** compares the CV you are editing with the automatic CV for a professor or committee: what to lead with (with the paper it pairs with), what it would add, leave out, or swap to a different bullet, and what else matches but stays off by default. On the master CV, **Create tailored CV** saves a separate copy for that target from your master choices. On a target's CV, **Apply recommendation** changes only which entries and bullets appear, and **Undo** restores them. Your own edits and added entries always stay.
+- **Review** runs guideline checks on the exact file you will download: page fit, newest-first order, missing dates, personal data, first person, weak or repeated bullet openings, tense, two-line bullets, team credit, the AAPOR author order and title, figures that conflict with your source documents, and program-specific rules.
+
+`data/work.json` is the single dated record behind the builder, the matcher (`src/match.mjs`, using the topics in `src/concepts.mjs`) and the tracker's **Explain my work** view. Each item has its dates, category, credit, a plain-words summary, the story, what was learned, its limit, a likely interview question with a good answer, and its CV bullets. Change a fact there and every surface follows. The optional `private/claim-audit.json` adds detail to the disputed-figure checks in the local preview; it stays out of Git.
+
+### Explain my work
+
+In the tracker, **Explain my work** lists every role, paper and project, newest first, for the selected professor or committee. Each card gives the work in one plain sentence, how it relates to that target, the paper it pairs with, and, under **How to explain it**, the story, the limit to admit and the question you are likely to be asked. Reviewed links name the paper; papers found by word overlap are marked **Read it before you mention it**. **Copy notes** copies talking points for your own outline, and **Add to CV** pins the work on that target's CV. The fit panel now also shows the three strongest pairings of your work with each professor's work.
+
 ### How to choose a length
 
 Start with **two pages**. The [Stanford CS student guide](https://www.cs.stanford.edu/sites/g/files/sbiybj28076/files/media/file/general-advice-for-cs-phd-applicants.pdf#page=2) describes one to two pages as typical and recommends placing research, education and publications early. [UChicago](https://ccrf.uchicago.edu/node/2424) and [Pitt](https://careercentral.pitt.edu/resources/writing-an-effective-cv-for-your-graduate-school-application-and-how-this-differs-from-a-resume/) support longer CVs when the record merits space. Auto allows three pages for some comprehensive histories. A short introduction or an explicit one-page request can use one page.
@@ -86,7 +100,7 @@ The December 21, 2026 review in `data/cv-guidance.json` covers all 134 program I
 
 The optional `private/cv-reference.json` supplies the original email and 58 reference bullets for the local preview only. It stays out of Git and the deployment bundle. To restore this local file from the identical seven-page reference, run `python3 phd-workspace/scripts/restore-cv-reference.py` with PyMuPDF installed. The script checks the PDF fingerprint before assigning text to entries. The editor also works without the private file. Authorship-sensitive programs use available reference bullets and factual labels. Write missing descriptions yourself.
 
-Run `node --test phd-workspace/scripts/verify*.mjs` from the repository root to check program coverage, source attribution, page limits, draft isolation, the document exports and existing tracker behavior.
+Run `node --test phd-workspace/scripts/verify*.mjs` from the repository root to check program coverage, source attribution, page limits, draft isolation, the document exports, the work record and its chronology, builder choices, guideline checks, recommendations, matching, and existing tracker behavior.
 
 ## Application Studio
 

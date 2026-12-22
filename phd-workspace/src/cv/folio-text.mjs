@@ -25,8 +25,11 @@ const metricAlternatives = [
 ];
 const metricPattern = new RegExp(metricAlternatives.join('|'), 'giu');
 
+// Version names such as "Industry 4.0" or "Web 2.0" are names, not measurements.
+const versionName = /\b(?:Industry|Web|HTML|Python)\s$/i;
 export function metricTokens(text) {
-  return Array.from(String(text || '').matchAll(metricPattern), match => match[0]);
+  const value = String(text || '');
+  return Array.from(value.matchAll(metricPattern)).filter(match => !versionName.test(value.slice(Math.max(0, match.index - 9), match.index))).map(match => match[0]);
 }
 function markTerms(text, terms) {
   const found = new Uint8Array(text.length);

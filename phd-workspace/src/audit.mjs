@@ -241,7 +241,7 @@ export function keywordStuffing(text, anchors) {
 
 // ---------- interchangeability: would this text work for fifty other professors? ----------
 
-const GENERIC_FIT = /\byour (?:fascinating|inspiring|groundbreaking|impressive|excellent) (?:work|research)\b|\b(?:aligns?|matches|fits) (?:closely |perfectly |well |nicely )?with my (?:research )?(?:interests|goals|background)\b|\bI am (?:very |deeply |particularly )?interested in your (?:work|research|lab)\b|\bI would love to (?:join|work (?:with|in))\b|\bmy research interests (?:align|match|overlap)\b|\byour (?:work|research) (?:on|in) (?:this|the) (?:area|field)\b/gi;
+const GENERIC_FIT = /\byour (?:fascinating|inspiring|groundbreaking|impressive|excellent) (?:work|research)\b|\b(?:aligns?|matches|fits) (?:closely |perfectly |well |nicely )?with my (?:research )?(?:interests|goals|background)\b|\bI am (?:very |deeply |particularly )?interested in your (?:work|research|lab)\b|\bI would love to (?:join|work (?:with|in))\b|\bmy research interests (?:align|match|overlap)\b|\byour (?:work|research) (?:on|in) (?:this|the) (?:area|field)\b|\bconnects? (?:directly|closely|perfectly|well) (?:to|with)\b/gi;
 
 /**
  * Interchangeability (0-100, aim for under 20): how well the text would fit other professors as well as this one.
@@ -272,7 +272,7 @@ export function interchangeability({ text, target, others, anchors }) {
 
 // ---------- facts: claim → source → date ----------
 
-const DISPUTED = /200\+ experts|1\.1\s?M\b|91\.6|\+0\.57|HIPAA[- ]compliant/i;
+const DISPUTED = /200\+ experts|1\.1\s?M\b|91\.6|\+0\.57|HIPAA[- ]compliant|TabPFN|129,572|72\.3\s?%/i;
 const RECRUIT_CLAIM = /\b(?:you(?:['’]re| are)|your (?:lab|group) is|(?:she|he|they) (?:is|are))\s+(?:currently\s+)?(?:recruiting|looking for|taking|accepting|hiring)\b/i;
 const PI_FACT = /\byou (?:published|wrote|showed|found|proposed|developed|argued|introduced|built|demonstrated|reported)\b|\byour (?:\d{4} )?(?:paper|article|study|work|book|chapter|talk|keynote)\b|“[^”]{8,}”|"[^"]{8,}"|\b(?:19|20)\d{2}\b/i;
 
