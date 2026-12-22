@@ -2,7 +2,7 @@
  * Validates every content contract and prints content counts.
  * Run with: npm run validate
  */
-import { CurriculumSchema, GlossaryTermSchema, SCHEMA_VERSION } from "@/lib/curriculum";
+import { CurriculumSchema, GlossaryTermSchema, SCHEMA_VERSION, categoryOf } from "@/lib/curriculum";
 import { SUPPORTED_R_EXPECTATIONS } from "@/lib/runtime/harness";
 import { rawTopics, rawWeeks } from "@/content/raw";
 import { glossary } from "@/content/glossary";
@@ -12,6 +12,9 @@ import { mockLoops } from "@/content/interviews";
 import { MockLoopSchema, PracticeSetSchema, ProjectSchema } from "@/lib/content-types";
 import { ROLE_PATCHES } from "@/content/roles";
 import { walkthroughs } from "@/content/walkthroughs";
+import { films } from "@/content/watch";
+import { composeLesson, filmTopic } from "@/lib/watch/compose";
+import { lessonProblems } from "@/lib/watch/inspect";
 
 const problems: string[] = [];
 
@@ -78,6 +81,34 @@ for (const set of practiceSets) for (const item of set.items) for (const id of i
 for (const p of projects) for (const id of p.topicIds) if (!topicIds.has(id)) problems.push(`project ${p.id}: unknown topic ${id}`);
 for (const loop of mockLoops) for (const round of loop.rounds) for (const id of round.topicIds) if (!topicIds.has(id)) problems.push(`mock ${loop.id}: unknown topic ${id}`);
 
+// Animated lessons: exactly one film per topic, and every composed frame fits the stage.
+const filmCounts = new Map<string, number>();
+for (const f of films) filmCounts.set(f.slug, (filmCounts.get(f.slug) ?? 0) + 1);
+const topicSlugs = new Set(rawTopics.map((t) => t.slug));
+for (const [slug, n] of filmCounts) {
+  if (n > 1) problems.push(`animated lessons: ${slug} has ${n} films`);
+  if (!topicSlugs.has(slug)) problems.push(`animated lessons: film for unknown topic ${slug}`);
+}
+let lessonMs = 0;
+let lessonChapters = 0;
+let lessonBeats = 0;
+for (const t of parsed.success ? parsed.data.topics : []) {
+  const film = films.find((f) => f.slug === t.slug);
+  if (!film) {
+    problems.push(`animated lessons: no film for ${t.slug}`);
+    continue;
+  }
+  const lesson = composeLesson(filmTopic(t, categoryOf(t.domain).label), film);
+  for (const p of lessonProblems(lesson)) problems.push(`animated lesson ${t.slug}: ${p}`);
+  if (film.check.options.length !== 3 || film.check.answer < 0 || film.check.answer >= film.check.options.length) problems.push(`animated lesson ${t.slug}: the checkpoint needs three options and an answer among them`);
+  const body = JSON.stringify(lesson);
+  if (body.includes("—")) problems.push(`animated lesson ${t.slug}: em dash in the slides or narration`);
+  if (/lorem ipsum/i.test(body) || /\b(TODO|TBD)\b/.test(body)) problems.push(`animated lesson ${t.slug}: placeholder text`);
+  lessonMs += lesson.ms;
+  lessonChapters += lesson.scenes.length;
+  lessonBeats += lesson.beats.length;
+}
+
 const weeks = rawWeeks.length;
 const days = rawWeeks.reduce((n, w) => n + w.days.length, 0);
 const withCode = rawTopics.filter((t) => t.implementation).length;
@@ -87,7 +118,8 @@ const walkthroughCount = rawTopics.filter((t) => t.implementation?.walkthrough).
 const codeProblems = practiceSets.reduce((n, s) => n + s.items.filter((i) => i.kind === "code").length, 0);
 console.log(
   `weeks=${weeks} days=${days} topics=${rawTopics.length} paired_examples=${withCode} flow_steps=${flowSteps} ` +
-    `walkthroughs=${walkthroughCount} practice_items=${practiceItems} coding_problems=${codeProblems} glossary_terms=${glossary.length} projects=${projects.length} mock_loops=${mockLoops.length}`,
+    `walkthroughs=${walkthroughCount} practice_items=${practiceItems} coding_problems=${codeProblems} glossary_terms=${glossary.length} projects=${projects.length} mock_loops=${mockLoops.length} ` +
+    `animated_lessons=${films.length} lesson_chapters=${lessonChapters} lesson_beats=${lessonBeats} lesson_hours=${(lessonMs / 3_600_000).toFixed(1)}`,
 );
 
 if (problems.length) {
