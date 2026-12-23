@@ -6,7 +6,7 @@ import { formatDate } from './ui.jsx';
 const modes = {
   quick: { label: 'Quick', hint: 'Confirmed openings and 12 admissions pages. About a minute.' },
   standard: { label: 'Standard', hint: 'Every PI page with one linked “join us” page, directories and papers. Several minutes.' },
-  deep: { label: 'Deep', hint: 'Every PI page, up to three linked pages each, all admissions and AI-policy pages, directories, new leads and recent papers with abstracts. Ten minutes or more.' },
+  deep: { label: 'Deep', hint: 'Every PI page, up to three linked pages each, all admissions and AI-policy pages, directories, new leads and recent papers with abstracts. About five to ten minutes.' },
 };
 
 /** The local refresh job: start, follow progress, cancel, and reload live data when it ends. */

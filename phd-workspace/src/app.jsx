@@ -48,6 +48,11 @@ function normalizePrivate(value) {
 
 function Monitoring({ refresh, monitor, connection, live, refresher, sourceCheck }) {
   const checks = Object.values(monitor?.checks ?? {});
+  const findings = Object.values(live?.observations ?? {});
+  const toReview = findings.filter(item => item.status === 'review');
+  // One admissions page often answers for both the GRE rule and the deadline: it is listed once.
+  const unread = findings.filter(item => item.status === 'unreachable' || item.attempt)
+    .filter((item, index, all) => all.findIndex(other => other.label === item.label && other.url === item.url) === index);
   const count = checks.filter(item => item.status === 'review').length;
   const candidates = monitor?.discoveries ?? [];
   return <>
@@ -86,9 +91,15 @@ function Monitoring({ refresh, monitor, connection, live, refresher, sourceCheck
           <article key={`${item.kind}-${item.id}`}><strong>{item.kind}: {item.name}</strong><p className="snippet">“{item.text}”</p>
             <a className="source-link" href={item.url} rel="noreferrer" target="_blank">Open source <ArrowRight size={13} /></a></article>)}</div>
       </Section>}
-      {live?.observations && Object.values(live.observations).some(item => item.status !== 'ok') && <Section title="Scraper findings to review">
-        <div className="alert-list">{Object.values(live.observations).filter(item => item.status === 'review').slice(0, 30).map(item =>
+      {toReview.length > 0 && <Section title="Scraper findings to review">
+        <div className="alert-list">{toReview.slice(0, 30).map(item =>
           <article key={item.key}><strong>{item.label}</strong><p>{item.message}</p>{item.snippet && <p className="snippet">“{item.snippet}”</p>}
+            <a className="source-link" href={item.url} rel="noreferrer" target="_blank">Open source <ArrowRight size={13} /></a></article>)}</div>
+      </Section>}
+      {unread.length > 0 && <Section title="Pages the latest refresh could not read">
+        <p className="muted">Open these yourself. What was read on them before stays in the tracker.</p>
+        <div className="alert-list">{unread.slice(0, 60).map(item =>
+          <article key={item.key}><strong>{item.label}</strong><p>{item.attempt ?? item.message}</p>
             <a className="source-link" href={item.url} rel="noreferrer" target="_blank">Open source <ArrowRight size={13} /></a></article>)}</div>
       </Section>}
       <Section title="Review queue">

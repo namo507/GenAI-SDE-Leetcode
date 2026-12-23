@@ -6,7 +6,7 @@ import faculty from '../../phd-workspace/data/faculty.json';
 import programs from '../../phd-workspace/data/programs.json';
 import ranking from '../../phd-workspace/data/ranking.json';
 import { createLocalApi } from '../../phd-workspace/scripts/local-api.mjs';
-import { agent, parseRobots, robotsAllow, runScrape } from '../../phd-workspace/scripts/scraper.mjs';
+import { agent, linesOf, organizationOf, parseRobots, robotsAllow, runScrape } from '../../phd-workspace/scripts/scraper.mjs';
 import { catalogSources, monitorStatus, runSweep } from '../../phd-workspace/src/watch.mjs';
 import worker from '../../phd-workspace/src/worker.mjs';
 import { connect, mac, readJson } from './bridge.mjs';
@@ -84,21 +84,23 @@ function siteOf(host, stop) {
   return sites.get(host);
 }
 
-/** Reads a page the way a refresh does: robots.txt decides, and a site gets one request at a time with a pause after it. */
+const inLine = linesOf(pause);
+/** Reads a page the way a refresh does: robots.txt decides, and a university gets one request at a time with a pause after it. */
 async function visit(address, options, stop) {
   const { host, pathname, search } = new URL(address);
   const site = siteOf(host, stop);
   const rules = await site.rules;
   stop.throwIfAborted();
   if (!robotsAllow(rules, pathname + search)) throw new Error('Source asks automated readers to skip this page. Open it yourself.');
-  // A redirect within the site is part of the same visit, so it does not wait.
-  const turn = site.forward === address ? Promise.resolve() : site.free;
   let asked = false;
-  const answer = turn.then(() => {
+  const ask = () => {
     asked = !stop.aborted;
     return download(address, options, { timeout: 9_000, stop, urgent: true }); // Before the robots.txt of other sites.
-  });
-  site.free = Promise.allSettled([site.free, answer]).then(() => asked && pause(Math.max(1000, rules.delayMs)));
+  };
+  // A redirect within the site is part of the same visit, so it does not wait.
+  const answer = site.forward === address ? ask() : site.free.then(() => inLine(organizationOf(host), ask, () => (asked ? 1000 : 0)));
+  // A site that asks for a longer pause holds up only its own pages, not the university's other sites.
+  site.free = Promise.allSettled([site.free, answer]).then(() => asked && pause(rules.delayMs));
   const stopped = new Promise((_, reject) => { stop.addEventListener('abort', () => reject(stop.reason), { once: true }); });
   const response = await Promise.race([answer, stopped]);
   site.forward = response.status >= 300 && response.status < 400 ? new URL(response.headers.get('location') ?? '', address).href : '';
@@ -122,7 +124,7 @@ function sweep(options) {
 
 /**
  * The website's server checks a few sources each hour. Asked for, all of them are checked in one go. All pages wait at
- * the same time, each for its own site, so a site that asks for long pauses holds up only its own pages.
+ * the same time, each for its own university, so one that is slow holds up only its own pages.
  */
 function checkAll(current) {
   let savedAt = Date.now();

@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowDownUp, ArrowRight, BadgeCheck, Bookmark, Bot, Building2, CalendarDays, Check, ChevronDown, ChevronRight, ClipboardList,
-  FileText, GraduationCap, Hourglass, Lightbulb, ListFilter, Mail, Microscope, PencilLine, Plus, Quote, Radar, RefreshCw, Search, ShieldCheck, Sparkles,
+  FileText, GraduationCap, Hourglass, Lightbulb, ListFilter, Mail, Microscope, PencilLine, Plus, Radar, RefreshCw, Search, ShieldCheck, Sparkles,
   Telescope, Trash2, UserPlus, X,
 } from 'lucide-react';
-import { expectationsFor } from './coach.mjs';
+import { expectationsFor, policyFor } from './coach.mjs';
+import { aiTextWarning, contactLabel, contactQuote } from './expectations.mjs';
 import { computeFit } from './fit.mjs';
 import { families, familyFor } from './lexicon.mjs';
 import { buildBrief, daysLeft, eligibleGRE, migrateStage, peersFor, shorten, stages, topicPhrase } from './model.mjs';
@@ -12,14 +13,14 @@ import { desktop, refreshHelp } from './platform.mjs';
 import { RefreshControl } from './refresh.jsx';
 import { ExplainWork, WorkPairs } from './explain.jsx';
 import {
-  Blank, CheckNote, DeadlinePill, FitBadge, FitBreakdown, formatDate, Section, SourceLink, Status,
+  Blank, CheckNote, DeadlinePill, FitBadge, FitBreakdown, formatDate, PolicyBlock, Quoted, RecruitingStatus, Section, SourceLink, Status,
 } from './ui.jsx';
 
 const viewLabels = { matches: 'Faculty & programs', explain: 'Explain my work', openings: 'Openings', saved: 'Shortlist', leads: 'New leads', schools: 'Top 50 universities' };
-const contactLabels = { welcome: 'Email welcome', conditional: 'Email if specific', discouraged: 'Asks not to email', unknown: 'Email policy not stated' };
-const contactTone = { welcome: 'green', conditional: 'amber', discouraged: 'red', unknown: 'neutral' };
+const contactTone = { welcome: 'green', conditional: 'amber', discouraged: 'red', limited: 'amber', unknown: 'neutral' };
 const aiLabels = { strict: 'Strict on AI-written text', conditional: 'AI only for language help', permissive: 'AI use stated as fine', unknown: 'No AI stance stated' };
 const aiTone = { strict: 'red', conditional: 'amber', permissive: 'green', unknown: 'neutral' };
+const pageLabels = { read: 'Read', notNamed: 'Not named there', thin: 'Opens only in a browser', unreachable: 'Unreachable' };
 const scopes = { eligible: 'GRE eligible', any: 'All GRE statuses', 'needs-review': 'GRE needs review' };
 const sorts = [['fit', 'Best fit'], ['recruiting', 'Recruiting & fit'], ['deadline', 'Deadline'], ['rank', 'University rank']];
 const slug = text => text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
@@ -102,8 +103,8 @@ function Card({ row, active, select, toggleSave }) {
       </button>
     </div>
     <p className="result-summary">{shorten(row.faculty?.research ?? `Explore the ${row.program.field} doctoral route and review its application requirements.`, 169)}</p>
-    <div className="badges"><Status value={row.gre} kind="gre" />{row.faculty && <Status value={row.recruiting} kind="recruiting" />}
-      <DeadlinePill deadline={row.program.deadline} closed={row.deadlineClosed} />
+    <div className="badges"><Status value={row.gre} kind="gre" />{row.faculty && <RecruitingStatus row={row} />}
+      <DeadlinePill deadline={row.program.deadline} closed={row.deadlineClosed} paused={row.paused} late={row.late} />
       <span className="status neutral family-tag">{row.family}</span>
       {row.custom && <span className="status amber"><span className="status-dot" />Your target</span>}</div>
   </article>;
@@ -127,15 +128,10 @@ function FitSection({ row, data, peers, explain }) {
 }
 
 function ScanNote({ scan }) {
-  if (!scan || !['review', 'unreachable'].includes(scan.status)) return null;
-  return <div className="scan-note"><strong><Radar size={13} /> {desktop ? 'Latest refresh' : 'Daily scraper'}, {formatDate(scan.checkedAt)}</strong>
+  if (!scan || (!['review', 'unreachable'].includes(scan.status) && !scan.attempt)) return null;
+  return <div className="scan-note"><strong><Radar size={13} /> Latest refresh, {formatDate(scan.attempt ? scan.lastAttemptAt : scan.checkedAt)}</strong>
+    {scan.attempt && <p>{scan.attempt} What was read there on {formatDate(scan.checkedAt)} still stands:</p>}
     <p>{scan.message}</p>{scan.snippet && <p>“{scan.snippet}”</p>}<SourceLink url={scan.url}>Open the checked page</SourceLink></div>;
-}
-
-function Quoted({ text, url, date }) {
-  if (!text) return null;
-  return <blockquote className="quote"><Quote size={13} aria-hidden="true" /><span>{text}</span>
-    {(url || date) && <footer>{url && <SourceLink url={url}>Source</SourceLink>}{date && <small>Read {formatDate(date)}</small>}</footer>}</blockquote>;
 }
 
 /** What a refresh found on the PI's own pages, quoted with its source and the time it was read. */
@@ -151,21 +147,23 @@ function LiveEvidence({ row, live, policies, cycle, refresher }) {
     {!expectations.hasRecord ? <p className="muted">{expectations.lastAttempt === 'unreachable' ? `Their pages could not be read on ${formatDate(expectations.lastAttemptAt)}. Open them directly.` : 'Not read yet. Run a refresh to read their profile, lab and “join us” pages.'}</p> : <>
       <p className="muted">Read {formatDate(expectations.verifiedAt)} from {expectations.sources.filter(page => page.status === 'read').length} page{expectations.sources.filter(page => page.status === 'read').length === 1 ? '' : 's'}{expectations.lastAttempt === 'unreachable' ? `; the latest attempt (${formatDate(expectations.lastAttemptAt)}) could not reach them, so these are the last verified findings` : ''}.</p>
       <div className="badges">
-        <span className={`status ${recruiting.state === 'current' ? 'green' : ['closed', 'closedUndated'].includes(recruiting.state) ? 'red' : recruiting.state === 'none' ? 'neutral' : 'amber'}`}><span className="status-dot" />{recruiting.label}{recruiting.inferred ? ' (cycle inferred)' : ''}</span>
-        <span className={`status ${contactTone[contact.policy]}`}><Mail size={11} />{contactLabels[contact.policy]}</span>
+        <span className={`status ${recruiting.state === 'current' && !recruiting.limited ? 'green' : ['closed', 'closedUndated', 'moved'].includes(recruiting.state) ? 'red' : recruiting.state === 'none' ? 'neutral' : 'amber'}`}><span className="status-dot" />{recruiting.label}{recruiting.inferred ? ' (cycle inferred)' : ''}</span>
+        <span className={`status ${contactTone[contact.policy]}`}><Mail size={11} />{contactLabel(contact)}</span>
         <span className={`status ${aiTone[ai.level]}`}><Bot size={11} />{aiLabels[ai.level]}</span>
       </div>
       {recruiting.statement && <Quoted text={recruiting.statement.text} url={recruiting.statement.url} date={recruiting.checkedAt} />}
       {recruiting.statement?.listed && <p className="field-hint">Listed as: {recruiting.statement.listed}</p>}
       {recruiting.inferred && <p className="field-hint">The page names the “{recruiting.statement.cycleText}”, not a term. It is read as {cycle}; confirm on the page.</p>}
       {(recruiting.deadline || recruiting.posted || recruiting.statement?.count) && <p className="field-hint">{[recruiting.statement?.count && `${recruiting.statement.count} position${recruiting.statement.count === '1' ? '' : 's'}`, recruiting.deadline && `deadline ${recruiting.deadline}`, recruiting.posted && `posted ${recruiting.posted}`].filter(Boolean).join(' · ')}</p>}
-      {(contact.discouraged[0] || contact.welcome[0] || contact.conditional[0]) && <Quoted text={(contact.discouraged[0] ?? contact.conditional[0] ?? contact.welcome[0]).text} url={(contact.discouraged[0] ?? contact.conditional[0] ?? contact.welcome[0]).url} />}
+      {contactQuote(contact) && <Quoted text={contactQuote(contact).text} url={contactQuote(contact).url} />}
+      {contact.policy === 'welcome' && contact.noReply?.[0] && <Quoted text={contact.noReply[0].text} url={contact.noReply[0].url} />}
       {ai.snippets?.[0] && <Quoted text={ai.snippets[0].text} url={ai.snippets[0].url} />}
+      {ai.directives > 0 && <p className="field-hint">{aiTextWarning}</p>}
       {expectations.rules.length > 0 && <div className="rule-list"><small>THEIR INSTRUCTIONS</small>{expectations.rules.slice(0, 5).map(rule =>
         <p key={`${rule.id}-${rule.text}`}><strong>{rule.label}.</strong> {shorten(rule.text, 180)}</p>)}</div>}
       {!expectations.usesGeneral.steps && <div className="rule-list"><small>STEPS THEY LIST</small><ol>{expectations.steps.map(step => <li key={step.text}>{step.text}</li>)}</ol></div>}
       <details className="expand"><summary>Pages read <ChevronDown size={14} /></summary>
-        <ul className="page-list">{expectations.sources.map(page => <li key={page.url}><span className={`status ${page.status === 'read' ? 'green' : page.status === 'notNamed' ? 'amber' : 'red'}`}><span className="status-dot" />{page.status === 'read' ? 'Read' : page.status === 'notNamed' ? 'Not named there' : 'Unreachable'}</span> <SourceLink url={page.url}>{page.kind}</SourceLink>{page.message ? <small> {page.message}</small> : null}</li>)}</ul>
+        <ul className="page-list">{expectations.sources.map(page => <li key={page.url}><span className={`status ${page.status === 'read' ? 'green' : page.status === 'unreachable' ? 'red' : 'amber'}`}><span className="status-dot" />{pageLabels[page.status] ?? pageLabels.unreachable}</span> <SourceLink url={page.url}>{page.kind}</SourceLink>{page.message ? <small> {page.message}</small> : null}</li>)}</ul>
       </details>
     </>}
     {refresher?.available && <button type="button" className="btn outline" disabled={!canRefresh} onClick={refreshOne}><RefreshCw size={15} /> {refresher.running ? 'Refresh running…' : `Re-read ${row.faculty.name.split(' ')[0]}’s pages`}</button>}
@@ -192,13 +190,14 @@ function Openings({ rows, live, policies, cycle, openCV, openStudio, select, ref
       {statement && <Quoted text={statement.text} url={statement.url} date={row.live?.checkedAt} />}
       {statement?.listed && <p className="field-hint">Listed as: {statement.listed}</p>}
       <div className="badges">
+        {row.opening.limited && <span className="status amber"><span className="status-dot" />Possible, not certain</span>}
         {row.opening.inferred && <span className="status amber"><span className="status-dot" />Cycle inferred from “{statement.cycleText}”</span>}
         {statement?.count && <span className="status neutral">{statement.count} position{statement.count === '1' ? '' : 's'}</span>}
         {statement?.funded && <span className="status green"><span className="status-dot" />Funding mentioned</span>}
         {row.live?.recruiting?.deadline && <span className="status neutral"><CalendarDays size={11} />PI deadline {row.live.recruiting.deadline}</span>}
-        <DeadlinePill deadline={row.program.deadline} closed={row.deadlineClosed} />
+        <DeadlinePill deadline={row.program.deadline} closed={row.deadlineClosed} paused={row.paused} late={row.late} />
         <Status value={row.gre} kind="gre" />
-        <span className={`status ${contactTone[expectations.contact.policy]}`}><Mail size={11} />{contactLabels[expectations.contact.policy]}</span>
+        <span className={`status ${contactTone[expectations.contact.policy]}`}><Mail size={11} />{contactLabel(expectations.contact)}</span>
         {expectations.ai.level !== 'unknown' && <span className={`status ${aiTone[expectations.ai.level]}`}><Bot size={11} />{aiLabels[expectations.ai.level]}</span>}
       </div>
       <div className="heading-actions lead-actions">
@@ -243,25 +242,30 @@ function Panel({ row, rows, data, state, openCV, openStudio, setStage, setNote, 
       {!faculty && <div className="dossier-section"><h3><Lightbulb size={16} /> Your work for this committee</h3>
         <WorkPairs row={row} explain={explain} /></div>}
       <div className="dossier-section"><h3><ShieldCheck size={16} /> Admissions</h3>
-        <div className="badges"><Status value={row.gre} kind="gre" /><DeadlinePill deadline={program.deadline} closed={row.deadlineClosed} /></div>
+        <div className="badges"><Status value={row.gre} kind="gre" /><DeadlinePill deadline={program.deadline} closed={row.deadlineClosed} paused={row.paused} late={row.late} /></div>
         <p>{program.greEvidence || 'No applicable GRE policy has been verified for this route.'}</p>
         <SourceLink url={program.greEvidenceUrl || program.url}>Official admissions source</SourceLink>
         <CheckNote check={row.greCheck} date={program.checkedAt} />
-        {!faculty && <ScanNote scan={row.scan} />}
+        <ScanNote scan={row.greScan} />
+        <ScanNote scan={row.deadlineScan} />
         <div className="detail-grid"><div><CalendarDays size={15} /><div><small>Cycle</small><strong>{program.cycle || 'Confirm with program'}</strong></div></div>
           <div><CalendarDays size={15} /><div><small>Deadline</small><strong>{program.deadline ? formatDate(program.deadline) : 'Confirm with program'}</strong></div></div></div>
+        {(program.deadlineNotes || program.lateNotes) && <p>{[program.deadlineNotes, program.lateNotes].filter(Boolean).join(' ')}</p>}
+        {program.deadlineUrl && <SourceLink url={program.deadlineUrl}>Deadline source</SourceLink>}
       </div>
       {program.applicationNotes && <div className="dossier-section"><h3><ClipboardList size={16} /> Application materials</h3>
         <p>{program.applicationNotes}</p><SourceLink url={program.applicationNotesUrl || program.url}>Program instructions</SourceLink>
       </div>}
+      <div className="dossier-section"><h3><Bot size={16} /> AI in your application</h3>
+        <PolicyBlock policy={policyFor(program, live ?? {}, policies)} /></div>
       {faculty && <div className="dossier-section"><h3><Radar size={16} /> Recruiting</h3>
-        <div className="badges"><Status value={row.recruiting} kind="recruiting" /></div>
+        <div className="badges"><RecruitingStatus row={row} /></div>
         <p>{faculty.recruitingEvidence || 'No cycle-specific opening was found on the reviewed public pages.'}</p>
         <SourceLink url={faculty.recruitingUrl || faculty.url}>Faculty recruiting source</SourceLink>
         <SourceLink url={faculty.url}>Faculty profile</SourceLink>
         {faculty.labUrl && faculty.labUrl !== faculty.url && <SourceLink url={faculty.labUrl}>Lab page</SourceLink>}
         <CheckNote check={row.recruitingCheck} date={faculty.checkedAt} />
-        <ScanNote scan={row.scan} />
+        <ScanNote scan={row.recruitingScan} />
         {row.recruitingSource === 'live' && <p className="field-hint">Status set by the latest refresh of their own pages.</p>}
       </div>}
       {faculty && <LiveEvidence row={row} live={live} policies={policies} cycle={state.preferredCycle} refresher={refresher} />}
@@ -334,7 +338,7 @@ function Leads({ data, leads, promote, dismiss }) {
   return <div className="results">{scored.map(lead => <article className="result-card" key={lead.id}>
     <div className="result-head"><span className="result-mark"><Telescope size={19} strokeWidth={1.8} /></span>
       <div className="result-title"><strong className="lead-name">{lead.name}</strong>
-        <p>{lead.school?.name ?? 'Unknown university'}{lead.program ? <> <span>·</span> {lead.program.department}</> : null}</p></div>
+        <p>{lead.title ? <>{lead.title} <span>·</span> </> : null}{lead.school?.name ?? 'Unknown university'}{lead.program ? <> <span>·</span> {lead.program.department}</> : null}</p></div>
       {lead.fit && <FitBadge fit={lead.fit} />}</div>
     <p className="result-summary">{lead.research ? shorten(lead.research, 220) : lead.message}</p>
     <div className="badges">
@@ -438,7 +442,7 @@ export function Tracker({ data, rows, leads, state, update, toggleSave, openCV, 
           select={row => { update(current => ({ ...current, selectedId: row.id })); setView('matches'); setSearch(row.faculty.name); setScope('any'); setRecruiting('any'); setFamily('all'); setPage(1); }} />
       </section>
       : view === 'leads' ? <section className="matches-panel leads-panel" aria-label="New faculty leads">
-        <p className="muted leads-intro">Faculty newly found on official directories by {desktop ? 'a refresh or a source check' : 'the scheduled scraper or the hourly monitor'}. Scores are estimates from their public description: check the profile, then add strong leads to the tracker to tailor documents for them.</p>
+        <p className="muted leads-intro">Faculty newly found on official directories by a refresh or a source check. Scores are estimates from their public description: check the profile, then add strong leads to the tracker to tailor documents for them.</p>
         <Leads data={data} leads={visibleLeads} promote={lead => setAdding({ ...lead })}
           dismiss={id => update(current => ({ ...current, dismissedLeads: [...(current.dismissedLeads ?? []), id] }))} />
       </section>

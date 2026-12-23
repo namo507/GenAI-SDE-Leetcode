@@ -1,37 +1,53 @@
-import { hostingPlatforms } from './expectations.mjs';
+import { inspectGreRule } from './admissions.mjs';
+import {
+  aboutPerson, homeHostsFor, hostingPlatforms, namesPerson, placedElsewhere, plainWords, recruitingDetail, recruitingFor, recruitingLabel, rosterStatement,
+} from './expectations.mjs';
 
 const snapshotKey = 'source-monitor-v1';
 const batchSize = 7;
 const maxPageBytes = 650_000;
-const openSignals = /\b(?:(?:currently |actively |now )?(?:recruiting|accepting|seeking)\b.{0,65}\b(?:ph\.?\s?d\.?|doctoral|graduate students)|(?:ph\.?\s?d\.?|doctoral)\s+(?:positions?|openings?|opportunit(?:y|ies))\b|looking for\b.{0,55}\b(?:ph\.?\s?d\.?|doctoral|graduate students))/gi;
-const closedSignals = /\b(?:(?:not|no longer)\s+(?:currently\s+)?(?:recruiting|accepting|seeking)\b.{0,65}\b(?:ph\.?\s?d\.?|doctoral|graduate students)|no\s+(?:open\s+)?(?:ph\.?\s?d\.?|doctoral)\s+(?:positions?|openings?)|(?:position|application|recruitment)s?\s+(?:is |are |has |have )?(?:now )?closed)\b/gi;
-const generalSignals = /\b(?:(?:prospective|interested)\s+(?:ph\.?\s?d\.?|doctoral|graduate)\s+students|(?:ph\.?\s?d\.?|doctoral)\s+applicants\s+(?:should|may|can)\s+(?:contact|apply))/gi;
-const greTerm = /\b(?:gre|graduate record examination)\b/gi;
-const nonAcceptedGre = /\b(?:not\s+(?:\w+\s+){0,2}(?:accept(?:ed|ing)?|consider(?:ed|ing)?|review(?:ed|ing)?|use[ds]?)|(?:neither|nor)\s+(?:required|accepted|considered)|do(?:es)?\s+not\s+(?:accept|consider|review|use)|will\s+not\s+(?:accept|consider|review|use)|cannot\s+(?:submit|be\s+(?:accepted|considered))|should\s+not\s+(?:be\s+)?submit(?:ted)?)\b/i;
-const nonRequiredGre = /\b(?:not\s+(?:\w+\s+){0,2}requir(?:ed|e|ement)|no\s+longer\s+requir(?:e|ed)|no\s+(?:gre\s+)?requirement|waived\s+for\s+all|test[- ]optional|optional)\b/i;
-const requiredGre = /\b(?:required|require(?:s|ment)?|must\s+(?:be\s+)?submit(?:ted)?|mandatory)\b/i;
-const noGreExam = new Set(['notAccepted', 'notRequired', 'optional']);
-const entities = { amp: '&', apos: "'", quot: '"', lt: '<', gt: '>', nbsp: ' ', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', shy: '' };
+// Raised when the reading rules change, so a stored result of older rules is not taken for a change on the page.
+const readingRules = 2;
+const entities = {
+  amp: '&', apos: "'", quot: '"', lt: '<', gt: '>', nbsp: ' ', ensp: ' ', emsp: ' ', thinsp: ' ', shy: '', zwnj: '', zwj: '',
+  ndash: '–', mdash: '—', minus: '−', rsquo: '’', lsquo: '‘', sbquo: '‚', rdquo: '”', ldquo: '“', bdquo: '„', laquo: '«', raquo: '»', lsaquo: '‹',
+  rsaquo: '›', prime: '′', Prime: '″', hellip: '…', middot: '·', bull: '•', times: '×', plusmn: '±', le: '≤', ge: '≥', deg: '°', rarr: '→', larr: '←',
+  copy: '©', reg: '®', trade: '™', sect: '§', dagger: '†', Dagger: '‡', frac12: '½', epsilon: 'ε', lbrace: '{', rbrace: '}', lbrack: '[', rbrack: ']',
+  lpar: '(', rpar: ')', vert: '|', num: '#', colon: ':', semi: ';', comma: ',', period: '.', excl: '!', quest: '?', commat: '@', percnt: '%', dollar: '$',
+  sol: '/', ast: '*', plus: '+', equals: '=', lowbar: '_', tab: ' ', newline: ' ', szlig: 'ß', oslash: 'ø', Oslash: 'Ø', aelig: 'æ', AElig: 'Æ',
+  lstrok: 'ł', Lstrok: 'Ł', dstrok: 'đ', imath: 'ı', inodot: 'ı',
+};
+// &eacute;, &Uuml;, &scaron;: a letter with its accent.
+const accents = { acute: '\u0301', grave: '\u0300', circ: '\u0302', uml: '\u0308', tilde: '\u0303', cedil: '\u0327', caron: '\u030c', ring: '\u030a', breve: '\u0306' };
+// Codes 128 to 159 come from Windows. Browsers show &#146; as an apostrophe.
+const windowsCodes = '€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008dŽ\u008f\u0090‘’“”•–—˜™š›œ\u009džŸ';
 const sameInstitution = (a, b) => a === b || (a.endsWith('.edu') && b.endsWith('.edu') && a.split('.').slice(-2).join('.') === b.split('.').slice(-2).join('.'));
 // Personal and lab sites often forward to the platform that hosts them; those redirects stay readable.
 const sameSite = (a, b) => sameInstitution(a, b) || a.replace(/^www\./, '') === b.replace(/^www\./, '')
   || (!a.endsWith('.edu') && hostingPlatforms.test(b));
 
 function decodeEntities(text) {
-  return text.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (encoded, entity) => {
-    if (!entity.startsWith('#')) return entities[entity.toLowerCase()] ?? encoded;
+  return text.replace(/&(#x[\da-f]+|#\d+|[a-z][a-z\d]*);/gi, (encoded, entity) => {
+    if (!entity.startsWith('#')) {
+      const [, letter, accent] = /^([a-z])(acute|grave|circ|uml|tilde|cedil|caron|ring|breve)$/i.exec(entity) ?? [];
+      return entities[entity] ?? (letter ? `${letter}${accents[accent.toLowerCase()]}`.normalize('NFC') : entities[entity.toLowerCase()] ?? encoded);
+    }
     const hex = entity[1].toLowerCase() === 'x';
     const value = Number.parseInt(entity.slice(hex ? 2 : 1), hex ? 16 : 10);
+    if (value >= 0x80 && value <= 0x9f) return windowsCodes[value - 0x80];
+    // A soft hyphen or a zero-width character splits words that read as one.
+    if (value === 0xad || (value >= 0x200b && value <= 0x200d) || value === 0xfeff) return '';
     return value > 0 && value <= 0x10ffff ? String.fromCodePoint(value) : ' ';
   });
 }
 
 export function plainText(html) {
-  return decodeEntities(html.replace(/<[^>]*>/g, ' ')).replace(/[\t\r\n ]+/g, ' ').trim();
+  return decodeEntities(html.replace(/<[^>]*>/g, ' ')).replace(/[\u00ad\u200b-\u200d\ufeff]/g, '').replace(/\s+/g, ' ').trim();
 }
 
-function filterMarkup(html) {
-  return html.replace(/<!--[\s\S]*?-->|<(script|style|template|svg|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+/** The page without scripts and styles, and without crossed-out text: "<s>Not recruiting</s>" is no longer true. */
+export function filterMarkup(html) {
+  return html.replace(/<!--[\s\S]*?-->|<(script|style|template|svg|noscript|strike|del|s)(?:\s[^>]*)?>[\s\S]*?<\/\1\s*>/gi, '');
 }
 
 export function bodySections(html, preferMain) {
@@ -45,82 +61,78 @@ export function bodySections(html, preferMain) {
     .flatMap(block => block.split(/(?<=[!?]|[^A-Z.]{2}\.)\s+(?=[A-Z])/));
 }
 
+/** The sections of a page, from its <main> part when that part carries the content. */
+export function sectionsOf(html) {
+  const main = bodySections(html, true);
+  return main.length >= 6 ? main : bodySections(html, false);
+}
+
 function normalizeSignal(text) {
   return text.normalize('NFKC').toLowerCase().replace(/[‘’]/g, "'").replace(/[^\p{L}\p{N}'-]+/gu, ' ').trim();
 }
 
-function sourceSnippets(sections, pattern) {
-  const found = [];
-  for (const section of sections) {
-    for (const match of section.matchAll(pattern)) {
-      const begin = Math.max(0, match.index - 120);
-      const end = Math.min(section.length, match.index + match[0].length + 160);
-      found.push(section.slice(begin, end).trim());
-      if (found.length >= 30) return found;
+/** The part of a shared page that is about one person: the sections naming them and up to three that follow each. */
+export function sectionsAbout(sections, names, others = []) {
+  const last = String([names].flat()[0] ?? '').replace(/,.*$/, '').trim().split(/\s+/).at(-1);
+  const titled = new RegExp(`\\b(?:Dr|Prof|Professor)\\.? ${last.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`);
+  // "Chen" alone can be anyone on a list of professors, so the full name counts first.
+  const inFull = section => namesPerson(section, names, { full: true });
+  const mentions = sections.some(inFull) ? section => inFull(section) || titled.test(section) : section => namesPerson(section, names);
+  const found = new Set();
+  sections.forEach((section, index) => {
+    if (!mentions(section)) return;
+    found.add(section);
+    for (const next of sections.slice(index + 1, index + 4)) {
+      if (!mentions(next) && (looksLikePersonName(next) || others.some(other => namesPerson(next, other, { full: true })))) break;
+      found.add(next);
     }
+  });
+  return [...found];
+}
+
+/**
+ * Read one page for one person. A page that lists many people counts only where it names this one, so another lab's
+ * notice is never taken for theirs.
+ * @param {string} html
+ * @param {URL} url
+ * @param {object} person
+ * @param {string|string[]} person.names what they are called
+ * @param {boolean} [person.shared] the catalog uses this page for several people
+ * @param {boolean} [person.theirs] the catalog names this page as the person's own lab page
+ * @param {Set<string>} [person.homeHosts] sites that are theirs: hosts, or a lab's folder on a shared host
+ * @param {string[]} [person.others] other people the tracker knows
+ */
+export function readPersonPage(html, url, { names, shared = false, theirs = false, homeHosts = new Set(), others = [] }) {
+  const all = sectionsOf(html);
+  const own = !shared && (theirs || aboutPerson(html, url, names, homeHosts));
+  // Hardly any words and no links: the page builds its content in the browser. A tiny page that states an opening counts.
+  const thin = all.join(' ').split(' ').length < 25 && (html.match(/<a\b/gi) ?? []).length < 3 && !recruitingDetail(all).statements.length;
+  return { own, thin, sections: own ? all : sectionsAbout(all, names, others), roster: own ? null : rosterStatement(all, names, url.href) };
+}
+
+const statusWords = { confirmed: 'has a confirmed opening', general: 'has a general invitation', closed: 'has them as not recruiting', unknown: 'has no verified status' };
+
+/** Compare what a PI's recruiting page says with the catalog's status: the quote, and what needs a look. */
+export function inspectOpening(statements, { name = 'This person', named = true, expected = 'unknown', cycle = 'Fall 2027', movedTo = '', elsewhere = null } = {}) {
+  if (movedTo) return { state: 'moved', text: '', flag: '', message: `${name} works at ${movedTo} now. Openings on their pages are not for this program.` };
+  if (elsewhere) return { state: 'moved', text: elsewhere.text, url: elsewhere.url, flag: `The page places ${name} at ${elsewhere.school}. Confirm that they still advise here.`, message: '' };
+  if (!named) {
+    const gone = ['confirmed', 'general'].includes(expected);
+    return { state: 'none', text: '', flag: gone ? `${name} is no longer named on this recruiting page. Confirm whether the opening still stands.` : '', message: `${name} is not named on this page.` };
   }
-  return found;
-}
-
-function classifyGre(section) {
-  const signals = new Set();
-  if (section.endsWith('?') || /\b(?:in lieu of|in place of|as a substitute for)\s+(?:the\s+)?(?:gre|graduate record examination)\b/i.test(section)) return signals;
-  for (const match of [...section.matchAll(greTerm)].slice(0, 10)) {
-    const after = section.slice(match.index + match[0].length, match.index + match[0].length + 75);
-    if (/^\s+(?:\w+\s+)?subject\b/i.test(after)) continue;
-    const context = section.slice(Math.max(0, match.index - 48), match.index + match[0].length) + after;
-    if (/\bminimum\s+(?:gpa\/)?gre\b/i.test(context)) continue;
-    if (nonAcceptedGre.test(context) || nonRequiredGre.test(context)) signals.add('noRequired');
-    else if (requiredGre.test(context)) signals.add('required');
-  }
-  return signals;
-}
-
-export function inspectGre(sections, expected) {
-  const snippets = sourceSnippets(sections, greTerm).filter(section => classifyGre(section).size);
-  const states = new Set(snippets.flatMap(section => [...classifyGre(section)]));
-  const contradictory = states.size > 1;
-  const mismatch = states.has('required') && noGreExam.has(expected) ||
-    states.has('noRequired') && expected === 'required';
-  return {
-    snippets,
-    flag: contradictory ? 'The page contains conflicting GRE wording. Confirm the policy for this specific doctoral route.'
-      : mismatch ? 'The GRE wording may conflict with the catalog. Confirm the policy for this specific doctoral route.' : '',
-    message: snippets.length ? 'GRE-related wording was found on the official source.' : 'Source reached. The monitor could not isolate a clear GRE policy.',
-  };
-}
-
-/** Classify recruiting language on a page: closed wins over open, open over a general invitation. */
-export function recruitingSignal(sections) {
-  if (sourceSnippets(sections, closedSignals).length) return 'closed';
-  if (sourceSnippets(sections.map(withoutClosedSignals), openSignals).length) return 'open';
-  return sourceSnippets(sections, generalSignals).length ? 'general' : '';
-}
-
-function withoutClosedSignals(section) {
-  return section.replace(closedSignals, ' ');
-}
-
-export function inspectRecruiting(sections, expected, expectedCycle) {
-  const closedSnippets = sourceSnippets(sections, closedSignals);
-  const openSnippets = sourceSnippets(sections.map(withoutClosedSignals), openSignals);
-  const generalSnippets = sourceSnippets(sections, generalSignals);
-  // Intake language is relevant only when it is close to an opening or closure.
-  const cycle = /\b(?:fall|spring|autumn|summer|winter)\s+20\d{2}\b/gi;
-  const openingCycles = new Set(openSnippets.flatMap(section =>
-    [...section.matchAll(cycle)].map(match => normalizeSignal(match[0]).replace('autumn', 'fall'))));
-  const contradictsOpen = expected === 'confirmed' && closedSnippets.length > 0;
-  const newOpening = expected === 'unknown' && openSnippets.length > 0 && openingCycles.size > 0;
-  const changedCycle = expected === 'confirmed' && expectedCycle && openingCycles.size > 0
-    && !openingCycles.has(normalizeSignal(expectedCycle).replace('autumn', 'fall'));
-  return {
-    snippets: [...closedSnippets, ...openSnippets, ...generalSnippets].slice(0, 30),
-    flag: contradictsOpen ? 'The source contains closed or unavailable recruiting language. Confirm the specific intake and route.'
-      : newOpening || changedCycle ? 'The source mentions a possible cycle-specific opening. Confirm the faculty member, route, and intake.' : '',
-    message: closedSnippets.length || openSnippets.length || generalSnippets.length
-      ? 'Recruitment-related wording was found. Check the source for cycle and route details.'
-      : 'Source reached. The monitor found no clear recruiting statement.',
-  };
+  const found = recruitingFor(statements, cycle);
+  const { state, statement } = found;
+  const text = statement?.listed ?? statement?.text ?? '';
+  const says = state === 'current' ? (found.limited ? 'general' : 'confirmed') : ['closed', 'closedUndated'].includes(state) ? 'closed' : ['undated', 'general'].includes(state) ? 'general' : '';
+  const message = statement?.roster && says === 'confirmed' ? `Listed on the program’s recruiting roster (“${statement.text}”).`
+    : says ? `The page says: ${recruitingLabel(found).toLowerCase()}.` : 'Source reached. It has no statement about openings for this intake.';
+  const known = `The tracker ${statusWords[expected] ?? statusWords.unknown}.`;
+  const flag = says === expected ? ''
+    : says === 'closed' ? `The page says they are not recruiting for ${cycle}. ${known}`
+      : says === 'confirmed' ? `The page states an opening for ${cycle}. ${known}`
+        : expected === 'confirmed' ? `The page no longer states an opening for ${cycle}. ${known}`
+          : expected === 'closed' && says ? `The page no longer says they are not recruiting. ${known}` : '';
+  return { state, text, url: statement?.url ?? '', flag, message };
 }
 
 function parseOfficialUrl(raw) {
@@ -177,7 +189,10 @@ export async function fetchOfficial(rawUrl, fetchPage, options = {}) {
       if (!location || hop === 2) throw new Error('Source returned unresolved redirects.');
       let resolved;
       try {
-        resolved = parseOfficialUrl(new URL(location, url).href);
+        const next = new URL(location, url);
+        // A redirect to the insecure address of a page is followed to its secure one.
+        if (next.protocol === 'http:' && !next.port) next.protocol = 'https:';
+        resolved = parseOfficialUrl(next.href);
       } catch {
         throw new Error('Source redirect is invalid.');
       }
@@ -196,11 +211,13 @@ export async function fetchOfficial(rawUrl, fetchPage, options = {}) {
       await response.body?.cancel().catch(() => {});
       throw new Error('Source content is unavailable as readable text.');
     }
-    const html = await readLimitedText(response.body, options.maxBytes ?? maxPageBytes, true);
-    if (!html?.trim() || /<title[^>]*>[^<]*(?:Just a moment|Access Denied|Request Rejected|Enable JavaScript)/i.test(html)) {
+    const raw = await readLimitedText(response.body, options.maxBytes ?? maxPageBytes, true);
+    const html = filterMarkup(raw ?? '');
+    // Some sites answer an automated reader with a browser check: a page with a script and no words.
+    if (!plainText(html) || /<title[^>]*>[^<]*(?:Just a moment|Checking (?:your )?(?:connection|browser)|Access Denied|Request Rejected|Enable JavaScript)/i.test(raw)) {
       throw new Error('Source did not return readable page content.');
     }
-    return { url, html: filterMarkup(html) };
+    return { url, html };
   }
   throw new Error('Source returned unresolved redirects.');
 }
@@ -236,6 +253,16 @@ const notNameWords = new RegExp(`\\b(?:${[
   'Psychology', 'Biology', 'Physics', 'Chemistry', 'Informatics', 'Biostatistics', 'Epidemiology', 'Neuroscience',
   'Visualization', 'Optimization', 'Inference', 'Methodology', 'Management', 'Humanities', 'Ethics', 'Fairness',
   'Cognitive', 'Quantum', 'Genomics', 'Bioinformatics', 'Linguistics', 'Philosophy',
+  // Menu entries of university sites ("Ways To Give", "Qualifying Exams", "Tenure Track").
+  'Academic', 'Academies', 'Acceptable', 'Achievements?', 'Administrative', 'Ambassadors?', 'Appointments?', 'Benefits', 'Bulletin', 'Cabinet',
+  'Campaign', 'Candidacy', 'Capstone', 'Change', 'Chart', 'Club', 'Connected', 'Contacts', 'Corporate', 'Courtesy', 'Credit', 'Dates', 'Design', 'Dispatch',
+  'Education', 'Email', 'Emergency', 'Endowed', 'Engagement', 'Equal', 'Ethical', 'Exams?', 'Excellence', 'Expectations', 'Experience', 'Explore',
+  'Expression', 'Footprint', 'Foundations', 'Frequently', 'Get', 'Give', 'Global', 'Guide', 'Guidelines', 'Idea', 'Implementation', 'Industry',
+  'Integrity', 'International', 'Involved', 'Issues', 'Legacy', 'Legal', 'Memoriam', 'Military', 'Monitoring', 'Networking', 'Next', 'Notice', 'Now', 'Options',
+  'Organizations?', 'Outreach', 'Participation', 'Partnerships?', 'Past', 'Phonebook', 'Plan', 'Professional', 'Progress', 'Proposal', 'Qualifying',
+  'Questions', 'Recruit(?:ing|ment)?', 'Registration', 'Requirement', 'Room', 'Safety', 'Send', 'Series', 'Society', 'Software', 'Speaker', 'Sponsors?',
+  'Standing', 'Affairs', 'Instructions', 'Mentions', 'Verification', 'Statements?', 'Study', 'Tech', 'Tenure', 'Thesis', 'Track', 'Trademark', 'Tutor', 'Virtual', 'Website', 'Weekly',
+  'Alphabetically', 'Chapter', 'Dissertation', 'Funds', 'League', 'Prize', 'Recipients',
 ].join('|')})\\b`);
 const nameParticles = new Set(['de', 'del', 'della', 'der', 'den', 'da', 'di', 'du', 'la', 'le', 'van', 'von', 'bin', 'al', 'el']);
 
@@ -254,11 +281,17 @@ export function looksLikePersonName(label) {
 const isRankLine = section => section.length <= 100 && !/^\d/.test(section) && !/[.!?]\s*$/.test(section)
   && /\b(?:Professor|Scientist)\b/.test(section);
 
-// The short line on a profile page that states an academic rank, such as "Associate Professor of Statistics". A page
-// with four or more distinct rank lines lists several people (a research area or directory), so it has no single title.
+// Posts without PhD students of their own: teaching posts, and people whose home is another university.
+const OTHER_POSTS = /\b(?:adjunct|affiliate|visiting|instructional|(?<!distinguished )teaching)\s+(?:(?:assistant|associate|full|research)\s+)*(?:professor|scientist)\b|\bprofessor\s+of\s+(?:(?:the\s+)?practice|teaching)\b/gi;
+
+// The short line on a profile page that states the rank of someone who can advise a PhD, such as "Associate Professor of
+// Statistics". It is empty for people who have retired or only teach. A page with four or more distinct rank lines lists
+// several people (a research area or directory), so it has no single title.
 export function academicTitle(sections) {
   const ranks = [...new Set(sections.filter(isRankLine))];
-  return ranks.length && ranks.length < 4 ? ranks[0] : '';
+  if (ranks.length >= 4 || ranks.some(rank => /\bemerit(?:us|a|i|ae)\b/i.test(rank))) return '';
+  const rank = ranks.find(line => isRankLine(line.replace(OTHER_POSTS, ''))) ?? '';
+  return rank.replace(/^\W*(?:title\(s\)|titles?|position|rank|cv)\W+/i, '').replace(/\S+@\S+/g, '').replace(/\s+(?=[,;])/g, '').replace(/[\s,;:|–-]+$/, '');
 }
 
 const profileSegment = /\/(?:people|faculty|directory|staff|bio|person|team|profiles?|members|our-people)(?:\/|\?|$)/i;
@@ -268,6 +301,24 @@ const sectionSegment = /\/(?:research|programs?|events?|news|academics?|admissio
 export function isSectionPath(pathname) {
   return sectionSegment.test(pathname) && !profileSegment.test(pathname);
 }
+
+/** The name on a directory link: "Acar, Umut" reads "Umut Acar", and titles, degrees, pronouns and "profile" are not part of it. */
+export function directoryName(text) {
+  const label = String(text ?? '').replace(/\s*\((?:(?:she|her|hers|he|him|his|they|them|theirs)\b[\s/,]*)+\)/i, '').replace(/\s+(?:profile|bio)\s*$/i, '').replace(/^(?:view|visit|see)\s+(?=\p{Lu})/iu, '').replace(/^(?:dr|prof(?:essor)?)\.?\s+(?=\p{Lu})/iu, '')
+    .replace(/,?\s+(?:(?:Ph|Sc|Ed|Psy|Pharm|Eng)\.?\s?D|M\.?D|J\.?D|Dr\.?P\.?H|M\.?P\.?H|M\.?H\.?S|M\.?B\.?A|M\.?P\.?P|M\.?S\.?W|[MB]\.?Sc?|[MB]\.?A|[MD]\.?Phil|M\.?Eng|M\.?Ed|R\.?N|Jr|Sr|II|III|IV)\b\.?(?=\s*(?:,|$))/g, '').replace(/[\s,]+$/, '').trim();
+  const [, last, first] = /^([^,]{2,40}),\s+([^,]{2,40})$/.exec(label) ?? [];
+  return last ? `${first} ${last}` : label;
+}
+
+// The lines of a piece of a page, and the pieces between any two tags: a name can fill a line, a part of one, or two parts
+// ("Ada" and "Example" in tags of their own).
+const lines = html => html.split(/<\/?(?:div|p|h[1-6]|li|dt|dd|td|tr|br|img|figure|section|article|ul|table)\b[^>]*>/i).map(plainText).filter(Boolean);
+const pieces = html => html.split(/<[^>]*>/).map(plainText).filter(Boolean);
+const pairs = html => pieces(html).map((piece, at, all) => /\s/.test(piece) || /\s/.test(all[at + 1] ?? ' ') ? '' : `${piece} ${all[at + 1]}`).filter(Boolean);
+// What a photo link says about itself: "Headshot of Ada Example", "Ada Example's profile".
+const CAPTION = /^(?:(?:head ?shot|photo(?:graph)?|portrait|picture|image|profile (?:photo|picture|image))\s+(?:of\s+|for\s+)?)|(?:['’]s)?\s+(?:head ?shot|photo(?:graph)?|portrait|picture|image|screen ?shot|profile|bio|web ?(?:page|site))\b.*$|['’]s$|[.,;:\s]+$/giu;
+const captions = html => [...html.matchAll(/\s(?:aria-label|title|alt)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map(item => plainText(item[1] ?? item[2]).replace(CAPTION, ''));
+const unnamedLink = /^(?:(?:view|read|see|learn|full|visit)\s+)?(?:more|profile|bio(?:graphy)?|website|web ?site|homepage|page|details|faculty page|learn more|read more)?\W*$/i;
 
 export function inspectDirectory(html, pageUrl) {
   const candidates = new Map();
@@ -282,17 +333,40 @@ export function inspectDirectory(html, pageUrl) {
       continue;
     }
     if (!destination || !sameInstitution(pageUrl.hostname, destination.hostname)) continue;
-    const label = plainText(match[4]).replace(/\s+(?:profile|bio)\s*$/i, '').replace(/^dr\.\s+/i, '');
-    if (!looksLikePersonName(label) || isSectionPath(destination.pathname)) continue;
-    const href = asCanonicalUrl(destination.href);
+    const address = `${destination.pathname}${destination.search}`.toLowerCase();
+    const slug = address.replace(/[^a-z]/g, '');
+    const inSlug = name => { const last = plainWords(name).split(' ').at(-1); return last.length >= 3 && slug.includes(last); };
+    // A name written near the link must fit its address: "/~jsmith", "/smith-jane" and "/smithjane" are Jane Smith's, "/ada-cheng" is not Bo Chen's.
+    const fits = name => {
+      const [first, ...others] = plainWords(name).split(' ');
+      const last = others.at(-1) ?? '';
+      return inSlug(name) && (slug.includes(first[0] + last) || address.split(last).slice(1).some(after => !/^[a-z]/.test(after) || after.startsWith(first[0])));
+    };
+    // Whose page a link opens is told best by the text of the link, which can hold a photo, a name and a title. A photo
+    // alone says it in its caption. A "View profile" link leaves only the name written just before it.
+    const text = plainText(match[4]);
+    const ways = [
+      () => [text, ...lines(match[4]), ...pieces(match[4])].map(directoryName).find(looksLikePersonName),
+      () => captions(match[0]).map(directoryName).find(name => looksLikePersonName(name) && inSlug(name)),
+      () => {
+        if (!unnamedLink.test(text)) return '';
+        const before = html.slice(Math.max(0, match.index - 4_000), match.index);
+        const named = name => looksLikePersonName(name) && fits(name);
+        return lines(before).map(directoryName).findLast(named) ?? pieces(before).map(directoryName).findLast(named) ?? pairs(before).findLast(named);
+      },
+    ];
+    let label = '';
+    const guess = ways.findIndex(way => { label = way(); return label; });
+    if (!label || isSectionPath(destination.pathname)) continue;
+    // "/profile/?lname=Berg" and "/?people=alex-berg" keep the part that says whose page it is.
+    const href = destination.search && plainWords(destination.search).includes(plainWords(label).split(' ').at(-1)) ? destination.href : asCanonicalUrl(destination.href);
     const profilePath = profileSegment.test(destination.pathname);
-    const lastName = normalizeSignal(label.split(' ').at(-1)).replace(/[^a-z]/g, '');
-    const slug = destination.pathname.toLowerCase().replace(/[^a-z]/g, '');
-    if (!(profilePath || lastName.length >= 3 && slug.includes(lastName)) || href === asCanonicalUrl(pageUrl.href)) continue;
-    candidates.set(href, { label, url: href });
-    if (candidates.size >= 160) break;
+    if (!(profilePath || inSlug(label)) || href === asCanonicalUrl(pageUrl.href)) continue;
+    // A page is often linked twice, from the photo and from the name.
+    if (!(candidates.get(href)?.guess <= guess)) candidates.set(href, { label, url: href, guess });
+    if (candidates.size >= 400) break;
   }
-  return candidates;
+  return new Map([...candidates].map(([href, { label, url }]) => [href, { label, url }]));
 }
 
 async function digest(values) {
@@ -302,15 +376,44 @@ async function digest(values) {
   return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
+/**
+ * The person a profile page is about: `label`, unless the page never names them and its heading is another person's name,
+ * or `label` is short for the heading ("E. C. Example" for "Ellen C. Example").
+ */
+export function nameOnPage(html, label) {
+  const say = text => ` ${plainWords(text)} `;
+  const headings = [...html.matchAll(/<(h1|title)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)].flatMap(match => plainText(match[2]).split(/\s+[|–—-]\s+|\s*\|\s*/));
+  const heading = headings.map(directoryName).find(looksLikePersonName);
+  if (!heading) return label;
+  const [initial, ...rest] = plainWords(label).split(' ');
+  const shortened = initial.length === 1 && say(heading).startsWith(` ${initial}`) && say(heading).endsWith(` ${rest.at(-1)} `);
+  return !shortened && say(plainText(filterMarkup(html))).includes(say(label)) ? label : heading;
+}
+
+/** How the catalog describes a person's pages: their names, whether several people share the recruiting page, their own sites. */
+export function personOf(faculty, shared = false) {
+  const names = [faculty.name, ...(faculty.aliases ?? [])];
+  return {
+    names, shared, theirs: !shared && faculty.recruitingUrl !== undefined && faculty.recruitingUrl === faculty.labUrl,
+    homeHosts: homeHostsFor(names, [faculty.url, faculty.labUrl, shared ? '' : faculty.recruitingUrl].filter(Boolean), faculty.labUrl),
+  };
+}
+
 export function catalogSources(catalog) {
   const names = new Map(catalog.ranking.universities.map(school => [school.id, school.name]));
+  const schools = new Map(catalog.ranking.universities.map(school => [school.id, school]));
+  const schoolsOf = new Map(catalog.programs.map(program => [program.id, [program.universityId, ...(program.jointWith ?? [])].map(id => schools.get(id)).filter(Boolean)]));
   const admissions = catalog.programs.map(program => ({
     key: `program:${program.id}`, id: program.id, kind: 'program', label: `${names.get(program.universityId)} · ${program.name}`,
-    url: program.greEvidenceUrl || program.url, expected: program.gre, reviewedAt: program.checkedAt,
+    url: program.greEvidenceUrl || program.url, expected: program.gre, reviewedAt: program.checkedAt, program,
   }));
+  const everyone = [...new Set(catalog.faculty.map(faculty => faculty.name))];
+  const people = new Map();
+  for (const { recruitingUrl, name } of catalog.faculty) people.set(recruitingUrl, (people.get(recruitingUrl) ?? new Set()).add(name));
   const recruiting = [...catalog.faculty].sort((a, b) => Number(b.recruiting === 'confirmed') - Number(a.recruiting === 'confirmed')).map(faculty => ({
     key: `faculty:${faculty.id}`, id: faculty.id, kind: 'faculty', label: faculty.name, url: faculty.recruitingUrl,
-    expected: faculty.recruiting, reviewedAt: faculty.checkedAt, cycle: faculty.recruitingEvidence?.match(/\b(?:fall|spring|autumn|summer|winter)\s+20\d{2}\b/i)?.[0],
+    expected: faculty.recruiting, movedTo: faculty.movedTo, reviewedAt: faculty.checkedAt, schools: schoolsOf.get(faculty.programId), cycle: faculty.recruitingEvidence?.match(/\b(?:fall|spring|autumn|summer|winter)\s+20\d{2}\b/i)?.[0],
+    person: { ...personOf(faculty, people.get(faculty.recruitingUrl).size > 1), others: everyone.filter(name => name !== faculty.name) },
   }));
   const directories = catalog.programs.filter(program => program.directoryUrl).map(program => ({
     key: `directory:${program.id}`, id: program.id, kind: 'directory', label: `${names.get(program.universityId)} · ${program.department}`,
@@ -328,7 +431,7 @@ export function catalogSources(catalog) {
 }
 
 function sourceVersion(source) {
-  return [source.url, source.reviewedAt, source.expected, source.cycle].join('|');
+  return [readingRules, source.url, source.reviewedAt, source.expected, source.cycle].join('|');
 }
 
 function nextDirectory(source, previous, candidates, catalogUrls, checkedAt) {
@@ -363,8 +466,7 @@ async function monitorPage(task, current, catalogUrls, checkedAt, fetchPage) {
   } catch (error) {
     failure = /^Source |^The catalog URL/.test(error?.message ?? '') ? error.message : 'Could not read the source page on this check.';
   }
-  const greSections = page && task.sources.some(source => source.kind === 'program') ? bodySections(page.html, true) : [];
-  const recruitingSections = page && task.sources.some(source => source.kind === 'faculty') ? bodySections(page.html, false) : [];
+  const sections = page && task.sources.some(source => source.kind === 'program') ? sectionsOf(page.html) : [];
   const directory = page && task.sources.some(source => source.kind === 'directory') ? inspectDirectory(page.html, page.url) : null;
   return Promise.all(task.sources.map(async source => {
     const version = sourceVersion(source);
@@ -373,8 +475,18 @@ async function monitorPage(task, current, catalogUrls, checkedAt, fetchPage) {
     const base = { ...previous, id: source.id, label: source.label, url: source.url, checkedAt };
     if (failure) return [source.key, { ...base, status: previous.review ? 'review' : 'unreachable', message: previous.review || failure, leads: [] }];
     if (source.kind === 'directory') return [source.key, nextDirectory(source, base, directory, catalogUrls, checkedAt)];
-    const result = source.kind === 'program' ? inspectGre(greSections, source.expected) : inspectRecruiting(recruitingSections, source.expected, source.cycle);
-    const fingerprint = await digest(result.snippets);
+    let result;
+    if (source.kind === 'program') result = inspectGreRule(sections, source.program, source.program.cycle);
+    else {
+      const read = readPersonPage(page.html, page.url, source.person);
+      if (read.thin) return [source.key, { ...base, status: previous.review ? 'review' : 'unreachable', message: previous.review || 'The page shows its text only in a browser. Open it to check.', leads: [] }];
+      const statements = [read.roster, ...recruitingDetail(read.sections, page.url.href).statements].filter(Boolean);
+      const elsewhere = read.own && source.schools?.length ? placedElsewhere(read.sections, { names: source.person.names, schools: source.schools }) : null;
+      result = inspectOpening(statements, {
+        name: source.label, named: read.own || read.sections.length > 0, expected: source.expected, cycle: source.cycle, movedTo: source.movedTo, elsewhere,
+      });
+    }
+    const fingerprint = await digest([result.text].filter(Boolean));
     const changed = previous.fingerprint && previous.fingerprint !== fingerprint;
     const finding = source.kind === 'program' ? 'Text around the GRE policy changed or disappeared. Review the policy for this route.'
       : 'Text around the recruiting statement changed or disappeared. Review the cycle and route.';

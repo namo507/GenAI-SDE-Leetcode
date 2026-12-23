@@ -164,7 +164,7 @@ export function ExplainWork({ rows, row, select, state, update, openBuilder, pro
       </div>
     </div>
     <div className="explain-intro">
-      <p>Each card says what the work was in one plain sentence, then how it relates to {name}. Copy the notes into your own outline and put them in your words. Read any paper marked "read it before you mention it" before you write about it.</p>
+      <p>Each card says what the work was in one plain sentence, then how it relates to {name}. Copy the notes into your own outline and put them in your words. Read any paper marked “read it before you mention it” before you write about it.</p>
       {result.target.top.length > 0 && <div className="theme-list"><small>{row.faculty ? 'WHAT ' + name.toUpperCase() + ' WORKS ON' : 'WHAT THIS COMMITTEE LOOKS FOR'}</small>
         {result.target.top.slice(0, 6).map(topic => <span key={topic.id} className="theme">{topic.label}</span>)}</div>}
       {pairs.length > 0 && <div className="bridge-list explain-first"><small>TALK ABOUT THESE FIRST</small>

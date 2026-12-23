@@ -5,35 +5,243 @@
     "url": "https://gradschool.cornell.edu/admissions/application-steps/important-application-policies/use-of-generative-ai-in-graduate-admissions-applications/",
     "note": "University-wide policy on applicants' use of generative AI. Graduate fields can set stricter rules, and the stricter rule applies.",
     "reviewed": {
-      "checkedAt": "2026-12-09",
+      "checkedAt": "2026-12-23",
       "pageUpdated": "2026-09-01",
       "level": "prohibited",
-      "capabilities": { "brainstorming": "allowed", "outlining": "prohibited", "drafting": "prohibited", "editing": "allowed" },
+      "capabilities": {
+        "brainstorming": "allowed",
+        "outlining": "prohibited",
+        "drafting": "prohibited",
+        "editing": "allowed"
+      },
       "disclosure": true,
       "attestation": true,
       "snippets": [
-        "Using AI to brainstorm essay topics or explore ideas — as long as the final writing reflects your own thinking and voice",
-        "Using AI to generate an outline, draft, or write all or a significant portion of your statement of purpose",
-        "Using grammar- and spelling-correction tools to review your own writing",
-        "If you use any GenAI tool while preparing your application, even for a permitted purpose, you must disclose it."
+        {
+          "rule": "prohibited",
+          "text": "Using AI to generate an outline, draft, or write all or a significant portion of your statement of purpose"
+        },
+        {
+          "rule": "required",
+          "text": "If you use any GenAI tool while preparing your application, even for a permitted purpose, you must disclose it."
+        },
+        {
+          "rule": "allowed",
+          "text": "Using AI to brainstorm essay topics or explore ideas — as long as the final writing reflects your own thinking and voice"
+        },
+        {
+          "rule": "allowed",
+          "text": "Using grammar- and spelling-correction tools to review your own writing"
+        }
       ]
     }
   },
   {
     "universityId": "umich",
     "scope": "University of Michigan Rackham Graduate School",
-    "url": "https://rackham.umich.edu/admissions/guidance-and-policies-related-to-use-of-genai-for-rackham-applicants/",
-    "note": "Rackham guidance on generative AI for applicants to Rackham programs. The page refuses automated reading, so open it and confirm the details.",
+    "url": "https://rackham.umich.edu/admissions/applying/guidance-and-policies-related-to-use-of-genai-for-rackham-applicants/",
+    "note": "Rackham guidance on generative AI for applicants to Rackham programs.",
     "reviewed": {
-      "checkedAt": "2026-12-09",
+      "checkedAt": "2026-12-23",
       "level": "prohibited",
-      "capabilities": { "brainstorming": "conditional", "drafting": "prohibited" },
+      "capabilities": {
+        "brainstorming": "conditional",
+        "outlining": "prohibited",
+        "drafting": "prohibited",
+        "editing": "allowed"
+      },
       "disclosure": false,
       "attestation": true,
-      "partial": true,
-      "summary": [
-        "Applicants attest that they are the sole authors of all written passages, including the academic statement of purpose and personal statement.",
-        "Applicants must not present ideas or work generated with GenAI as their own."
+      "snippets": [
+        {
+          "rule": "prohibited",
+          "text": "Use of GenAI tools to outline, substantively draft, or write the content of your application essays"
+        },
+        {
+          "rule": "required",
+          "text": "attest that your essays are your own and not that of others or GenAI"
+        },
+        {
+          "rule": "conditional",
+          "text": "Applicants must not represent the ideas or work of others, including ideas generated using GenAI, as their own."
+        },
+        {
+          "rule": "allowed",
+          "text": "GenAI tools, like Grammarly, may be used to review grammar and spelling of your application essays."
+        }
+      ]
+    }
+  },
+  {
+    "universityId": "unc",
+    "scope": "UNC-Chapel Hill Graduate School",
+    "url": "https://gradschool.unc.edu/admissions/instructions/",
+    "note": "Part of the Graduate School's instructions for all applicants. Programs can add their own rules.",
+    "reviewed": {
+      "checkedAt": "2026-12-23",
+      "level": "conditional",
+      "capabilities": {
+        "outlining": "conditional",
+        "drafting": "prohibited",
+        "editing": "allowed"
+      },
+      "disclosure": true,
+      "attestation": false,
+      "snippets": [
+        {
+          "rule": "prohibited",
+          "text": "The starting point for writing statements of purpose and other application requirements should be applicant-generated."
+        },
+        {
+          "rule": "required",
+          "text": "Any use of AI must be cited clearly."
+        },
+        {
+          "rule": "conditional",
+          "text": "the use of generative AI tools may be useful for structuring and editing writing"
+        }
+      ]
+    }
+  },
+  {
+    "universityId": "harvard",
+    "scope": "Harvard Griffin GSAS",
+    "url": "https://gsas.harvard.edu/apply/applying-degree-programs",
+    "note": "Covers every written part of the application, including the CV and short answers.",
+    "reviewed": {
+      "checkedAt": "2026-12-23",
+      "level": "prohibited",
+      "capabilities": {
+        "brainstorming": "prohibited",
+        "outlining": "prohibited",
+        "drafting": "prohibited",
+        "editing": "allowed"
+      },
+      "disclosure": false,
+      "attestation": false,
+      "snippets": [
+        {
+          "rule": "prohibited",
+          "text": "Work may not be that of a third party nor that created by generative artificial intelligence."
+        },
+        {
+          "rule": "prohibited",
+          "text": "Use of these sources to develop your work, as opposed to assisting your application to suggest minor edits or to identify grammatical errors, is forbidden."
+        }
+      ]
+    }
+  },
+  {
+    "universityId": "osu",
+    "scope": "Ohio State Graduate and Professional Admissions",
+    "url": "https://gpadmissions.osu.edu/grad/prepare-required-materials.html",
+    "note": "Ohio State leaves the rule to each program. Ask the program before using AI for a statement or CV.",
+    "reviewed": {
+      "checkedAt": "2026-12-23",
+      "level": "conditional",
+      "capabilities": {
+        "brainstorming": "conditional",
+        "outlining": "conditional",
+        "drafting": "conditional",
+        "editing": "conditional"
+      },
+      "disclosure": false,
+      "attestation": false,
+      "snippets": [
+        {
+          "rule": "conditional",
+          "text": "you are advised to ask the program you’re applying to if this is permitted"
+        },
+        {
+          "rule": "conditional",
+          "text": "You are responsible for developing your own ideas in your statement of purpose, admissions essay and CV."
+        }
+      ]
+    }
+  },
+  {
+    "universityId": "vanderbilt",
+    "scope": "Vanderbilt Graduate School",
+    "url": "https://gradschool.vanderbilt.edu/application-faqs/",
+    "note": "From the section \"Use of Artificial Intelligence\" in the application FAQs.",
+    "reviewed": {
+      "checkedAt": "2026-12-23",
+      "level": "prohibited",
+      "capabilities": {
+        "brainstorming": "allowed",
+        "outlining": "allowed",
+        "drafting": "prohibited",
+        "editing": "allowed"
+      },
+      "disclosure": false,
+      "attestation": false,
+      "snippets": [
+        {
+          "rule": "prohibited",
+          "text": "AI should not generate or substantially rewrite your statement."
+        },
+        {
+          "rule": "allowed",
+          "text": "Applicants may use AI to support brainstorming, organization, grammar, spelling, or general editing."
+        }
+      ]
+    }
+  },
+  {
+    "universityId": "uiuc",
+    "scope": "University of Illinois Graduate College",
+    "url": "https://grad.illinois.edu/admissions/application-instructions/completing-your-graduate-application",
+    "note": "From the section \"AI Guidance\" in the application instructions.",
+    "reviewed": {
+      "checkedAt": "2026-12-23",
+      "level": "prohibited",
+      "capabilities": {
+        "outlining": "allowed",
+        "drafting": "prohibited",
+        "editing": "allowed"
+      },
+      "disclosure": false,
+      "attestation": false,
+      "snippets": [
+        {
+          "rule": "prohibited",
+          "text": "AI should not be used to generate substantive portions of your statement or replace your writing, analysis, or judgment."
+        },
+        {
+          "rule": "allowed",
+          "text": "You may choose to use generative AI tools to help organize your ideas, improve flow, or identify spelling and grammatical errors."
+        }
+      ]
+    }
+  },
+  {
+    "universityId": "ucla",
+    "scope": "UCLA Division of Graduate Education",
+    "url": "https://grad.ucla.edu/admissions/research-requirements/",
+    "note": "From the section \"Using AI Responsibly in Your Essays\" in the requirements for research degrees.",
+    "reviewed": {
+      "checkedAt": "2026-12-23",
+      "level": "prohibited",
+      "capabilities": {
+        "outlining": "allowed",
+        "drafting": "prohibited",
+        "editing": "allowed"
+      },
+      "disclosure": false,
+      "attestation": false,
+      "snippets": [
+        {
+          "rule": "prohibited",
+          "text": "Having AI write all or part of your essay"
+        },
+        {
+          "rule": "allowed",
+          "text": "Organizing ideas into an outline"
+        },
+        {
+          "rule": "allowed",
+          "text": "Checking spelling and grammar"
+        }
       ]
     }
   }

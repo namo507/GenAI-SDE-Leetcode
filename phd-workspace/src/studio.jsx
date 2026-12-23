@@ -15,7 +15,7 @@ import {
   tailorDocument, targetName,
 } from './model.mjs';
 import { desktop, device, here } from './platform.mjs';
-import { EvidenceItem, formatDate, Section, SourceLink, Status } from './ui.jsx';
+import { EvidenceItem, formatDate, RecruitingStatus, Section, SourceLink, Status } from './ui.jsx';
 
 const draftSlug = (type, target) => `${target?.id || 'master'}--${type}`;
 const supportedKinds = ['Research', 'Publication', 'Experience', 'Education', 'Project', 'Award', 'Service', 'Teaching'];
@@ -268,7 +268,7 @@ export function Studio({ openCV, profile, rows, state, update, target, go, canPo
       <div className="target-symbol"><PencilLine size={20} /></div>
       <div><strong>{targetName(target)}</strong><p>{target ? `${target.school.name} · ${target.program.name}` : 'Use your full profile or select a doctoral target.'}</p></div>
       {target && <Status value={target.gre} kind="gre" />}
-      {target?.faculty && <Status value={target.recruiting} kind="recruiting" />}
+      {target?.faculty && <RecruitingStatus row={target} />}
       <button type="button" className="btn outline change-target" onClick={() => document.getElementById('active-target')?.focus()}>
         Change target
       </button>

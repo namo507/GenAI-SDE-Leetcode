@@ -54,9 +54,9 @@ function ProgramGuide({ row, rules, expectations, cycle }) {
       </div>
       {rules.rackham && <p>Includes the document type, program and one-inch margins. Add your UMID if known. <SourceLink url="https://rackham.umich.edu/admissions/applying/statements-curriculum-vitae-resume/">Rackham</SourceLink></p>}
       {rules.ownWriting && <p className="cv-warning">Use your own writing. This draft uses reference bullets and factual entries. Verify authorship before submitting. <SourceLink url={writingSources[program.universityId] || rules.url}>Policy</SourceLink></p>}
-      {policy.disclosure && <p className="cv-warning">Check the disclosure required for AI use in application preparation. <SourceLink url={policy.sources[0]?.url}>Policy</SourceLink></p>}
-      {(outdated || row.deadlineClosed || row.greCheck?.status === 'review') &&
-        <p className="cv-warning">{row.deadlineClosed ? 'The tracked deadline has passed.' : 'Recheck the current cycle.'} Verify the {cycle} portal before submitting.</p>}
+      {policy.disclosure && <p className="cv-warning">Check the disclosure required for AI use in application preparation. <SourceLink url={policy.sources.find(source => source.disclosure)?.url}>Policy</SourceLink></p>}
+      {(outdated || row.deadlineClosed || row.late || row.greCheck?.status === 'review') &&
+        <p className="cv-warning">{row.paused ? 'Admissions are paused for this cycle.' : row.deadlineClosed ? 'The tracked deadline has passed.' : row.late ? 'The main deadline has passed. Late applications are considered.' : 'Recheck the current cycle.'} Verify the {cycle} portal before submitting.</p>}
     </div>
     {faculty && <div className="cv-block">
       <h3><BookOpen size={15} />{faculty.name}</h3>

@@ -820,6 +820,15 @@
       "skills"
     ]
   },
+  "pitt-isp": {
+    "url": "https://www.isp.pitt.edu/admissions/application-requirements",
+    "note": "The program asks for theoretical background, tools and programming languages with your level of proficiency, and practical experience. Keep those consistent between the CV and the statement of purpose.",
+    "emphasis": [
+      "research",
+      "skills"
+    ],
+    "criteriaOnly": true
+  },
   "princeton-cee": {
     "url": "https://gradschool.princeton.edu/admission-onboarding/prepare/resume-curriculum-vitae",
     "note": "Princeton requires a CV or résumé covering education, jobs, activities, community service and academic or professional honors. Check it carefully before submitting because replacements are unavailable.",

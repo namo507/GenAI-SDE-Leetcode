@@ -38,11 +38,14 @@
         "url": "https://doi.org/10.1038/s41562-025-02273-8"
       }
     ],
+    "authorIds": [
+      "A5089413311"
+    ],
     "recruiting": "general",
     "recruitingUrl": "https://cs.stanford.edu/~diyiy/getinvolved.html",
     "recruitingEvidence": "'We are always looking for strong PhD students with interests in NLP and Computational Social Science.' She asks applicants not to email about admission because a committee decides. No cycle is named.",
     "seeking": "Strong PhD students with interests in NLP and computational social science.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -51,7 +54,7 @@
       "training": 4,
       "environment": 5
     },
-    "fitRationale": "Yang's tests of LLMs as stand-ins for human coding match Namit's AAPOR comparison of transformer and LLM sentiment and his PSID question selection work. Her group would add NLP depth to his survey-measurement training. The Stanford CS deadline (December 8, 2026) is open.",
+    "fitRationale": "Yang's tests of LLMs as stand-ins for human coding match Namit's AAPOR comparison of transformer and LLM sentiment and his PSID question selection work. Her group would add NLP depth to his survey-measurement training.",
     "bridges": [
       {
         "evidenceId": "aapor-sentiment",
@@ -69,7 +72,7 @@
     "id": "michael-frank",
     "programId": "stanford-psych",
     "name": "Michael C. Frank",
-    "title": "unknown",
+    "title": "Benjamin Scott Crocker Professor of Human Biology; Professor of Psychology",
     "url": "https://langcog.stanford.edu/",
     "labUrl": "https://langcog.stanford.edu/",
     "research": "Language learning and cognitive development in young children, studied with computational models and large multi-lab data collection. Recent work addresses convenience-sample bias in developmental science, a common approach to demographic data collection with young children across cultures, online versus in-person testing, and evaluating language models with developmental methods.",
@@ -114,10 +117,13 @@
         "url": "https://doi.org/10.1038/s44159-023-00211-x"
       }
     ],
+    "authorIds": [
+      "A5103234894"
+    ],
     "recruiting": "general",
     "recruitingUrl": "https://langcog.stanford.edu/join",
     "recruitingEvidence": "'The Language and Cognition Lab is looking for qualified graduate student applicants.' Applicants should apply to Stanford Psychology and list Mike; the lab does not meet prospective applicants beforehand. No cycle is named.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 4,
@@ -126,7 +132,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Frank's work on convenience-sample bias and a common demographic data standard for child studies sits where Namit's sampling training meets his ESD Lab work harmonizing metadata across developmental studies. The Psychology deadline for the 2027-28 cohort passed on November 20, 2026, so this is a lead for a later cycle or for collaboration.",
+    "fitRationale": "Frank's work on convenience-sample bias and a common demographic data standard for child studies sits where Namit's sampling training meets his ESD Lab work harmonizing metadata across developmental studies.",
     "bridges": [
       {
         "evidenceId": "usc-metadata-governance",
@@ -144,7 +150,7 @@
     "id": "nigam-shah",
     "programId": "stanford-bmds",
     "name": "Nigam H. Shah",
-    "title": "unknown",
+    "title": "Professor of Medicine and of Biomedical Data Science; by courtesy, of Computer Science",
     "url": "https://shahlab.stanford.edu/",
     "labUrl": "https://shahlab.stanford.edu/",
     "research": "Clinical data science that learns from patient-level health data to answer questions at the point of care, with an active effort on safe and ethical AI in medicine (lab page). Recent work benchmarks foundation models on EHR data (EHRSHOT), evaluates LLMs on medical tasks (MedHELM) and argues for recurring local validation of clinical AI.",
@@ -181,10 +187,13 @@
         "url": "https://doi.org/10.1038/s41591-025-04151-2"
       }
     ],
+    "authorIds": [
+      "A5041175834"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://shahlab.stanford.edu/",
     "recruitingEvidence": "The lab home page states no PhD recruiting status.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -193,7 +202,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Shah's case for recurring local validation and his EHR benchmarks fit Namit's pipelines linking clinical research records with longitudinal study data and his evaluation practice. The Stanford Biosciences deadline (December 1, 2026) has passed.",
+    "fitRationale": "Shah's case for recurring local validation and his EHR benchmarks fit Namit's pipelines linking clinical research records with longitudinal study data and his evaluation practice.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-data",
@@ -211,6 +220,9 @@
     "id": "sanmi-koyejo",
     "programId": "stanford-cs",
     "name": "Sanmi Koyejo",
+    "aliases": [
+      "Oluwasanmi Koyejo"
+    ],
     "title": "Assistant Professor of Computer Science",
     "url": "https://cs.stanford.edu/~sanmi/",
     "research": "Trustworthy machine learning and the science of AI evaluation, including whether apparent model abilities are artifacts of how they are measured. Recent work evaluates large language models on medical tasks (MedHELM), reviews how health-care LLM applications are tested, and audits sycophancy.",
@@ -253,10 +265,13 @@
         "url": "https://doi.org/10.1609/aies.v8i1.36598"
       }
     ],
+    "authorIds": [
+      "A5091266570"
+    ],
     "recruiting": "general",
     "recruitingUrl": "https://cs.stanford.edu/~sanmi/new_students.html",
     "recruitingEvidence": "His prospective-students page says CS admissions are by committee and 'it may be helpful to indicate your interest in working with me as part of your application'. No cycle is named.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 4,
@@ -265,7 +280,7 @@
       "training": 4,
       "environment": 5
     },
-    "fitRationale": "Koyejo's argument that some measured LLM abilities come from the metric rather than the model is the AI-evaluation version of the measurement-error questions Namit brings from survey methodology. His ablation, subgroup and bootstrap evaluations at USC and his LLM-versus-MICE paper are direct preparation. The Stanford CS deadline (December 8, 2026) is still open.",
+    "fitRationale": "Koyejo's argument that some measured LLM abilities come from the metric rather than the model is the AI-evaluation version of the measurement-error questions Namit brings from survey methodology. His ablation, subgroup and bootstrap evaluations at USC and his LLM-versus-MICE paper are direct preparation.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-ml",
@@ -283,7 +298,7 @@
     "id": "finale-doshi-velez",
     "programId": "harvard-cs",
     "name": "Finale Doshi-Velez",
-    "title": "unknown",
+    "title": "Herchel Smith Professor in Computer Science",
     "url": "https://finale.seas.harvard.edu/",
     "research": "Machine learning for health and AI-assisted decision making. Recent work deploys an online reinforcement-learning algorithm in an oral-health clinical trial, studies clinician-level heterogeneity in antidepressant treatment and designs explanations that anticipate human misconceptions.",
     "themeIds": [
@@ -318,10 +333,13 @@
         "url": "https://doi.org/10.1145/3706598.3713229"
       }
     ],
-    "recruiting": "unknown",
-    "recruitingUrl": "https://finale.seas.harvard.edu/",
-    "recruitingEvidence": "Her site returned access-denied (403) to automated fetches, so her status was not verified.",
-    "checkedAt": "2026-12-03",
+    "authorIds": [
+      "A5038771285"
+    ],
+    "recruiting": "general",
+    "recruitingUrl": "https://finale.seas.harvard.edu/joining",
+    "recruitingEvidence": "FAQ, 'Are you taking PhD students?': 'I'm open to potentially expanding my lab for students where we have exceptional alignment.' People who write before applying should send a CV, transcript, relevant experience and a research direction. No intake is named.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -330,7 +348,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Doshi-Velez's deployed adaptive interventions rely on the kind of longitudinal behavioral pipelines Namit builds, though his measurement focus is not central to her agenda. Recruiting status is unverified; Harvard CS (December 15, 2026) is open.",
+    "fitRationale": "Doshi-Velez's deployed adaptive interventions rely on the kind of longitudinal behavioral pipelines Namit builds, though his measurement focus is not central to her agenda.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-data",
@@ -385,10 +403,13 @@
         "url": "https://doi.org/10.52202/075280-1176"
       }
     ],
+    "authorIds": [
+      "A5074697940"
+    ],
     "recruiting": "confirmed",
     "recruitingUrl": "https://people.seas.harvard.edu/~flavio/",
     "recruitingEvidence": "His home page states 'I am recruiting Ph.D. students for Fall 2027' and points applicants to the Harvard SEAS admissions website.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 3,
@@ -397,7 +418,7 @@
       "training": 5,
       "environment": 4
     },
-    "fitRationale": "Calmon's privacy-noise calibration and predictive arbitrariness work connects to Namit's teaching in disclosure control and differential privacy and to his subgroup-level model checks; the information-theoretic training would be strongly complementary. He is an EE professor, so confirm whether to apply through CS (GRE optional, December 15, 2026) or another SEAS program; only the CS route was verified.",
+    "fitRationale": "Calmon's privacy-noise calibration and predictive arbitrariness work connects to Namit's teaching in disclosure control and differential privacy and to his subgroup-level model checks; the information-theoretic training would be strongly complementary. He is an EE professor, so confirm whether to apply through CS or another SEAS program.",
     "bridges": [
       {
         "evidenceId": "privacy-instruction",
@@ -450,11 +471,14 @@
         "url": "https://doi.org/10.21203/rs.3.rs-2963888/v1"
       }
     ],
+    "authorIds": [
+      "A5015520086"
+    ],
     "recruiting": "general",
     "recruitingUrl": "https://himalakkaraju.github.io/",
     "recruitingEvidence": "'I am looking for motivated graduate and undergraduate students and postdocs who are broadly interested in trustworthy machine learning and large pre-trained models.' No cycle is named.",
     "seeking": "Students broadly interested in trustworthy machine learning and large pre-trained models.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 4,
@@ -463,7 +487,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Lakkaraju's tests of explanation faithfulness bear on whether LLM outputs can serve as measurements, which Namit's AAPOR and imputation work need. The overlap is narrower than with evaluation-focused groups. Harvard CS (December 15, 2026) is open.",
+    "fitRationale": "Lakkaraju's tests of explanation faithfulness bear on whether LLM outputs can serve as measurements, which Namit's AAPOR and imputation work need. The overlap is narrower than with evaluation-focused groups.",
     "bridges": [
       {
         "evidenceId": "aapor-sentiment",
@@ -512,10 +536,13 @@
         "url": "https://doi.org/10.1371/journal.pdig.0000233"
       }
     ],
-    "recruiting": "unknown",
-    "recruitingUrl": "https://salil.seas.harvard.edu/",
-    "recruitingEvidence": "His site returned access-denied (403) to automated fetches, so his status was not verified.",
-    "checkedAt": "2026-12-03",
+    "authorIds": [
+      "A5016656677"
+    ],
+    "recruiting": "general",
+    "recruitingUrl": "https://salil.seas.harvard.edu/contact",
+    "recruitingEvidence": "Contact page: 'If you are interested in working with me, you should apply to our PhD program and include me among the faculty you list in your application; there is no need to email me in advance'. No intake is named.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -524,7 +551,7 @@
       "training": 5,
       "environment": 4
     },
-    "fitRationale": "Vadhan's differential-privacy research matches Namit's teaching in disclosure control, differential privacy and synthetic data, and his study of how privacy changes analysts' practice links to Namit's researcher-facing tools. Recruiting status is unverified; Harvard CS (December 15, 2026) is open.",
+    "fitRationale": "Vadhan's differential-privacy research matches Namit's teaching in disclosure control, differential privacy and synthetic data, and his study of how privacy changes analysts' practice links to Namit's researcher-facing tools.",
     "bridges": [
       {
         "evidenceId": "privacy-instruction",
@@ -574,10 +601,13 @@
         "url": "https://doi.org/10.1145/3610207"
       }
     ],
+    "authorIds": [
+      "A5057029055"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://koustuv.com/",
     "recruitingEvidence": "The live page has no current recruiting statement; the only one in the page source is a commented-out note about Fall 2025.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 3,
@@ -586,7 +616,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Saha's comparisons of small and large language models on health-related social-media text resemble Namit's AAPOR sentiment comparison, and his causal social-media studies use his inference training. Illinois CS (GRE optional, December 15, 2026) is open, but his recruiting status is unknown.",
+    "fitRationale": "Saha's comparisons of small and large language models on health-related social-media text resemble Namit's AAPOR sentiment comparison, and his causal social-media studies use his inference training.",
     "bridges": [
       {
         "evidenceId": "aapor-sentiment",
@@ -634,10 +664,13 @@
         "url": "https://doi.org/10.1038/s41562-024-01865-0"
       }
     ],
+    "authorIds": [
+      "A5080265907"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://www.deaneckles.com/",
     "recruitingEvidence": "His home page states no PhD recruiting status.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 4,
@@ -646,7 +679,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Eckles's survey-based field experiments connect to Namit's experimental-design and survey training, though measurement and health are not central to his agenda. Whether he can advise through IDSS SES (December 15, 2026) was not verified.",
+    "fitRationale": "Eckles's survey-based field experiments connect to Namit's experimental-design and survey training, though measurement and health are not central to his agenda. Whether he can advise through IDSS SES was not verified.",
     "bridges": [
       {
         "evidenceId": "umd-survey-ms",
@@ -670,13 +703,16 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://idss.mit.edu/staff/fotini-christia-2-3/",
     "recruitingEvidence": "The MIT IDSS directory verifies the appointment. A current-cycle PhD opening was not verified.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5081889692"
+    ]
   },
   {
     "id": "marzyeh-ghassemi",
     "programId": "mit-eecs",
     "name": "Marzyeh Ghassemi",
-    "title": "unknown",
+    "title": "Germeshausen Career Development Professor; Associate Professor, MIT EECS",
     "url": "https://healthyml.org/",
     "labUrl": "https://healthyml.org/",
     "research": "Machine learning that improves health in ways that are robust, private and fair (Healthy ML group). Recent work finds fairness gains in medical imaging models often fail to generalize across settings, analyses subpopulation shift, and co-authors TRIPOD+AI reporting guidance and health-dataset standards.",
@@ -719,10 +755,13 @@
         "url": "https://doi.org/10.1038/s41591-023-02608-w"
       }
     ],
-    "recruiting": "unknown",
+    "authorIds": [
+      "A5070063054"
+    ],
+    "recruiting": "general",
     "recruitingUrl": "https://healthyml.org/",
-    "recruitingEvidence": "The group home page states no PhD recruiting status.",
-    "checkedAt": "2026-12-03",
+    "recruitingEvidence": "Group page: 'Dr. Ghassemi admits PhD students from the MIT EECS, IDSS, and HST pools.' Name the group in your application. No intake is named.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 4,
@@ -731,7 +770,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Ghassemi's work on subgroup performance, dataset standards and fairness under distribution shift is the health-AI core of Namit's trustworthy-ML theme; his subgroup checks and bootstrap intervals and his metadata-governance tooling are relevant preparation. MIT EECS's December 1, 2026 deadline has passed, and her eligibility to advise through IDSS SES was not verified.",
+    "fitRationale": "Ghassemi's work on subgroup performance, dataset standards and fairness under distribution shift is the health-AI core of Namit's trustworthy-ML theme; his subgroup checks and bootstrap intervals and his metadata-governance tooling are relevant preparation. She also admits students from IDSS and HST.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-ml",
@@ -784,10 +823,13 @@
         "url": "https://doi.org/10.48550/arxiv.2212.00219"
       }
     ],
+    "authorIds": [
+      "A5065653386"
+    ],
     "recruiting": "general",
     "recruitingUrl": "https://tamarabroderick.com/",
     "recruitingEvidence": "'To apply to work with me as a PhD student, submit your application to MIT EECS.' She adds that she can advise students accepted to other MIT programs and has advised PhDs in Math, CSB and SES. No cycle is named.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 4,
@@ -796,7 +838,7 @@
       "training": 5,
       "environment": 4
     },
-    "fitRationale": "Broderick asks whether conclusions survive small perturbations of the data, which is Namit's concern with how measurement and missingness choices change results. His bootstrap-based evaluation and nonresponse simulation are good preparation, and her Bayesian robustness methods would deepen his statistics. IDSS SES (GRE optional, December 15, 2026) is open, and she reports advising SES students.",
+    "fitRationale": "Broderick asks whether conclusions survive small perturbations of the data, which is Namit's concern with how measurement and missingness choices change results. His bootstrap-based evaluation and nonresponse simulation are good preparation, and her Bayesian robustness methods would deepen his statistics. She reports advising SES students.",
     "bridges": [
       {
         "evidenceId": "nonresponse-simulation",
@@ -824,8 +866,11 @@
     ],
     "recruiting": "confirmed",
     "recruitingUrl": "https://www.jurgens.people.si.umich.edu/index.html",
-    "recruitingEvidence": "Jurgens advertised Fall 2027 recruiting via the School of Information and CSE. The Information deadline passed December 1; the separate CSE route has a later deadline.",
-    "checkedAt": "2026-12-03"
+    "recruitingEvidence": "Jurgens advertised Fall 2027 recruiting via the School of Information and CSE. Both deadlines have passed: December 1 for Information and December 15 for CSE.",
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5046126345"
+    ]
   },
   {
     "id": "david-jurgens-cse",
@@ -842,7 +887,7 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://www.jurgens.people.si.umich.edu/index.html",
     "recruitingEvidence": "Jurgens explicitly lists Fall 2027 social intelligence recruiting and names both the School of Information and CSE application routes.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "keywords": [
       "NLP",
       "social intelligence",
@@ -876,6 +921,9 @@
         "url": "https://doi.org/10.52202/079017-0501"
       }
     ],
+    "authorIds": [
+      "A5046126345"
+    ],
     "seeking": "Core methodological contributions to NLP this cycle; he especially likes students with a strong computational background and some social-science experience, and admits roughly one student a year.",
     "fitBreakdown": {
       "question": 5,
@@ -885,7 +933,7 @@
       "training": 4,
       "environment": 5
     },
-    "fitRationale": "Jurgens's tests of whether LLMs answer psychometric instruments reliably and simulate subjective judgments are measurement questions Namit already works on. Because he wants core NLP methods contributions this cycle, Namit's statement should lead with a methods question. CSE (December 15, 2026) is open.",
+    "fitRationale": "Jurgens's tests of whether LLMs answer psychometric instruments reliably and simulate subjective judgments are measurement questions Namit already works on. Because he wants core NLP methods contributions this cycle, Namit's statement should lead with a methods question.",
     "bridges": [
       {
         "evidenceId": "nonresponse-simulation",
@@ -944,10 +992,13 @@
         "url": "https://doi.org/10.1038/s41591-024-02870-6"
       }
     ],
+    "authorIds": [
+      "A5055037967"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://web.eecs.umich.edu/~wiensj/",
     "recruitingEvidence": "Her home page states no PhD recruiting status.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -956,7 +1007,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Wiens's evaluation of when clinical models actually help, including a randomized survey-experiment design, joins Namit's model-evaluation practice with his survey-experiment training. Michigan CSE's deadline (December 15, 2026 per the catalog) is still open.",
+    "fitRationale": "Wiens's evaluation of when clinical models actually help, including a randomized survey-experiment design, joins Namit's model-evaluation practice with his survey-experiment training.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-ml",
@@ -982,10 +1033,13 @@
       "responsible-ai",
       "data-systems"
     ],
-    "recruiting": "closed",
+    "recruiting": "confirmed",
     "recruitingUrl": "https://pixail.engin.umich.edu/opening.html",
-    "recruitingEvidence": "The lab advertised funded Fall 2027 openings via Biomedical Engineering and ECE. Michigan BME's December 1 application deadline has passed.",
-    "checkedAt": "2026-12-03"
+    "recruitingEvidence": "Lab openings page: 'several PhD openings (Fall 2027)', with a funding package. Michigan BME's December 1 deadline has passed.",
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5012103990"
+    ]
   },
   {
     "id": "libby-hemphill",
@@ -1028,10 +1082,13 @@
         "url": "https://doi.org/10.1145/3643829"
       }
     ],
+    "authorIds": [
+      "A5077179813"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://www.libbyh.com/",
     "recruitingEvidence": "Her home page states no PhD recruiting status.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 4,
@@ -1040,7 +1097,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Hemphill's two strands, LLMs as social-science measurement tools and research data infrastructure, match Namit's LLM-measurement research and his CKAN catalog and REDCap metadata work. The School of Information deadline (December 1, 2026) has passed.",
+    "fitRationale": "Hemphill's two strands, LLMs as social-science measurement tools and research data infrastructure, match Namit's LLM-measurement research and his CKAN catalog and REDCap metadata work.",
     "bridges": [
       {
         "evidenceId": "umd-ckan",
@@ -1068,13 +1125,17 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://web.eecs.umich.edu/~linmacse/",
     "recruitingEvidence": "Ma's university-hosted page advertises one PhD opening starting Fall 2027 for agentic data analysis.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5072023220",
+      "A5133270313"
+    ]
   },
   {
     "id": "ahmed-alaa",
     "programId": "berkeley-cph",
     "name": "Ahmed M. Alaa",
-    "title": "unknown",
+    "title": "Assistant Professor, Berkeley EECS",
     "url": "https://computationalhealth.ucsf.edu/2026-recruitment-page/",
     "research": "Machine learning and statistics for clinical medicine, including evaluation of LLMs as clinical agents and uncertainty quantification. A 2025 paper argues that medical LLM benchmarks should prioritize construct validity, and earlier work develops conformal meta-learners for individual treatment effects.",
     "themeIds": [
@@ -1110,11 +1171,14 @@
         "url": "https://doi.org/10.52202/075280-2065"
       }
     ],
+    "authorIds": [
+      "A5014596965"
+    ],
     "recruiting": "confirmed",
     "recruitingUrl": "https://computationalhealth.ucsf.edu/2026-recruitment-page/",
     "recruitingEvidence": "Listed on the CPH 'Faculty Recruiting for CPH PhD Students' page for the 2027-2028 PhD application cycle (Fall 2027 entry), with 'Machine learning and/or statistics' as the background sought.",
     "seeking": "Machine learning and/or statistics.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 4,
@@ -1123,7 +1187,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Alaa's argument that medical LLM benchmarks need construct validity is the measurement framing Namit brings from survey methodology, and conformal and treatment-effect methods would add statistical depth. The CPH deadline (December 1, 2026) has passed.",
+    "fitRationale": "Alaa's argument that medical LLM benchmarks need construct validity is the measurement framing Namit brings from survey methodology, and conformal and treatment-effect methods would add statistical depth.",
     "bridges": [
       {
         "evidenceId": "umd-survey-ms",
@@ -1184,10 +1248,13 @@
         "url": "https://doi.org/10.1001/jama.2024.28517"
       }
     ],
+    "authorIds": [
+      "A5017768355"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://www.avifeller.com/",
     "recruitingEvidence": "His home page states no PhD recruiting status.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 5,
@@ -1196,7 +1263,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Feller's calibration and balancing weights extend Namit's survey-weighting and sampling training into causal inference, and his cross-cohort effect-size and missingness comparisons are relevant preparation. Berkeley Statistics' deadline (December 1, 2026) has passed; his public-policy appointment may offer a second route, which was not checked.",
+    "fitRationale": "Feller's calibration and balancing weights extend Namit's survey-weighting and sampling training into causal inference, and his cross-cohort effect-size and missingness comparisons are relevant preparation. His public-policy appointment may offer a second route, which was not checked.",
     "bridges": [
       {
         "evidenceId": "detroit-sampling",
@@ -1225,14 +1292,18 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://www.ischool.berkeley.edu/people/deirdre-mulligan",
     "recruitingEvidence": "The official school profile verifies the appointment and lists advised doctoral students. A current-cycle opening was not verified.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5067690491",
+      "A5005233096"
+    ]
   },
   {
     "id": "emma-pierson",
     "programId": "berkeley-cph",
     "name": "Emma Pierson",
     "title": "Assistant Professor of Electrical Engineering and Computer Sciences",
-    "url": "https://www2.eecs.berkeley.edu/Faculty/Homepages/emmap.html",
+    "url": "https://www2.eecs.berkeley.edu/Faculty/Homepages/emmapierson.html",
     "research": "Machine learning and causal methods for identifying inequities in health and society, including how medical data and decision processes affect patient groups differently.",
     "themeIds": [
       "health",
@@ -1242,7 +1313,10 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://computationalhealth.ucsf.edu/2026-recruitment-page/",
     "recruitingEvidence": "The joint Berkeley/UCSF program listed Pierson as recruiting for Fall 2027. Its December 1 application deadline has passed.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5067807487"
+    ]
   },
   {
     "id": "emma-pierson-eecs",
@@ -1256,10 +1330,13 @@
       "causal",
       "responsible-ai"
     ],
-    "recruiting": "general",
+    "recruiting": "confirmed",
     "recruitingUrl": "https://people.eecs.berkeley.edu/~emmapierson/joining_our_group.html",
-    "recruitingEvidence": "Pierson advertised Fall 2027 recruiting through EECS and Computational Precision Health. The Berkeley EECS application deadline passed December 1.",
-    "checkedAt": "2026-12-03"
+    "recruitingEvidence": "Group page: 'I am recruiting PhD students this cycle (to start in Fall 2027)!' The Berkeley EECS deadline, December 1, has passed.",
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5067807487"
+    ]
   },
   {
     "id": "ida-sim",
@@ -1275,7 +1352,10 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://computationalhealth.ucsf.edu/2026-recruitment-page/",
     "recruitingEvidence": "The joint program listed Sim as recruiting for Fall 2027. Its December 1 application deadline has passed.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5088317099"
+    ]
   },
   {
     "id": "irene-chen",
@@ -1323,11 +1403,14 @@
         "url": "https://doi.org/10.1038/s41591-024-03470-0"
       }
     ],
+    "authorIds": [
+      "A5081135036"
+    ],
     "recruiting": "confirmed",
     "recruitingUrl": "https://computationalhealth.ucsf.edu/2026-recruitment-page/",
     "recruitingEvidence": "The CPH 'Faculty Recruiting for CPH PhD Students' page for the 2027-2028 PhD application cycle (Fall 2027 entry) lists Chen: 'This cycle, I'm looking for prospective students and postdocs who are interested in either: (1) core ML methods particularly around data quality or evaluation, or (2) developing AI methods to improve healthcare including modeling clinical/health data.'",
     "seeking": "Core ML methods on data quality or evaluation, or AI methods that improve health care, including modeling clinical and health data.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 4,
@@ -1336,7 +1419,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Chen explicitly wants students working on data quality or evaluation, and her finding that children are underrepresented in medical imaging data is close to Namit's developmental data work. His evaluation practice and metadata governance are concrete preparation. The CPH deadline (December 1, 2026) has passed, so this is a strong lead for a later cycle.",
+    "fitRationale": "Chen explicitly wants students working on data quality or evaluation, and her finding that children are underrepresented in medical imaging data is close to Namit's developmental data work. His evaluation practice and metadata governance are concrete preparation.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-ml",
@@ -1354,8 +1437,8 @@
     "id": "jean-feng",
     "programId": "berkeley-cph",
     "name": "Jean Feng",
-    "title": "Faculty, UCSF Department of Epidemiology and Biostatistics; affiliated with Computational Precision Health (title not re-verified)",
-    "url": "https://jjfeng.github.io/",
+    "title": "Associate Professor, UCSF Department of Epidemiology and Biostatistics; UCSF-UC Berkeley Computational Precision Health",
+    "url": "https://www.jeanfeng.com/",
     "research": "Methods for safe, reliable and interpretable clinical AI, including real-world monitoring of deployed models and detection of performance decay and algorithmic bias. She is a PI in the UCSF-Stanford CERSI and works with the FDA on AI safety and reliability.",
     "themeIds": [
       "responsible-ai",
@@ -1396,10 +1479,13 @@
         "url": "https://doi.org/10.1001/jama.2025.3046"
       }
     ],
+    "authorIds": [
+      "A5051492770"
+    ],
     "recruiting": "unknown",
-    "recruitingUrl": "https://jjfeng.github.io/",
-    "recruitingEvidence": "Homepage opened; No recruiting statement found on the page opened. The joint Berkeley-UCSF CPH Fall 2027 deadline (Dec 1, 2026) has passed, and CPH does not consider GRE scores.",
-    "checkedAt": "2026-12-03",
+    "recruitingUrl": "https://www.jeanfeng.com/joining.html",
+    "recruitingEvidence": "The 'join' page offers staff and postdoctoral positions only and names no PhD opening. The joint program's December 1 deadline has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 5,
@@ -1426,7 +1512,7 @@
     "id": "jenna-burrell",
     "programId": "berkeley-info",
     "name": "Jenna Burrell",
-    "title": "Affiliated faculty, School of Information",
+    "title": "Adjunct Professor, School of Information; professor there until 2022",
     "url": "https://www.ischool.berkeley.edu/people/jenna-burrell",
     "research": "Algorithmic fairness, opacity, and social dimensions of technical infrastructure. Her work is a useful research reference for AI governance.",
     "themeIds": [
@@ -1435,14 +1521,17 @@
     ],
     "recruiting": "closed",
     "recruitingUrl": "https://www.ischool.berkeley.edu/people/jenna-burrell",
-    "recruitingEvidence": "Her official Berkeley profile explicitly says she is unavailable to advise new doctoral students.",
-    "checkedAt": "2026-12-03"
+    "recruitingEvidence": "Left the regular faculty in 2022. Profile: 'I am not currently available to advise new and incoming PhD students.'",
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5060940190"
+    ]
   },
   {
     "id": "peter-washington",
     "programId": "berkeley-cph",
     "name": "Peter Washington",
-    "title": "unknown",
+    "title": "Assistant Professor of Medicine, UCSF",
     "url": "https://computationalhealth.ucsf.edu/2026-recruitment-page/",
     "research": "Machine learning for behavioral and mental health with mobile devices and wearable biosensors. Recent work reviews data science for the neuropsychiatric phenotype of autism, profiles a pediatric facial-expression classifier on mobile devices and compares personalized and generalized emotion recognition from consumer wearables.",
     "themeIds": [
@@ -1484,11 +1573,14 @@
         "url": "https://doi.org/10.3390/bios15040202"
       }
     ],
+    "authorIds": [
+      "A5037490912"
+    ],
     "recruiting": "confirmed",
     "recruitingUrl": "https://computationalhealth.ucsf.edu/2026-recruitment-page/",
     "recruitingEvidence": "Listed on the CPH 'Faculty Recruiting for CPH PhD Students' page for the 2027-2028 PhD application cycle (Fall 2027 entry), seeking 'Experience with AI and ML in behavioral studies and interventions.'",
     "seeking": "Experience with AI and ML in behavioral studies and interventions.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -1497,7 +1589,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Washington's autism digital-phenotyping and wearable sensing work is the closest domain match to Namit's ESD Lab role aligning clinical records with biosignal streams and comparing sequence models on developmental data. The CPH deadline (December 1, 2026) has passed; OpenAlex also lists the University of Hawaii, so confirm his current appointment.",
+    "fitRationale": "Washington's autism digital-phenotyping and wearable sensing work is the closest domain match to Namit's ESD Lab role aligning clinical records with biosignal streams and comparing sequence models on developmental data.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-data",
@@ -1527,7 +1619,10 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://computationalhealth.ucsf.edu/2026-recruitment-page/",
     "recruitingEvidence": "The joint program named Chang as recruiting for Fall 2027 in AI, health, and human behavior. Its December 1 application deadline has passed.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5046445911"
+    ]
   },
   {
     "id": "aylin-caliskan",
@@ -1541,10 +1636,14 @@
       "social",
       "survey"
     ],
-    "recruiting": "unknown",
+    "recruiting": "confirmed",
     "recruitingUrl": "https://ischool.uw.edu/programs/phd/people/faculty",
-    "recruitingEvidence": "The iSchool identified Caliskan as seeking doctoral students. Its December 2 Fall 2027 application deadline has passed.",
-    "checkedAt": "2026-12-03"
+    "recruitingEvidence": "The iSchool lists Caliskan under 'Faculty Currently Seeking Ph.D. Students' for the 2027-28 school year (Fall 2027 entry). Caliskan's advising page agrees: 'I will be admitting Ph.D. students for the 2027-2028 academic year.' The December 2 deadline has passed.",
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5101545719"
+    ],
+    "labUrl": "https://faculty.washington.edu/aylin/"
   },
   {
     "id": "tim-althoff",
@@ -1593,11 +1692,14 @@
         "url": "https://doi.org/10.1038/s41398-023-02592-2"
       }
     ],
+    "authorIds": [
+      "A5033639139"
+    ],
     "recruiting": "general",
     "recruitingUrl": "https://homes.cs.washington.edu/~althoff/",
     "recruitingEvidence": "'Dear prospective PhD students, every year I look for a small number of PhD students to recruit into our group and this is also true this year.' The page names no specific cycle.",
     "seeking": "Students with a background and/or interest in deep learning, causal inference, data science and mobile health.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -1606,7 +1708,7 @@
       "training": 4,
       "environment": 5
     },
-    "fitRationale": "Althoff's question of whether language models actually help time-series tasks mirrors Namit's ablation-based comparison of CNN-LSTM and transformer models on longitudinal developmental data, and the mobile-health focus fits his biosignal pipelines. The Allen School deadline (December 15, 2026) is still open, and GRE scores are not considered.",
+    "fitRationale": "Althoff's question of whether language models actually help time-series tasks mirrors Namit's ablation-based comparison of CNN-LSTM and transformer models on longitudinal developmental data, and the mobile-health focus fits his biosignal pipelines.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-ml",
@@ -1632,10 +1734,13 @@
       "data-systems",
       "social"
     ],
-    "recruiting": "unknown",
+    "recruiting": "confirmed",
     "recruitingUrl": "https://ischool.uw.edu/programs/phd/people/faculty",
-    "recruitingEvidence": "The iSchool identified Pratt as seeking doctoral students. Its December 2 Fall 2027 application deadline has passed.",
-    "checkedAt": "2026-12-03"
+    "recruitingEvidence": "The iSchool lists Pratt under 'Faculty Currently Seeking Ph.D. Students' for the 2027-28 school year (Fall 2027 entry). The December 2 deadline has passed.",
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5064800403"
+    ]
   },
   {
     "id": "hyunseung-kang",
@@ -1651,7 +1756,10 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://stat.wisc.edu/staff/kang-hyunseung/",
     "recruitingEvidence": "Wisconsin verifies the statistics appointment. A faculty opening was not verified and the Fall 2027 Statistics PhD deadline has passed.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5084062360"
+    ]
   },
   {
     "id": "junjie-hu",
@@ -1676,7 +1784,7 @@
     "recruitingUrl": "https://junjiehu.github.io/",
     "recruitingEvidence": "Fall 2027: his home page (updated Aug 15, 2026) says 'I am looking for creative and curiosity-driven PhD students to join our lab in the fall of 2027' and asks applicants to apply to the CS program and name him in the application and research statement.",
     "seeking": "Creative, curiosity-driven students who have read his recent papers; apply to CS and mention him in the application and research statement.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -1685,20 +1793,23 @@
       "training": 4,
       "environment": 5
     },
-    "fitRationale": "Hu is explicitly recruiting for Fall 2027 through Wisconsin CS (December 15, 2026, still open), and his Biostatistics and Medical Informatics appointment adds a health angle. The overlap is moderate: Namit would need to frame LLM-based measurement across diverse populations as an NLP robustness question. His recent papers were not retrieved here because his OpenAlex profile is merged with other authors.",
+    "fitRationale": "His Biostatistics and Medical Informatics appointment adds a health angle. The overlap is moderate: Namit would need to frame LLM-based measurement across diverse populations as an NLP robustness question.",
     "bridges": [
       {
         "evidenceId": "aapor-sentiment",
         "facultyWork": "Research agenda on AI that communicates with people from diverse sociolinguistic backgrounds (home page)",
         "angle": "Evaluate how LLM-based sentiment and survey coding accuracy varies across dialects and demographic groups."
       }
+    ],
+    "authorIds": [
+      "A5085263462"
     ]
   },
   {
     "id": "kris-sankaran",
     "programId": "wisc-stats",
     "name": "Kris Sankaran",
-    "title": "unknown",
+    "title": "Assistant Professor of Statistics",
     "url": "https://measurement-and-microbes.org/",
     "labUrl": "https://measurement-and-microbes.org/",
     "research": "Statistical foundations of microbiome analysis, using visualization, simulation and representation learning to support discovery from high-throughput microbial data (lab page). Recent work sets data-science principles for interpretable and explainable AI and builds semisynthetic simulations to benchmark analyses.",
@@ -1734,10 +1845,13 @@
         "url": "https://doi.org/10.1128/spectrum.01131-24"
       }
     ],
+    "authorIds": [
+      "A5083577035"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://measurement-and-microbes.org/",
     "recruitingEvidence": "The lab page advertises a postdoc opening and states no PhD recruiting status.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -1746,7 +1860,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Sankaran's simulation-based benchmarking and interpretability principles fit Namit's evaluation practice, but the microbiome domain is distant from his developmental and survey work. Wisconsin Statistics' deadline (December 1, 2026) has passed.",
+    "fitRationale": "Sankaran's simulation-based benchmarking and interpretability principles fit Namit's evaluation practice, but the microbiome domain is distant from his developmental and survey work.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-ml",
@@ -1801,10 +1915,13 @@
         "url": "https://doi.org/10.14778/3611479.3611498"
       }
     ],
+    "authorIds": [
+      "A5103209063"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://bsalimi.github.io/",
     "recruitingEvidence": "His home page states no PhD recruiting status.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -1813,7 +1930,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Salimi's causal data integration and pipeline debugging formalize what Namit does when harmonizing study metadata and aligning clinical records with longitudinal streams. The HDSI deadline (December 2, 2026) has passed; he lists a CSE affiliate appointment, but whether CSE applicants can work with him was not verified.",
+    "fitRationale": "Salimi's causal data integration and pipeline debugging formalize what Namit does when harmonizing study metadata and aligning clinical records with longitudinal streams. He lists a CSE affiliate appointment, but whether CSE applicants can work with him was not verified.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-data",
@@ -1873,11 +1990,14 @@
         "url": "https://doi.org/10.48550/arxiv.2412.07992"
       }
     ],
+    "authorIds": [
+      "A5040537492"
+    ],
     "recruiting": "general",
     "recruitingUrl": "https://www.berkustun.com/join/",
     "recruitingEvidence": "His prospective-applicants page says: 'I take PhD students through two programs at UCSD, so please apply to both the Data Science PhD and the Computer Science PhD.' No cycle is named.",
     "seeking": "Applicants who have read one of his papers fully, then complete his prospective-student form.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -1886,7 +2006,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Ustun's work on predictive multiplicity and personalization harms asks whether model conclusions hold for every subgroup, which extends Namit's subgroup checks on developmental models. He takes students through both HDSI and CSE; the CSE deadline (December 16, 2026) is still open.",
+    "fitRationale": "Ustun's work on predictive multiplicity and personalization harms asks whether model conclusions hold for every subgroup, which extends Namit's subgroup checks on developmental models. He takes students through both HDSI and CSE.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-ml",
@@ -1947,11 +2067,14 @@
         "url": "https://doi.org/10.1145/3686970"
       }
     ],
+    "authorIds": [
+      "A5032046097"
+    ],
     "recruiting": "confirmed",
     "recruitingUrl": "https://www.haojianj.in/",
     "recruitingEvidence": "Updated 09/29/2026: 'I am recruiting three PhD students to join my group in Fall 2027, focusing on building and deploying usable systems.' Applicants need not contact him first and should select his name in the HDSI/CSE application portal.",
     "seeking": "Builders of usable systems; students who show perseverance and creativity after setbacks, work independently and take responsibility for their learning (prospective page).",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -1960,7 +2083,7 @@
       "training": 4,
       "environment": 5
     },
-    "fitRationale": "Jin's participant-simulation benchmark and LLM-generated assessment items are measurement problems that Namit's survey training and LLM-imputation paper address, and his privacy work connects to Namit's disclosure-control teaching. He is recruiting three students for Fall 2027; UCSD CSE's deadline (December 16, 2026) is still open, while HDSI's (December 2) has passed.",
+    "fitRationale": "Jin's participant-simulation benchmark and LLM-generated assessment items are measurement problems that Namit's survey training and LLM-imputation paper address, and his privacy work connects to Namit's disclosure-control teaching.",
     "bridges": [
       {
         "evidenceId": "psid-question-selection",
@@ -1989,7 +2112,10 @@
     "recruiting": "general",
     "recruitingUrl": "https://roseyu.com/prospective.html",
     "recruitingEvidence": "The lab invites applications from prospective PhD students interested in machine learning without specifying a cycle.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5057778679"
+    ]
   },
   {
     "id": "allison-koenecke",
@@ -2005,9 +2131,12 @@
       "health"
     ],
     "recruiting": "unknown",
-    "recruitingUrl": "https://infosci.cornell.edu/phd-information-science/apply",
-    "recruitingEvidence": "The lab shows current Information Science doctoral advisees. The program's December 1 Fall 2027 deadline has passed.",
-    "checkedAt": "2026-12-03"
+    "recruitingUrl": "https://koenecke.infosci.cornell.edu/",
+    "recruitingEvidence": "No recruiting statement was found on the homepage. The program's December 1 deadline has passed.",
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5087471530"
+    ]
   },
   {
     "id": "yifan-peng",
@@ -2024,7 +2153,10 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://penglab.weill.cornell.edu/news/phd-opportunities-fall-2027",
     "recruitingEvidence": "The Weill Cornell lab advertises one Fall 2027 doctoral position through Cornell Systems Engineering and gives January 15, 2027 as the application deadline.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5085113833"
+    ]
   },
   {
     "id": "bryan-wilder",
@@ -2054,10 +2186,13 @@
         "url": "https://bryanwilder.github.io/"
       }
     ],
+    "authorIds": [
+      "A5079207566"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://bryanwilder.github.io/",
     "recruitingEvidence": "His home page states no PhD recruiting status.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -2066,7 +2201,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Wilder's work on valid AI-supported decisions and rigorous impact evaluation in health and policy settings fits Namit's causal and health themes. Recruiting status and the MLD GRE policy are unknown; the CMU SCS deadline (December 9, 2026) is open.",
+    "fitRationale": "Wilder's work on valid AI-supported decisions and rigorous impact evaluation in health and policy settings fits Namit's causal and health themes.",
     "bridges": [
       {
         "evidenceId": "michigan-geospatial",
@@ -2090,7 +2225,10 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://haiyizhu.com/",
     "recruitingEvidence": "Zhu explicitly invites Fall 2027 PhD applicants to name her in their Carnegie Mellon HCI application.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5051842323"
+    ]
   },
   {
     "id": "hoda-heidari",
@@ -2113,7 +2251,7 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://www.cs.cmu.edu/~hheidari/",
     "recruitingEvidence": "Her home page states no PhD recruiting status.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 3,
@@ -2122,13 +2260,16 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Heidari's focus on evaluating the risks and benefits of general-purpose AI is where Namit's measurement-validity training could contribute. Recruiting status is unknown and recent works were not retrieved; the CMU SCS deadline (December 9, 2026) is open.",
+    "fitRationale": "Heidari's focus on evaluating the risks and benefits of general-purpose AI is where Namit's measurement-validity training could contribute.",
     "bridges": [
       {
         "evidenceId": "umd-survey-ms",
         "facultyWork": "Current focus on evaluating risks and benefits of general-purpose AI (home page)",
         "angle": "Bring survey-measurement validity concepts to the design of risk-and-benefit evaluations of general-purpose AI."
       }
+    ],
+    "authorIds": [
+      "A5037735812"
     ]
   },
   {
@@ -2145,7 +2286,10 @@
     "recruiting": "general",
     "recruitingUrl": "https://fsdatalab.github.io/join/",
     "recruitingEvidence": "The lab advertises PhD hiring through Carnegie Mellon's CSD or HCII programs. Fall 2027 is the faculty appointment start; the lab page does not give a separate doctoral intake explicitly.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5023956968"
+    ]
   },
   {
     "id": "shreya-shankar-hci",
@@ -2161,7 +2305,10 @@
     "recruiting": "general",
     "recruitingUrl": "https://fsdatalab.github.io/join/",
     "recruitingEvidence": "The lab advertises PhD hiring through Carnegie Mellon's CSD or HCII programs. Fall 2027 is the faculty appointment start; the lab page does not give a separate doctoral intake explicitly.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5023956968"
+    ]
   },
   {
     "id": "steven-wu",
@@ -2186,7 +2333,7 @@
     "recruitingUrl": "https://zstevenwu.com/prospective.html",
     "recruitingEvidence": "'I am always looking for talented students.' He takes PhD students through several SCS programs (Societal Computing, MLD, CSD, RI, HCII), encourages applying to more than one and naming him in the personal statement. No cycle is named.",
     "seeking": "Talented students; mention him in the personal statement of any SCS program.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 4,
@@ -2195,7 +2342,7 @@
       "training": 5,
       "environment": 4
     },
-    "fitRationale": "Wu's stated focus on privacy, uncertainty quantification and reliable evaluation and risk measurement of AI closely matches Namit's trustworthy-ML theme and his differential-privacy teaching. CMU SCS's final deadline (December 9, 2026) is still open; Societal Computing's public page does not state its GRE policy. Recent works were not retrieved here.",
+    "fitRationale": "Wu's stated focus on privacy, uncertainty quantification and reliable evaluation and risk measurement of AI closely matches Namit's trustworthy-ML theme and his differential-privacy teaching.",
     "bridges": [
       {
         "evidenceId": "privacy-instruction",
@@ -2207,6 +2354,9 @@
         "facultyWork": "Research on reliable evaluation and risk measurement of AI systems (home page)",
         "angle": "Develop uncertainty-aware evaluation reports for developmental models that bound subgroup risk."
       }
+    ],
+    "authorIds": [
+      "A5001070941"
     ]
   },
   {
@@ -2221,10 +2371,13 @@
       "health",
       "data-systems"
     ],
-    "recruiting": "unknown",
-    "recruitingUrl": "https://faculty.ist.psu.edu/vhonavar/affiliations.html",
-    "recruitingEvidence": "Honavar identifies himself as a professor in Penn State's Informatics PhD program. An individual Fall 2027 opening was not verified.",
-    "checkedAt": "2026-12-03"
+    "recruiting": "general",
+    "recruitingUrl": "https://faculty.ist.psu.edu/vhonavar/note.html",
+    "recruitingEvidence": "His 'Note to Prospective Students' welcomes applicants and asks them to mention his lab in the statement of objectives. He cannot answer routine email questions. No intake is named.",
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5004737962"
+    ]
   },
   {
     "id": "elizabeth-ogburn",
@@ -2241,7 +2394,10 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://publichealth.jhu.edu/faculty/2877/elizabeth-l-ogburn",
     "recruitingEvidence": "Johns Hopkins verifies the biostatistics appointment. An individual Fall 2027 opening was not verified. The Biostatistics PhD's December 1 application deadline has passed.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5015192061"
+    ]
   },
   {
     "id": "ilya-shpitser",
@@ -2286,10 +2442,13 @@
         "url": "https://www.cs.jhu.edu/~ilyas/"
       }
     ],
+    "authorIds": [
+      "A5023769354"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://www.cs.jhu.edu/~ilyas/",
     "recruitingEvidence": "Homepage scanned; no recruiting statement found.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 4,
@@ -2316,7 +2475,7 @@
     "id": "mark-dredze",
     "programId": "jhu-cs",
     "name": "Mark Dredze",
-    "title": "Faculty, Department of Computer Science (exact title not re-verified)",
+    "title": "John C. Malone Professor of Computer Science",
     "url": "https://www.cs.jhu.edu/~mdredze/",
     "labUrl": "https://www.cs.jhu.edu/~mdredze/",
     "research": "NLP and LLM evaluation with applications in medicine and public health. Current work includes a diagnostic framework for LLM knowledge conflicts and a study finding that traditional and LLM-based metrics 'agree poorly with human judgment' for personalized summaries. His group has long-running public-health projects on vaccination, HIV, tobacco and infectious disease.",
@@ -2337,7 +2496,7 @@
     "recruitingUrl": "https://www.cs.jhu.edu/~mdredze/join/",
     "recruitingEvidence": "Join page: 'Are you interested in joining my research group as a PhD student? Great!' He adds that 'Emailing me directly will not help your application.' No cycle named.",
     "seeking": "The join page explains how he advises and lays out a five-year plan (coursework and a research project in year 1, a completed project in year 2).",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -2358,6 +2517,9 @@
         "facultyWork": "Public-health NLP projects on vaccination, HIV, tobacco and infectious disease",
         "angle": "Link social-media health signals to tract-level social-determinant data and model coverage and missingness by rural and urban setting."
       }
+    ],
+    "authorIds": [
+      "A5024437840"
     ]
   },
   {
@@ -2390,11 +2552,14 @@
         "url": "https://www.ziangxiao.com/"
       }
     ],
-    "recruiting": "general",
+    "authorIds": [
+      "A5083645580"
+    ],
+    "recruiting": "unknown",
     "recruitingUrl": "https://www.ziangxiao.com/",
-    "recruitingEvidence": "Homepage: 'I am recruiting one PhD student this coming cycle to work on HCI and behavioral change.' The cycle is not named, so this is not counted as confirmed, though the wording points to the current cycle.",
+    "recruitingEvidence": "The homepage no longer carries the opening it showed on December 3 ('I am recruiting one PhD student this coming cycle'). The December 15 deadline has passed.",
     "seeking": "One PhD student to work on HCI and behavioral change.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -2416,7 +2581,7 @@
     "id": "craig-enders",
     "programId": "ucla-psych",
     "name": "Craig Enders",
-    "title": "Professor and Area Chair of Quantitative Psychology, Department of Psychology",
+    "title": "Professor; Area Chair of Quantitative Psychology",
     "url": "https://www.psych.ucla.edu/faculty-page/cenders/",
     "labUrl": "https://www.appliedmissingdata.com/",
     "research": "Missing-data methodology, especially multiple imputation and Bayesian estimation. He leads Blimp, which began as a multiple-imputation program and now offers general-purpose Bayesian estimation for single-level and two- or three-level regression models with or without missing data, including interactive and polynomial effects.",
@@ -2434,8 +2599,8 @@
     ],
     "recruiting": "unknown",
     "recruitingUrl": "https://www.psych.ucla.edu/faculty-page/cenders/",
-    "recruitingEvidence": "Faculty page checked; no recruiting statement found. UCLA Psychology's admissions page could not be located (404), so the route is unverified.",
-    "checkedAt": "2026-12-03",
+    "recruitingEvidence": "No recruiting statement was found on the faculty page. The Quantitative area's Fall 2027 deadline, December 1, has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 5,
@@ -2444,7 +2609,7 @@
       "training": 5,
       "environment": 3
     },
-    "fitRationale": "Strongest topical match. Namit's working paper benchmarks LLM in-context learning against MICE for item nonresponse, and Enders builds model-based imputation (Blimp) for multilevel data. Namit's longitudinal developmental cohorts are a natural multilevel testbed. The UCLA Psychology route, deadline and GRE policy were not verified.",
+    "fitRationale": "Strongest topical match. Namit's working paper benchmarks LLM in-context learning against MICE for item nonresponse, and Enders builds model-based imputation (Blimp) for multilevel data. Namit's longitudinal developmental cohorts are a natural multilevel testbed.",
     "bridges": [
       {
         "evidenceId": "nonresponse-simulation",
@@ -2456,6 +2621,9 @@
         "facultyWork": "Enders, Du & Keller (2020), model-based imputation for multilevel regression with random coefficients, interactions and non-linear terms",
         "angle": "Impute missing repeated measures in longitudinal developmental cohorts with random-coefficient models and measure downstream bias in cross-cohort effect sizes."
       }
+    ],
+    "authorIds": [
+      "A5024721220"
     ]
   },
   {
@@ -2480,7 +2648,7 @@
     "recruitingUrl": "https://web.cs.ucla.edu/~kwchang/",
     "recruitingEvidence": "Homepage: 'We are looking for PhD students and postdocs interested in foundation models, scientific agents, and trustworthy AI.' No cycle named.",
     "seeking": "Interest in foundation models, scientific agents, and trustworthy AI.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -2496,6 +2664,9 @@
         "facultyWork": "TrustNLP workshop series (organizer, 2020-2026)",
         "angle": "Evaluate calibration and subgroup error of LLM-based survey imputation as a trustworthy-NLP problem."
       }
+    ],
+    "authorIds": [
+      "A5087096372"
     ]
   },
   {
@@ -2532,10 +2703,13 @@
         "url": "https://saadiagabriel.com/"
       }
     ],
+    "authorIds": [
+      "A5015792268"
+    ],
     "recruiting": "confirmed",
     "recruitingUrl": "https://saadiagabriel.com/",
     "recruitingEvidence": "Homepage: 'Fall 2027: I am recruiting a PhD student for Fall 2027 (apply to the UCLA CS PhD program by Dec 15 and mention me in the application).' She cannot answer individual emails.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 3,
@@ -2598,11 +2772,14 @@
         "url": "https://hal3.name/docs/#daume26blame"
       }
     ],
-    "recruiting": "unknown",
+    "authorIds": [
+      "A5019928111"
+    ],
+    "recruiting": "general",
     "recruitingUrl": "https://users.umiacs.umd.edu/~hal3/faq.html",
-    "recruitingEvidence": "His FAQ asks prospective students to read it before emailing and explains first-year TA funding and later RA funding. It does not say whether he is taking students this cycle.",
+    "recruitingEvidence": "FAQ: 'On average, I expected to take one new student per year.' List him as first or second choice and NLP as your area. He asks people to read the FAQ before emailing, to write the email themselves, and gives a subject-line rule there. No intake is named.",
     "seeking": "FAQ: write any email yourself; he says he does not care about classes; admission depends on being able to secure an RA after year one.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 3,
@@ -2640,7 +2817,7 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://www.cs.umd.edu/~hanshao/",
     "recruitingEvidence": "Shao explicitly advertises Fall 2027 PhD recruiting through UMD Computer Science, which sets a December 4 deadline.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "labUrl": "https://www.cs.umd.edu/~hanshao/",
     "keywords": [
       "machine learning theory",
@@ -2669,15 +2846,19 @@
         "facultyWork": "Theoretical foundations of AI evaluation (current research focus on homepage)",
         "angle": "Design sample-efficient evaluations of subgroup performance when labeled developmental data are scarce."
       }
+    ],
+    "authorIds": [
+      "A5125390537",
+      "A5074202131"
     ]
   },
   {
     "id": "jordan-boyd-graber",
     "programId": "umd-cs",
     "name": "Jordan Boyd-Graber",
-    "title": "Faculty, UMD Computer Science and UMIACS (exact title not re-verified)",
-    "url": "https://users.umiacs.umd.edu/~jbg/",
-    "labUrl": "https://users.umiacs.umd.edu/~jbg/",
+    "title": "Professor, Nanyang Technological University (Singapore); still affiliated with UMD Computer Science",
+    "url": "https://users.umiacs.umd.edu/~ying/",
+    "labUrl": "https://users.umiacs.umd.edu/~ying/",
     "research": "Question answering and evaluating AI against humans. Recent work argues that AI is 'often judged with tests that are easy to score but do not always show how well it works in real life', audits whether humans or AI are better at audio QA, studies delegation and trust in human-computer cooperative QA, and builds timely, calibrated fact-checking.",
     "themeIds": [
       "responsible-ai",
@@ -2716,10 +2897,13 @@
         "venue": "Findings of EMNLP 2026"
       }
     ],
-    "recruiting": "unknown",
-    "recruitingUrl": "https://users.umiacs.umd.edu/~jbg/",
-    "recruitingEvidence": "Homepage scanned; no cycle-specific recruiting statement found.",
-    "checkedAt": "2026-12-03",
+    "authorIds": [
+      "A5081307846"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://users.umiacs.umd.edu/~ying/static/faq.html",
+    "recruitingEvidence": "Moved in August 2026: 'I am a full professor in Nanyang Technological University's College of Computer Science Department.' The FAQ sends new PhD applicants to NTU in Singapore. UMIACS says he 'remains active at UMD, supporting his graduate students'.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 3,
@@ -2740,7 +2924,11 @@
         "facultyWork": "AUDITA (Findings of ACL 2026)",
         "angle": "Treat human-vs-AI comparisons as a measurement problem and account for missing or non-comparable responses before declaring a winner."
       }
-    ]
+    ],
+    "aliases": [
+      "Jordan Boyd-Graber Ying"
+    ],
+    "movedTo": "Nanyang Technological University"
   },
   {
     "id": "sarah-wiegreffe",
@@ -2769,11 +2957,14 @@
         "url": "https://furong-huang.com/"
       }
     ],
+    "authorIds": [
+      "A5079108871"
+    ],
     "recruiting": "confirmed",
-    "recruitingUrl": "https://sarahwie.github.io/",
-    "recruitingEvidence": "Fall 2027 confirmed on her homepage: 'I am recruiting 1-2 PhD students to start fall 2027. UMD CS' application deadline is December 4, 2026. Please apply here and list me by name.' She does not answer admissions emails but reads every application that names her.",
+    "recruitingUrl": "https://sarahwie.github.io/contact",
+    "recruitingEvidence": "Contact page, 'PhD Admissions (2027 cycle)': 'I plan to admit 1-2 PhD students in the coming (fall 2027 start) cycle.' (Fall 2027 entry). UMD's December 4 deadline has passed. The page asks applicants not to email about admissions and says AI-written emails get no reply.",
     "seeking": "Apply to UMD CS and list her by name; her topics of interest are on her Contact page (not opened).",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 2,
       "methods": 2,
@@ -2804,8 +2995,8 @@
     ],
     "recruiting": "confirmed",
     "recruitingUrl": "https://va.gatech.edu/endert/",
-    "recruitingEvidence": "Lab page, 'Prospective PhD Students — Fall 2027': 'I am looking to admit one or two incoming CS or HCC PhD students starting Fall 2027.' He asks applicants to 'Apply by December 1'; the program deadline is December 15.",
-    "checkedAt": "2026-12-03",
+    "recruitingEvidence": "Lab page, 'Prospective PhD Students — Fall 2027': 'I am looking to admit one or two incoming CS or HCC PhD students starting Fall 2027.' The page asks for applications by December 1. The program deadline, December 15, has passed. The text shows only in a browser, so refreshes cannot read it.",
+    "checkedAt": "2026-12-23",
     "labUrl": "https://va.gatech.edu/endert/",
     "keywords": [
       "visual analytics",
@@ -2829,6 +3020,9 @@
         "url": "https://va.gatech.edu/endert/"
       }
     ],
+    "authorIds": [
+      "A5064306421"
+    ],
     "seeking": "Students excited about human-AI teaming for visual analytic tools or knowledge graphs for healthcare decision making; send a CV and a brief note about research interests.",
     "fitBreakdown": {
       "question": 3,
@@ -2838,7 +3032,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Namit's REDCap metadata-governance dashboard and CKAN catalog work are the researcher-facing data tools Endert studies, and the healthcare knowledge-graph topic matches his clinical-record harmonization. Endert's own December 1 date has passed, so it is unclear whether he will still consider applicants before the December 15 program deadline.",
+    "fitRationale": "Namit's REDCap metadata-governance dashboard and CKAN catalog work are the researcher-facing data tools Endert studies, and the healthcare knowledge-graph topic matches his clinical-record harmonization.",
     "bridges": [
       {
         "evidenceId": "usc-metadata-governance",
@@ -2867,7 +3061,7 @@
     "recruiting": "general",
     "recruitingUrl": "https://faculty.cc.gatech.edu/~andrea/openings.html",
     "recruitingEvidence": "The faculty page invites PhD applicants to the lab through Georgia Tech doctoral programs. It does not identify a cycle.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "labUrl": "https://faculty.cc.gatech.edu/~andrea/",
     "keywords": [
       "HCI",
@@ -2892,6 +3086,9 @@
         "facultyWork": "Wellness Technology Lab participatory health technologies",
         "angle": "Combine survey instruments with app logs to measure engagement and data quality in community health technologies."
       }
+    ],
+    "authorIds": [
+      "A5011902450"
     ]
   },
   {
@@ -2922,10 +3119,13 @@
         "url": "https://faculty.cc.gatech.edu/~badityap/"
       }
     ],
-    "recruiting": "unknown",
+    "authorIds": [
+      "A5061110232"
+    ],
+    "recruiting": "general",
     "recruitingUrl": "https://faculty.cc.gatech.edu/~badityap/",
-    "recruitingEvidence": "Homepage scanned; no recruiting statement found.",
-    "checkedAt": "2026-12-03",
+    "recruitingEvidence": "Homepage: 'Several open positions for PhD students and postdocs in my group!' The notice has no date and names no intake.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 4,
@@ -2960,10 +3160,10 @@
       "social",
       "responsible-ai"
     ],
-    "recruiting": "general",
+    "recruiting": "unknown",
     "recruitingUrl": "https://hcc.cc.gatech.edu/faculty",
-    "recruitingEvidence": "Georgia Tech lists De Choudhury as HCC faculty. A cycle-specific opening was not verified.",
-    "checkedAt": "2026-12-03",
+    "recruitingEvidence": "Georgia Tech lists De Choudhury as HCC faculty. No recruiting statement was found on the pages checked.",
+    "checkedAt": "2026-12-23",
     "keywords": [
       "computational social science",
       "mental health",
@@ -2980,7 +3180,7 @@
       "training": 4,
       "environment": 5
     },
-    "fitRationale": "De Choudhury uses online language to measure mental health, a measurement problem that matches Namit's AAPOR social-media sentiment work and his survey background. His subgroup evaluation practice fits audits of mental-health classifiers. The HCC PhD takes applications without the GRE until December 15.",
+    "fitRationale": "De Choudhury uses online language to measure mental health, a measurement problem that matches Namit's AAPOR social-media sentiment work and his survey background. His subgroup evaluation practice fits audits of mental-health classifiers.",
     "bridges": [
       {
         "evidenceId": "aapor-sentiment",
@@ -2992,6 +3192,9 @@
         "facultyWork": "SocWeB Lab human-centered AI for mental health",
         "angle": "Audit subgroup performance and uncertainty of mental-health classifiers with ablations and bootstrap intervals."
       }
+    ],
+    "authorIds": [
+      "A5102962995"
     ]
   },
   {
@@ -3023,11 +3226,14 @@
         "url": "https://qianwen.info/"
       }
     ],
+    "authorIds": [
+      "A5100609686"
+    ],
     "recruiting": "general",
     "recruitingUrl": "https://qianwen.info/",
     "recruitingEvidence": "Homepage: 'I am always looking for motivated students to join our lab at UMN CS.' No cycle named.",
     "seeking": "Dedication, curiosity, and communication skills; she welcomes students from groups underrepresented in computer science.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -3036,7 +3242,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Wang builds tools that help people inspect AI models, which fits Namit's REDCap metadata dashboard and his model evaluation work, and her NIH-funded health AI gives a health domain. UMN CS does not accept GRE scores and has a January 5 final deadline.",
+    "fitRationale": "Wang builds tools that help people inspect AI models, which fits Namit's REDCap metadata dashboard and his model evaluation work, and her NIH-funded health AI gives a health domain.",
     "bridges": [
       {
         "evidenceId": "usc-metadata-governance",
@@ -3054,6 +3260,9 @@
     "id": "xuhai-xu",
     "programId": "columbia-cs",
     "name": "Xuhai Xu",
+    "aliases": [
+      "Orson Xu"
+    ],
     "title": "Assistant Professor of Biomedical Informatics and courtesy Computer Science faculty",
     "url": "https://www.dbmi.columbia.edu/profile/orson-xu/",
     "research": "Human-computer interaction and machine learning for health. The SEA Lab's Fall 2027 topics are personal health agents, adaptive behavior-change interventions, clinician-AI collaboration, human-centered multimodal foundation models for health, human-centered benchmarks and real-world evaluation, and integration of health data across wearables, clinical data and genomics.",
@@ -3065,7 +3274,7 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://sea-lab.space/joinus/",
     "recruitingEvidence": "The SEA Lab advertises one or two Fall 2027 PhD openings and explicitly names Computer Science and Biomedical Informatics as entry routes.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "labUrl": "https://sea-lab.space/",
     "keywords": [
       "health informatics",
@@ -3085,7 +3294,7 @@
       "training": 4,
       "environment": 5
     },
-    "fitRationale": "Best fit in this cluster. Namit's USC pipelines align clinical records with longitudinal biosignal streams, which is the lab's 'integration of health data modalities across wearables, clinical data' topic. His CNN-LSTM vs transformer evaluation with subgroup checks and bootstrap intervals matches its 'human-centered benchmarks and real-world evaluation' topic. Columbia CS (December 15) is the open route; the Biomedical Informatics deadline has passed.",
+    "fitRationale": "Best fit in this cluster. Namit's USC pipelines align clinical records with longitudinal biosignal streams, which is the lab's 'integration of health data modalities across wearables, clinical data' topic. His CNN-LSTM vs transformer evaluation with subgroup checks and bootstrap intervals matches its 'human-centered benchmarks and real-world evaluation' topic.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-data",
@@ -3097,12 +3306,18 @@
         "facultyWork": "SEA Lab research area: human-centered benchmarks and real-world evaluation",
         "angle": "Create subgroup-aware benchmarks with bootstrap uncertainty for multimodal health foundation models."
       }
+    ],
+    "authorIds": [
+      "A5066796307"
     ]
   },
   {
     "id": "xuhai-xu-bmi",
     "programId": "columbia-bmi",
     "name": "Xuhai Xu",
+    "aliases": [
+      "Orson Xu"
+    ],
     "title": "Assistant Professor of Biomedical Informatics and courtesy Computer Science faculty",
     "url": "https://www.dbmi.columbia.edu/profile/orson-xu/",
     "research": "Human-computer interaction and machine learning for health, including clinical decision support, human–AI collaboration, and sensing for behavior and wellbeing. The lab studies how these systems perform in actual clinical and behavioral contexts.",
@@ -3113,8 +3328,12 @@
     ],
     "recruiting": "confirmed",
     "recruitingUrl": "https://sea-lab.space/joinus/",
-    "recruitingEvidence": "The SEA Lab advertised Fall 2027 openings through Biomedical Informatics or CS. The Biomedical Informatics PhD deadline passed December 1; the Computer Science route has a later deadline.",
-    "checkedAt": "2026-12-03"
+    "recruitingEvidence": "The SEA Lab advertised Fall 2027 openings through Biomedical Informatics or Computer Science. The Biomedical Informatics deadline, December 1, has passed. Computer Science still accepts late applications.",
+    "checkedAt": "2026-12-23",
+    "labUrl": "https://sea-lab.space/",
+    "authorIds": [
+      "A5066796307"
+    ]
   },
   {
     "id": "cheng-kai-hsu",
@@ -3131,7 +3350,10 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://sgsup.asu.edu/PGA",
     "recruitingEvidence": "ASU names Hsu as a recruiting mentor for Fall 2027 housing and transportation assistantships. Geographic Information Science is among the supported PhD routes, with a December 15 deadline.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5090715316"
+    ]
   },
   {
     "id": "daoqin-tong",
@@ -3148,7 +3370,10 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://sgsup.asu.edu/PGA",
     "recruitingEvidence": "ASU names Tong among Fall 2027 recruiting mentors in both GeoAI and housing and transportation. Geographic Information Science is among the supported routes, with a December 15 deadline.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5045506481"
+    ]
   },
   {
     "id": "dylan-connor",
@@ -3165,7 +3390,10 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://sgsup.asu.edu/PGA",
     "recruitingEvidence": "ASU names Connor as a Fall 2027 recruiting mentor in GeoAI. Geographic Information Science is among the supported PhD routes, with a December 15 deadline.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5073838075"
+    ]
   },
   {
     "id": "rajesh-ranganath",
@@ -3181,8 +3409,11 @@
     ],
     "recruiting": "unknown",
     "recruitingUrl": "https://cds.nyu.edu/phd-areas-faculty/",
-    "recruitingEvidence": "The NYU program's December 3 deadline falls on the verification date. An individual opening was not verified.",
-    "checkedAt": "2026-12-03"
+    "recruitingEvidence": "An individual opening was not verified. The NYU program's December 3 deadline has passed.",
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5022202456"
+    ]
   },
   {
     "id": "ruishan-liu",
@@ -3199,7 +3430,10 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://viterbi-web.usc.edu/~ruishanl/index",
     "recruitingEvidence": "Liu's USC page says her lab plans to recruit two or three Fall 2027 PhD students in machine learning and biomedical AI.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5080351422"
+    ]
   },
   {
     "id": "lyle-ungar",
@@ -3216,14 +3450,17 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://nlp.cis.upenn.edu/",
     "recruitingEvidence": "Penn lists Ungar as NLP faculty. A current-cycle opening was not verified.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5044944954"
+    ]
   },
   {
     "id": "bonnie-shook-sa",
     "programId": "unc-biostat",
     "name": "Bonnie E. Shook-Sa",
-    "title": "Biostatistics faculty, Gillings School of Global Public Health (title not re-verified)",
-    "url": "https://openalex.org/A5000971824",
+    "title": "Research Associate Professor, Department of Biostatistics",
+    "url": "https://causal.unc.edu/who-we-are/bonnie-e-shook-sa",
     "research": "Causal and survey methods for public health: transporting trial and study results to target populations under positivity violations, doubly robust variance estimation, and applied pooling of nationally representative household surveys (for example HIV incidence across 15 African countries).",
     "themeIds": [
       "survey",
@@ -3265,10 +3502,13 @@
         "url": "https://doi.org/10.1093/cid/ciae211"
       }
     ],
+    "authorIds": [
+      "A5000971824"
+    ],
     "recruiting": "unknown",
-    "recruitingUrl": "https://openalex.org/A5000971824",
-    "recruitingEvidence": "UNC Gillings pages returned HTTP 403 to automated access; no recruiting statement verified.",
-    "checkedAt": "2026-12-03",
+    "recruitingUrl": "https://causal.unc.edu/who-we-are/bonnie-e-shook-sa",
+    "recruitingEvidence": "No recruiting statement was verified. The UNC profile refuses automated reading, so open it in a browser. UNC Biostatistics' December 1 deadline has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -3277,7 +3517,7 @@
       "training": 4,
       "environment": 3
     },
-    "fitRationale": "Her transportability and pooled survey work joins two threads of Namit's record: multistage area-probability design and harmonized tract-level health data with missingness. Route GRE and recruiting are unverified.",
+    "fitRationale": "Her transportability and pooled survey work joins two threads of Namit's record: multistage area-probability design and harmonized tract-level health data with missingness.",
     "bridges": [
       {
         "evidenceId": "detroit-sampling",
@@ -3295,8 +3535,8 @@
     "id": "daniel-bauer",
     "programId": "unc-quant-psych",
     "name": "Daniel J. Bauer",
-    "title": "Quantitative psychology faculty, Department of Psychology and Neuroscience (title not re-verified; UNC pages blocked automated access)",
-    "url": "https://openalex.org/A5079209268",
+    "title": "Professor; Director of the Quantitative Psychology Program",
+    "url": "https://dbauer.web.unc.edu/",
     "research": "Develops psychometric and longitudinal models for measurement invariance and integrative data analysis, including moderated nonlinear factor analysis (MNLFA) and penalized methods that flag measurement bias across many background characteristics. Recent papers model construct change when the measurement itself shifts over time.",
     "themeIds": [
       "survey",
@@ -3332,10 +3572,13 @@
         "url": "https://doi.org/10.1037/met0000685"
       }
     ],
-    "recruiting": "unknown",
-    "recruitingUrl": "https://openalex.org/A5079209268",
-    "recruitingEvidence": "UNC Psychology pages returned HTTP 403 to automated access; no recruiting statement verified.",
-    "checkedAt": "2026-12-03",
+    "authorIds": [
+      "A5079209268"
+    ],
+    "recruiting": "general",
+    "recruitingUrl": "https://dbauer.web.unc.edu/for-prospective-students/",
+    "recruitingEvidence": "Homepage: 'I also post information for prospective graduate students who may be interested in working with me.' That page refuses automated reading, so open it in a browser. The program's December 1 deadline has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 4,
@@ -3344,7 +3587,7 @@
       "training": 5,
       "environment": 3
     },
-    "fitRationale": "Bauer's MNLFA and penalized-DIF methods address cross-study harmonization, a problem Namit handles daily at USC (cross-study metadata harmonization, instrument scoring, cross-cohort equivalence testing). Quantitative psychology would add formal psychometric training beyond his survey MS. Route GRE and recruiting are unverified.",
+    "fitRationale": "Bauer's MNLFA and penalized-DIF methods address cross-study harmonization, a problem Namit handles daily at USC (cross-study metadata harmonization, instrument scoring, cross-cohort equivalence testing). Quantitative psychology would add formal psychometric training beyond his survey MS.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-data",
@@ -3397,10 +3640,13 @@
         "url": "https://doi.org/10.48550/arxiv.2502.14296"
       }
     ],
-    "recruiting": "unknown",
-    "recruitingUrl": "https://www.huaxiuyao.io/",
-    "recruitingEvidence": "Homepage 'Lab Openings': 'We will recruit 3 Ph.D. students for Fall 2027 and multiple interns or visiting students all year.' Details are on a linked recruitment page that was not opened.",
-    "checkedAt": "2026-12-03",
+    "authorIds": [
+      "A5051534896"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://www.huaxiuyao.io/aiming-lab",
+    "recruitingEvidence": "Lab page, 'Prospective Ph.D./MS Students (Fall 2027)': 'I am actively seeking highly motivated 3 Ph.D. students.' Interests this cycle are AI agents, AutoResearch and robot learning. Steps: UNC application, the lab's own form, then an email with your CV. The page expects at least one first or co-first author paper or submission at a major ML, vision, NLP or robotics conference, with exceptions for very strong coders.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -3409,7 +3655,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Yao is the only UNC faculty member with an explicit Fall 2027 opening. His trustworthy-evaluation agenda fits Namit's ablation, subgroup and bootstrap evaluation of CNN-LSTM vs transformer models and his LLM-vs-MICE nonresponse paper. The gap is that Yao's work centers on benchmarks and agents, not survey or health measurement.",
+    "fitRationale": "Yao has an explicit Fall 2027 opening. His trustworthy-evaluation agenda fits Namit's ablation, subgroup and bootstrap evaluation of CNN-LSTM vs transformer models and his LLM-vs-MICE nonresponse paper. The gap is that Yao's work centers on benchmarks and agents, not survey or health measurement.",
     "bridges": [
       {
         "evidenceId": "nonresponse-simulation",
@@ -3427,7 +3673,7 @@
     "id": "aaron-schein",
     "programId": "uchicago-ds",
     "name": "Aaron Schein",
-    "title": "Faculty, University of Chicago (Statistics / Data Science Institute; appointment not re-verified)",
+    "title": "Assistant Professor of Statistics and Data Science",
     "url": "https://www.aaronschein.com/",
     "research": "Statistical machine learning for social-science measurement: LLM-based measurement of ideology, Bayesian latent-variable models that correct reporting biases, bias from discretized demographic prediction, and large field experiments.",
     "themeIds": [
@@ -3470,10 +3716,13 @@
         "url": "https://doi.org/10.1561/100.00022062"
       }
     ],
+    "authorIds": [
+      "A5039072983"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://www.aaronschein.com/",
     "recruitingEvidence": "Homepage opened; No recruiting statement found on the page opened.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 4,
@@ -3482,7 +3731,7 @@
       "training": 5,
       "environment": 5
     },
-    "fitRationale": "'Measurement in the Age of LLMs' matches Namit's use of LLMs and NLP as measurement tools, and Schein's reporting-bias models give that work a statistical backbone. His DSI/PhD-program affiliation and recruiting status still need checking.",
+    "fitRationale": "'Measurement in the Age of LLMs' matches Namit's use of LLMs and NLP as measurement tools, and Schein's reporting-bias models give that work a statistical backbone.",
     "bridges": [
       {
         "evidenceId": "psid-question-selection",
@@ -3510,7 +3759,7 @@
     "recruiting": "general",
     "recruitingUrl": "https://chenhaot.com/",
     "recruitingEvidence": "Departmental materials verify the appointment. The pre-doctoral master's advising list does not establish a PhD opening.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "labUrl": "https://chenhaot.com/",
     "keywords": [
       "human-centered AI",
@@ -3540,6 +3789,9 @@
         "venue": "arXiv",
         "url": "https://doi.org/10.48550/arxiv.2506.11440"
       }
+    ],
+    "authorIds": [
+      "A5079270249"
     ],
     "fitBreakdown": {
       "question": 4,
@@ -3609,10 +3861,13 @@
         "url": "https://doi.org/10.1145/3654957"
       }
     ],
+    "authorIds": [
+      "A5003690515"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://raulcastrofernandez.com/",
     "recruitingEvidence": "Homepage opened (it has a Students page); No recruiting statement found on the page opened.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -3677,7 +3932,7 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://mingyin.org/",
     "recruitingEvidence": "Homepage opened; No recruiting statement found on the page opened.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -3698,13 +3953,16 @@
         "facultyWork": "Beyond Recommender: An Exploratory Study of the Effects of Different AI Roles in AI-Assisted Decision Making (2024)",
         "angle": "Test whether framing LLM imputations as suggestions rather than final values changes analyst acceptance and downstream bias."
       }
+    ],
+    "authorIds": [
+      "A5071294124"
     ]
   },
   {
     "id": "romila-pradhan",
     "programId": "purdue-cit",
     "name": "Romila Pradhan",
-    "title": "Faculty, Purdue University (Computer and Information Technology; title not re-verified)",
+    "title": "Assistant Professor, School of Applied and Creative Computing",
     "url": "https://romilapradhan.github.io/",
     "labUrl": "https://romilapradhan.github.io/",
     "research": "Data management for responsible data science: diagnosing malfunctioning data-science pipelines (PipeLens), selecting data sources for ML tasks, and explaining model behavior through machine unlearning. Earlier work tests stereotypes in pre-trained language models.",
@@ -3746,11 +4004,14 @@
         "url": "https://doi.org/10.48550/arxiv.2301.04347"
       }
     ],
+    "authorIds": [
+      "A5079681236"
+    ],
     "recruiting": "general",
     "recruitingUrl": "https://romilapradhan.github.io/",
     "recruitingEvidence": "Homepage: 'We are always looking for motivated Ph.D. students to collaborate with.' Students interested in data management or responsible data analytics should send a CV and a short research note and 'consider applying to Purdue SACC'. No cycle is named.",
     "seeking": "Interest in data management and/or responsible data analytics; contact with a CV/resume and a couple of sentences on research interests.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 3,
@@ -3759,7 +4020,7 @@
       "training": 4,
       "environment": 3
     },
-    "fitRationale": "PipeLens-style pipeline diagnosis is the research version of Namit's schema-validated, audit-logged clinical data pipelines and metadata tooling. Route GRE and deadline are unverified.",
+    "fitRationale": "PipeLens-style pipeline diagnosis is the research version of Namit's schema-validated, audit-logged clinical data pipelines and metadata tooling.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-data",
@@ -3788,7 +4049,11 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://sph.rutgers.edu/directory/lan-luo",
     "recruitingEvidence": "The Rutgers directory identified Luo as accepting doctoral students for Fall 2027. The School of Public Health's December 1 application deadline has passed.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5014877550",
+      "A5136827957"
+    ]
   },
   {
     "id": "vivek-singh",
@@ -3837,10 +4102,13 @@
         "url": "https://doi.org/10.48550/arxiv.2407.09481"
       }
     ],
+    "authorIds": [
+      "A5011229206"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://wp.comminfo.rutgers.edu/vsingh/",
     "recruitingEvidence": "Lab homepage opened; No recruiting statement found on the page opened. The program's Fall 2027 deadline (Dec 1, 2026) has passed.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -3867,8 +4135,8 @@
     "id": "morgan-frank",
     "programId": "pitt-info",
     "name": "Morgan R. Frank",
-    "title": "Faculty, School of Computing and Information (title not re-verified)",
-    "url": "https://openalex.org/A5012787401",
+    "title": "Associate Professor of Design and Innovation, Case Western Reserve University (formerly Pitt)",
+    "url": "https://digitaleconomy.stanford.edu/person/morgan-frank/",
     "research": "Computational social science of labor and cities: measuring AI exposure and job loss, barriers to worker transitions, and how place-level behavioral dependencies shape urban economic resilience.",
     "themeIds": [
       "social",
@@ -3902,10 +4170,13 @@
         "url": "https://doi.org/10.1038/s41562-024-02072-7"
       }
     ],
-    "recruiting": "unknown",
-    "recruitingUrl": "https://openalex.org/A5012787401",
-    "recruitingEvidence": "Not checked (guessed homepage URL returned 404).",
-    "checkedAt": "2026-12-03",
+    "authorIds": [
+      "A5012787401"
+    ],
+    "recruiting": "closed",
+    "recruitingUrl": "https://digitaleconomy.stanford.edu/person/morgan-frank/",
+    "recruitingEvidence": "Has left Pitt: 'Morgan Frank is an Associate Professor at the Weatherhead School of Management, Case Western Reserve University.' Do not name him as a Pitt adviser.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -3926,14 +4197,15 @@
         "facultyWork": "AI exposure predicts unemployment risk: A new approach to technology-driven job loss (2025)",
         "angle": "Link Industry 4.0 automation measures to occupational AI-exposure indices to study regional employment risk."
       }
-    ]
+    ],
+    "movedTo": "Case Western Reserve University"
   },
   {
     "id": "yanshan-wang",
     "programId": "pitt-dbmi",
     "name": "Yanshan Wang",
-    "title": "Faculty, University of Pittsburgh (health informatics; department and title not re-verified)",
-    "url": "https://openalex.org/A5080116611",
+    "title": "Associate Professor and Vice Chair for Research, Department of Biomedical Informatics",
+    "url": "https://www.dbmi.pitt.edu/person/yanshan-wang/",
     "research": "Clinical NLP and large language models in healthcare: frameworks for human evaluation of LLMs, prompting strategies for zero-shot clinical NLP, LLM-based clinical-trial matching, and mitigating health-equity risks from LLMs.",
     "themeIds": [
       "health",
@@ -3974,10 +4246,13 @@
         "url": "https://doi.org/10.1093/jamia/ocae073"
       }
     ],
-    "recruiting": "unknown",
-    "recruitingUrl": "https://openalex.org/A5080116611",
-    "recruitingEvidence": "No faculty page opened. A search summary said Pitt DBMI is recruiting predoctoral trainees for Fall 2027, but that page was not opened, so it does not count.",
-    "checkedAt": "2026-12-03",
+    "authorIds": [
+      "A5080116611"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://pittnail.github.io/openings",
+    "recruitingEvidence": "Lab openings page (August 2026 update): 'I plan to recruit 2–3 PhD students for Fall 2027 from the programs listed below', the Intelligent Systems PhD and the Biomedical Informatics PhD. Send a CV, a short statement of research interests and transcripts. The Biomedical Informatics deadline, December 15, has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -3986,7 +4261,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "His LLM evaluation and equity work in clinical text matches Namit's LLM-vs-MICE comparison and subgroup-aware evaluation in a health-data setting. His department and the route's GRE policy need verification.",
+    "fitRationale": "His LLM evaluation and equity work in clinical text matches Namit's LLM-vs-MICE comparison and subgroup-aware evaluation in a health-data setting.",
     "bridges": [
       {
         "evidenceId": "nonresponse-simulation",
@@ -3998,13 +4273,90 @@
         "facultyWork": "Mitigating the risk of health inequity exacerbated by large language models (2025)",
         "angle": "Apply subgroup checks and bootstrap intervals to quantify LLM performance gaps across demographic groups in clinical text tasks."
       }
-    ]
+    ],
+    "labUrl": "https://pittnail.github.io/"
+  },
+  {
+    "id": "yanshan-wang-isp",
+    "programId": "pitt-isp",
+    "name": "Yanshan Wang",
+    "title": "Associate Professor and Vice Chair for Research, Department of Biomedical Informatics",
+    "url": "https://www.dbmi.pitt.edu/person/yanshan-wang/",
+    "research": "Clinical NLP and large language models in healthcare: frameworks for human evaluation of LLMs, prompting strategies for zero-shot clinical NLP, LLM-based clinical-trial matching, and mitigating health-equity risks from LLMs.",
+    "themeIds": [
+      "health",
+      "responsible-ai",
+      "data-systems"
+    ],
+    "keywords": [
+      "clinical NLP",
+      "large language models",
+      "human evaluation",
+      "health equity",
+      "clinical trial matching",
+      "EHR"
+    ],
+    "recentWorks": [
+      {
+        "title": "A framework for human evaluation of large language models in healthcare derived from literature review",
+        "year": 2024,
+        "venue": "npj Digital Medicine",
+        "url": "https://doi.org/10.1038/s41746-024-01258-7"
+      },
+      {
+        "title": "An Empirical Evaluation of Prompting Strategies for Large Language Models in Zero-Shot Clinical Natural Language Processing: Algorithm Development and Validation Study",
+        "year": 2024,
+        "venue": "JMIR Medical Informatics",
+        "url": "https://doi.org/10.2196/55318"
+      },
+      {
+        "title": "Mitigating the risk of health inequity exacerbated by large language models",
+        "year": 2025,
+        "venue": "npj Digital Medicine",
+        "url": "https://doi.org/10.1038/s41746-025-01576-4"
+      },
+      {
+        "title": "Distilling large language models for matching patients to clinical trials",
+        "year": 2024,
+        "venue": "Journal of the American Medical Informatics Association",
+        "url": "https://doi.org/10.1093/jamia/ocae073"
+      }
+    ],
+    "authorIds": [
+      "A5080116611"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://pittnail.github.io/openings",
+    "recruitingEvidence": "Lab openings page (August 2026 update): 'I plan to recruit 2–3 PhD students for Fall 2027 from the programs listed below', the Intelligent Systems PhD and the Biomedical Informatics PhD. Send a CV, a short statement of research interests and transcripts. This record covers the Intelligent Systems route, which stays open until January 15, 2027.",
+    "checkedAt": "2026-12-23",
+    "fitBreakdown": {
+      "question": 4,
+      "methods": 4,
+      "domain": 4,
+      "preparation": 4,
+      "training": 4,
+      "environment": 4
+    },
+    "fitRationale": "His LLM evaluation and equity work in clinical text matches Namit's LLM-vs-MICE comparison and subgroup-aware evaluation in a health-data setting.",
+    "bridges": [
+      {
+        "evidenceId": "nonresponse-simulation",
+        "facultyWork": "An Empirical Evaluation of Prompting Strategies for Large Language Models in Zero-Shot Clinical Natural Language Processing (2024)",
+        "angle": "Test when prompting-based extraction or imputation of missing EHR fields beats statistical imputation, carrying the LLM-vs-MICE design into clinical records."
+      },
+      {
+        "evidenceId": "usc-developmental-ml",
+        "facultyWork": "Mitigating the risk of health inequity exacerbated by large language models (2025)",
+        "angle": "Apply subgroup checks and bootstrap intervals to quantify LLM performance gaps across demographic groups in clinical text tasks."
+      }
+    ],
+    "labUrl": "https://pittnail.github.io/"
   },
   {
     "id": "yu-ru-lin",
     "programId": "pitt-info",
     "name": "Yu-Ru Lin",
-    "title": "Faculty, School of Computing and Information (title not re-verified)",
+    "title": "Professor, School of Computing and Information",
     "url": "https://www.yurulin.com/",
     "research": "Computational social science and network science (PICSO Lab): modeling collective behavior, political communication and online harms from large-scale social and media data. Recent work examines toxic political content and engagement on TikTok in the 2024 U.S. election.",
     "themeIds": [
@@ -4033,11 +4385,14 @@
         "url": "https://doi.org/10.1002/pra2.1103"
       }
     ],
+    "authorIds": [
+      "A5042159546"
+    ],
     "recruiting": "general",
     "recruitingUrl": "https://www.yurulin.com/",
     "recruitingEvidence": "Homepage: 'Recruiting: I am looking for highly motivated students who have strong interest in pursuing research careers in the areas of Data Science, Network Science, and Computational Social Science.' No cycle is named, and parts of the page are dated.",
     "seeking": "Strong interest in research careers in data science, network science and computational social science.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -4046,7 +4401,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Her social-media measurement work extends Namit's EV-sentiment comparison and open-data cataloging. The Pitt Information Science route is GRE-free with a Jan 15, 2027 deadline. Note: her OpenAlex profile mixes in other authors, so works should be spot-checked.",
+    "fitRationale": "Her social-media measurement work extends Namit's EV-sentiment comparison and open-data cataloging. Note: her OpenAlex profile mixes in other authors, so works should be spot-checked.",
     "bridges": [
       {
         "evidenceId": "aapor-sentiment",
@@ -4105,10 +4460,13 @@
         "url": "https://doi.org/10.1145/3636509"
       }
     ],
+    "authorIds": [
+      "A5058102069"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://www.cs.princeton.edu/~arvindn/",
     "recruitingEvidence": "Homepage and advising page opened; no cycle-specific recruiting statement. The advising page links an older post, 'What we look for in PhD applicants', which was not opened.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -4117,7 +4475,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "His leakage and reproducibility research is the critique side of Namit's evaluation practice: ablations, subgroup checks and bootstrap intervals on audit-logged pipelines. Princeton CS does not accept GRE scores.",
+    "fitRationale": "His leakage and reproducibility research is the critique side of Namit's evaluation practice: ablations, subgroup checks and bootstrap intervals on audit-logged pipelines.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-ml",
@@ -4135,7 +4493,7 @@
     "id": "brandon-stewart",
     "programId": "princeton-soc",
     "name": "Brandon M. Stewart",
-    "title": "Faculty, Department of Sociology (title not re-verified; Princeton pages blocked automated access)",
+    "title": "Professor of Sociology",
     "url": "https://brandonstewart.org/",
     "research": "Text as data and measurement for social science: embedding regression, design-based supervised learning (DSL) that corrects measurement error when AI labels feed downstream estimates, and evidence that state media control shapes LLMs. He co-authored the REFORMS checklist for ML-based science.",
     "themeIds": [
@@ -4179,10 +4537,13 @@
         "url": "https://doi.org/10.1038/s41586-026-10506-7"
       }
     ],
+    "authorIds": [
+      "A5113226689"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://brandonstewart.org/",
     "recruitingEvidence": "Homepage opened; No recruiting statement found on the page opened.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 5,
@@ -4191,7 +4552,7 @@
       "training": 5,
       "environment": 4
     },
-    "fitRationale": "DSL is the statistical answer to the problem behind Namit's LLM-based measurement work: getting valid estimates from imperfect model labels. REFORMS matches his evaluation discipline. The Sociology GRE policy could not be verified.",
+    "fitRationale": "DSL is the statistical answer to the problem behind Namit's LLM-based measurement work: getting valid estimates from imperfect model labels. REFORMS matches his evaluation discipline.",
     "bridges": [
       {
         "evidenceId": "aapor-sentiment",
@@ -4218,15 +4579,19 @@
     ],
     "recruiting": "confirmed",
     "recruitingUrl": "https://cis.scholar.princeton.edu/join-lab",
-    "recruitingEvidence": "The lab advertises a Fall 2027 doctoral position in causality-aware path learning through Civil and Environmental Engineering, with a December 21, 2026 deadline.",
-    "checkedAt": "2026-12-03"
+    "recruitingEvidence": "The lab's 'Open Positions' page lists PhD students for path learning and higher-order network models, through Civil and Environmental Engineering. 'The application deadline for Fall 2027 admission is December 21, 2026', which has passed.",
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5090774553"
+    ],
+    "labUrl": "https://cis.scholar.princeton.edu/"
   },
   {
     "id": "matthew-salganik",
     "programId": "princeton-soc",
     "name": "Matthew J. Salganik",
-    "title": "Faculty, Department of Sociology (title not re-verified)",
-    "url": "https://openalex.org/A5058815871",
+    "title": "Alexander Stewart 1886 Professor of Sociology",
+    "url": "https://www.princeton.edu/~mjs3/",
     "research": "Computational social science of prediction and measurement: why life outcomes resist prediction even with rich longitudinal survey and register data, benchmarking survey-based demographic estimates against vital records, and reporting standards for LLMs in behavioral science.",
     "themeIds": [
       "survey",
@@ -4268,10 +4633,13 @@
         "url": "https://doi.org/10.48550/arxiv.2610.17115"
       }
     ],
+    "authorIds": [
+      "A5058815871"
+    ],
     "recruiting": "unknown",
-    "recruitingUrl": "https://openalex.org/A5058815871",
-    "recruitingEvidence": "Personal page returned HTTP 403; not checked.",
-    "checkedAt": "2026-12-03",
+    "recruitingUrl": "https://www.princeton.edu/~mjs3/",
+    "recruitingEvidence": "No PhD opening is stated on the homepage. Princeton Sociology requires the GRE, and its December 15 deadline has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 4,
@@ -4280,7 +4648,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "His work on predictability and survey accuracy joins Namit's survey-methods training, PSID item selection and ML evaluation on longitudinal developmental data. The Sociology GRE policy could not be verified.",
+    "fitRationale": "His work on predictability and survey accuracy joins Namit's survey-methods training, PSID item selection and ML evaluation on longitudinal developmental data.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-ml",
@@ -4298,8 +4666,8 @@
     "id": "huan-sun",
     "programId": "osu-cse",
     "name": "Huan Sun",
-    "title": "Faculty, Department of Computer Science and Engineering (title not re-verified)",
-    "url": "https://openalex.org/A5101488340",
+    "title": "Associate Professor, Department of Computer Science and Engineering",
+    "url": "https://u.osu.edu/ihudas/people/",
     "research": "NLP and LLM agents with an emphasis on rigorous evaluation: assessing how much progress web agents have really made, grounding research-idea evaluation in literature (ScholarEval), and red-teaming LLM safety (AmpleGCG).",
     "themeIds": [
       "responsible-ai"
@@ -4338,10 +4706,13 @@
         "url": "https://doi.org/10.48550/arxiv.2305.13073"
       }
     ],
-    "recruiting": "unknown",
-    "recruitingUrl": "https://openalex.org/A5101488340",
-    "recruitingEvidence": "Homepage returned HTTP 403; not checked.",
-    "checkedAt": "2026-12-03",
+    "authorIds": [
+      "A5101488340"
+    ],
+    "recruiting": "confirmed",
+    "recruitingUrl": "https://u.osu.edu/ihudas/people/",
+    "recruitingEvidence": "Group page: 'I am looking for Ph.D. students starting in Fall 2027. Please reach out via email ... if interested.' The group works on language agents, their safety, and fully open training recipes.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -4362,7 +4733,8 @@
         "facultyWork": "Text-to-SQL Error Correction with Language Models of Code (2023)",
         "angle": "Study LLM-generated queries over audit-logged research databases to measure and correct silent data-retrieval errors."
       }
-    ]
+    ],
+    "labUrl": "https://u.osu.edu/ihudas/"
   },
   {
     "id": "rebecca-andridge",
@@ -4399,10 +4771,13 @@
         "url": "https://doi.org/10.1016/j.pedhc.2024.07.003"
       }
     ],
+    "authorIds": [
+      "A5040135295"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://cph.osu.edu/people/randridge",
     "recruitingEvidence": "Official profile opened; No recruiting statement found on the page opened.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 5,
@@ -4411,7 +4786,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Her MNAR imputation and nonprobability selection-bias research directly matches Namit's nonresponse working paper, survey MS and bot screening work, and her developmental-disability collaborations fit his USC context. The OSU Biostatistics route is GRE-optional with a Feb 2 regular deadline. Her listed 2023+ works are applied collaborations; her methods papers should be read from her CV.",
+    "fitRationale": "Her MNAR imputation and nonprobability selection-bias research directly matches Namit's nonresponse working paper, survey MS and bot screening work, and her developmental-disability collaborations fit his USC context. Her listed 2023+ works are applied collaborations; her methods papers should be read from her CV.",
     "bridges": [
       {
         "evidenceId": "nonresponse-simulation",
@@ -4464,6 +4839,9 @@
         "venue": "ACM Transactions on Computing for Healthcare",
         "url": "https://doi.org/10.1145/3806831"
       }
+    ],
+    "authorIds": [
+      "A5015415555"
     ],
     "recruiting": "unknown",
     "recruitingUrl": "https://elenaagapie.com/",
@@ -4537,11 +4915,14 @@
         "url": "https://doi.org/10.1007/s10579-024-09730-2"
       }
     ],
+    "authorIds": [
+      "A5068978543"
+    ],
     "recruiting": "closed",
     "recruitingUrl": "https://bethard.github.io/faq.html",
     "recruitingEvidence": "FAQ: 'I will not be considering applications for Ph.D. students before December 2027 (i.e., for students wanting to start the program in Fall 2028).' So he takes no Fall 2027 PhD students.",
     "seeking": "For future cycles, apply directly to the INFO PhD instead of emailing. A compelling candidate statement explains fit, for example prior research related to his recent publications.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -4568,8 +4949,8 @@
     "id": "alexander-volfovsky",
     "programId": "duke-stats",
     "name": "Alexander Volfovsky",
-    "title": "Faculty, Department of Statistical Science (title not re-verified)",
-    "url": "https://openalex.org/A5056559023",
+    "title": "Associate Professor of Statistical Science and Computer Science",
+    "url": "https://volfovsky.github.io/",
     "research": "Causal inference for networks and social experiments, including field experiments on political polarization and persuasion on social media, and double machine learning for combining experimental and observational studies.",
     "themeIds": [
       "causal",
@@ -4603,10 +4984,13 @@
         "url": "https://doi.org/10.1038/s41598-023-39359-0"
       }
     ],
+    "authorIds": [
+      "A5056559023"
+    ],
     "recruiting": "unknown",
-    "recruitingUrl": "https://openalex.org/A5056559023",
-    "recruitingEvidence": "Not checked.",
-    "checkedAt": "2026-12-03",
+    "recruitingUrl": "https://volfovsky.github.io/",
+    "recruitingEvidence": "No recruiting statement was found on the homepage. Duke Statistical Science's December 15 deadline has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -4615,7 +4999,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "His experiments-plus-observational causal work extends Namit's sampling design and public-opinion NLP. Caveat: Duke Statistical Science requires the GRE General.",
+    "fitRationale": "His experiments-plus-observational causal work extends Namit's sampling design and public-opinion NLP.",
     "bridges": [
       {
         "evidenceId": "detroit-sampling",
@@ -4642,16 +5026,19 @@
       "data-systems"
     ],
     "recruiting": "unknown",
-    "recruitingUrl": "https://biostat.duke.edu/education-and-training/biostatistics-phd/biostatistics-phd-admissions",
-    "recruitingEvidence": "The lab describes graduate mentorship. An individual opening was not verified, and Duke's Fall 2027 December 1 deadline has passed.",
-    "checkedAt": "2026-12-03"
+    "recruitingUrl": "https://biostat.duke.edu/goldstein-lab",
+    "recruitingEvidence": "The lab page describes graduate mentorship but states no opening. Duke Biostatistics' December 1 deadline has passed.",
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5067727757"
+    ]
   },
   {
     "id": "jerome-reiter",
     "programId": "duke-stats",
     "name": "Jerome P. Reiter",
-    "title": "Faculty, Department of Statistical Science (title not re-verified)",
-    "url": "https://www2.stat.duke.edu/~jerry/",
+    "title": "Henry W. Newson Distinguished Professor of Statistical Science",
+    "url": "https://scholars.duke.edu/person/jerry",
     "research": "Data privacy and confidentiality (disclosure risk, synthetic data, differential privacy), imputation for nonresponse with survey weights, record linkage, and survey-based evaluation of ML classifiers. Recent work proposes an estimands framework for AI/ML evaluation.",
     "themeIds": [
       "survey",
@@ -4695,10 +5082,13 @@
         "url": "https://doi.org/10.1073/pnas.2220558120"
       }
     ],
+    "authorIds": [
+      "A5058305379"
+    ],
     "recruiting": "unknown",
-    "recruitingUrl": "https://www2.stat.duke.edu/~jerry/",
-    "recruitingEvidence": "Homepage opened; No recruiting statement found on the page opened.",
-    "checkedAt": "2026-12-03",
+    "recruitingUrl": "https://scholars.duke.edu/person/jerry",
+    "recruitingEvidence": "No recruiting statement was found on the Duke profile. The older personal site no longer answers. Duke Statistical Science's December 15 deadline has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 5,
@@ -4707,7 +5097,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Reiter is the closest methods match in the cluster: weight-aware nonresponse imputation, disclosure risk and synthetic data, and an estimands framework for ML evaluation. Caveat: Duke Statistical Science requires the GRE General.",
+    "fitRationale": "Reiter is the closest methods match in the cluster: weight-aware nonresponse imputation, disclosure risk and synthetic data, and an estimands framework for ML evaluation.",
     "bridges": [
       {
         "evidenceId": "nonresponse-simulation",
@@ -4730,8 +5120,8 @@
     "id": "matthew-engelhard",
     "programId": "duke-biostat",
     "name": "Matthew M. Engelhard",
-    "title": "Faculty, Department of Biostatistics and Bioinformatics (title not re-verified)",
-    "url": "https://openalex.org/A5036672639",
+    "title": "Assistant Professor of Biostatistics and Bioinformatics; also Electrical and Computer Engineering",
+    "url": "https://biostat.duke.edu/profile/matthew-m-engelhard",
     "research": "Machine learning on EHR data and clinical narratives for early detection in child health, including autism prediction from records before age 1 and adolescent mental-health risk, plus fairness of clinical risk models across race, sex and age groups.",
     "themeIds": [
       "health",
@@ -4772,10 +5162,13 @@
         "url": "https://doi.org/10.1186/s12911-024-02612-1"
       }
     ],
+    "authorIds": [
+      "A5036672639"
+    ],
     "recruiting": "unknown",
-    "recruitingUrl": "https://openalex.org/A5036672639",
-    "recruitingEvidence": "No faculty page opened. Duke Biostatistics' Fall 2027 deadline (Dec 1, 2026) has passed.",
-    "checkedAt": "2026-12-03",
+    "recruitingUrl": "https://biostat.duke.edu/profile/matthew-m-engelhard",
+    "recruitingEvidence": "No recruiting statement was found on the Duke profile. Duke Biostatistics' December 1 deadline has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 5,
@@ -4802,8 +5195,8 @@
     "id": "sudeepa-roy",
     "programId": "duke-cs",
     "name": "Sudeepa Roy",
-    "title": "Faculty, Department of Computer Science (title not re-verified)",
-    "url": "https://openalex.org/A5110322079",
+    "title": "Professor of Computer Science",
+    "url": "https://scholars.duke.edu/person/sudeepa",
     "research": "Data-management methods for explanation and causal reasoning over relational data: causal explanations for aggregate query results, differentially private explanations, and fair, actionable causal prescription rules.",
     "themeIds": [
       "data-systems",
@@ -4838,10 +5231,13 @@
         "url": "https://doi.org/10.1145/3725293"
       }
     ],
+    "authorIds": [
+      "A5110322079"
+    ],
     "recruiting": "unknown",
-    "recruitingUrl": "https://openalex.org/A5110322079",
-    "recruitingEvidence": "Not checked.",
-    "checkedAt": "2026-12-03",
+    "recruitingUrl": "https://scholars.duke.edu/person/sudeepa",
+    "recruitingEvidence": "No recruiting statement was found on the Duke profile. The personal site (users.cs.duke.edu/~sudeepa) did not answer on December 23. Duke Computer Science's December 15 deadline has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -4850,7 +5246,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Her causal and private explanations over databases connect to Namit's metadata governance and privacy teaching. Duke CS is GRE-optional with a Dec 15, 2026 deadline.",
+    "fitRationale": "Her causal and private explanations over databases connect to Namit's metadata governance and privacy teaching.",
     "bridges": [
       {
         "evidenceId": "usc-metadata-governance",
@@ -4868,8 +5264,8 @@
     "id": "bobak-mortazavi",
     "programId": "tamu-cs",
     "name": "Bobak J. Mortazavi",
-    "title": "Faculty, Department of Computer Science and Engineering (title not re-verified)",
-    "url": "https://openalex.org/A5040096171",
+    "title": "Associate Professor, Department of Computer Science and Engineering",
+    "url": "https://engineering.tamu.edu/cse/profiles/mortazavi-bobak.html",
     "research": "Machine learning for health from clinical and wearable signals: deep learning on ECG and echocardiography for cardiac disease detection, adapting models to portable single-lead ECG, and real-world blood-pressure variability.",
     "themeIds": [
       "health",
@@ -4903,10 +5299,13 @@
         "url": "https://doi.org/10.1161/circoutcomes.122.009258"
       }
     ],
-    "recruiting": "unknown",
-    "recruitingUrl": "https://openalex.org/A5040096171",
-    "recruitingEvidence": "Not checked.",
-    "checkedAt": "2026-12-03",
+    "authorIds": [
+      "A5040096171"
+    ],
+    "recruiting": "general",
+    "recruitingUrl": "https://stmilab.github.io/openings/",
+    "recruitingEvidence": "Lab openings page: 'Looking for highly motivated PhD students that are interested in end-to-end systems designs to implement real-time diagnostic tools and applications of data mining and machine learning modeling.' No intake is named, and the program's December 15 deadline has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -4915,7 +5314,7 @@
       "training": 4,
       "environment": 3
     },
-    "fitRationale": "Biosignal ML across device fidelity and irregular clinical visits matches Namit's biosignal/clinical alignment pipelines and sequence-model evaluation. TAMU CSE is GRE-optional with a Dec 15, 2026 deadline.",
+    "fitRationale": "Biosignal ML across device fidelity and irregular clinical visits matches Namit's biosignal/clinical alignment pipelines and sequence-model evaluation.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-ml",
@@ -4927,7 +5326,8 @@
         "facultyWork": "Quantifying Blood Pressure Visit-to-Visit Variability in the Real-World Setting (2023)",
         "angle": "Build reproducible pipelines that align irregular clinical visits with continuous biosignal streams and test how alignment choices change variability estimates."
       }
-    ]
+    ],
+    "labUrl": "https://stmilab.github.io/"
   },
   {
     "id": "james-caverlee",
@@ -4969,10 +5369,13 @@
         "url": "https://doi.org/10.48550/arxiv.2502.12521"
       }
     ],
+    "authorIds": [
+      "A5048489384"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://people.engr.tamu.edu/caverlee/",
     "recruitingEvidence": "Homepage has a 'Prospective students' heading, but the extracted text names no opening or cycle.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -4999,8 +5402,8 @@
     "id": "emilio-ferrer",
     "programId": "ucd-psych",
     "name": "Emilio Ferrer",
-    "title": "Faculty, Department of Psychology, quantitative area (title not re-verified)",
-    "url": "https://openalex.org/A5083429126",
+    "title": "Professor, Department of Psychology",
+    "url": "https://psychology.ucdavis.edu/people/emilio-ferrer",
     "research": "Dynamic and longitudinal modeling of development: continuous-time models for intensive longitudinal data, how sampling frequency shapes estimated dynamics, and measurement models for executive-function development in children.",
     "themeIds": [
       "health",
@@ -5035,10 +5438,13 @@
         "url": "https://doi.org/10.1038/s41598-023-29427-w"
       }
     ],
+    "authorIds": [
+      "A5083429126"
+    ],
     "recruiting": "unknown",
-    "recruitingUrl": "https://openalex.org/A5083429126",
-    "recruitingEvidence": "UC Davis pages returned HTTP 403; not checked.",
-    "checkedAt": "2026-12-03",
+    "recruitingUrl": "https://psychology.ucdavis.edu/graduate/how-to-apply",
+    "recruitingEvidence": "Not on the department's list of faculty accepting graduate students for Fall 2027. The quantitative names there are Shelley Blozis, Philippe Rast and Jeff Schank. The page suggests writing to unlisted faculty before applying. The December 1 deadline has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -5047,7 +5453,7 @@
       "training": 4,
       "environment": 3
     },
-    "fitRationale": "His developmental dynamics methods fit Namit's alignment of longitudinal biosignal and study streams and his sequence models for developmental data. Route GRE and recruiting were not verified.",
+    "fitRationale": "His developmental dynamics methods fit Namit's alignment of longitudinal biosignal and study streams and his sequence models for developmental data.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-data",
@@ -5065,8 +5471,8 @@
     "id": "mijke-rhemtulla",
     "programId": "ucd-psych",
     "name": "Mijke Rhemtulla",
-    "title": "Faculty, Department of Psychology, quantitative area (title not re-verified)",
-    "url": "https://openalex.org/A5043821244",
+    "title": "Professor, Department of Psychology",
+    "url": "https://psychology.ucdavis.edu/people/mijke-rhemtulla",
     "research": "Psychometrics and measurement theory: a causal theory of measurement error, the gap between estimated and true factor scores, psychometric network estimation with ordinal data, and false discoveries from misspecified interaction models.",
     "themeIds": [
       "survey",
@@ -5107,10 +5513,13 @@
         "url": "https://doi.org/10.1037/met0000532"
       }
     ],
+    "authorIds": [
+      "A5043821244"
+    ],
     "recruiting": "unknown",
-    "recruitingUrl": "https://openalex.org/A5043821244",
-    "recruitingEvidence": "UC Davis pages returned HTTP 403; not checked.",
-    "checkedAt": "2026-12-03",
+    "recruitingUrl": "https://psychology.ucdavis.edu/graduate/how-to-apply",
+    "recruitingEvidence": "Not on the department's list of faculty accepting graduate students for Fall 2027. The quantitative names there are Shelley Blozis, Philippe Rast and Jeff Schank. The page suggests writing to unlisted faculty before applying. The December 1 deadline has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 5,
@@ -5119,7 +5528,7 @@
       "training": 4,
       "environment": 3
     },
-    "fitRationale": "Her measurement-error theory speaks to Namit's instrument scoring and harmonization at USC and his total-survey-error training. Route GRE and recruiting were not verified.",
+    "fitRationale": "Her measurement-error theory speaks to Namit's instrument scoring and harmonization at USC and his total-survey-error training.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-data",
@@ -5137,7 +5546,7 @@
     "id": "muhao-chen",
     "programId": "ucd-cs",
     "name": "Muhao Chen",
-    "title": "Faculty, Department of Computer Science; directs the LUKA Lab (title not re-verified)",
+    "title": "Associate Professor, Department of Computer Science; directs the LUKA Lab",
     "url": "https://muhaochen.github.io/",
     "labUrl": "https://luka-group.github.io/",
     "research": "Robust, generalizable and trustworthy learning systems: robustness and safety of large multimodal language models and agents, LLM unlearning, prompt-injection defense, knowledge conflicts in vision-language models, and a clinically accessible radiology model with its own evaluation metric.",
@@ -5178,10 +5587,13 @@
         "url": "https://doi.org/10.48550/arxiv.2410.03659"
       }
     ],
+    "authorIds": [
+      "A5102861481"
+    ],
     "recruiting": "general",
-    "recruitingUrl": "https://luka-group.github.io/",
-    "recruitingEvidence": "Homepage: 'I am looking for highly motivated PhD/MS/Undergrad students to join the LUKA Lab'. Lab site: 'We are looking for several new Ph.D. students to join the lab.' No cycle is named.",
-    "checkedAt": "2026-12-03",
+    "recruitingUrl": "https://luka-group.github.io/openings.html",
+    "recruitingEvidence": "Openings page: apply through the Computer Science PhD and list him as a potential adviser. Emails should use the title '[PRSP PhD]' plus your current position and institute. No intake is named.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -5190,7 +5602,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "His trustworthy multimodal model work overlaps Namit's multimodal sequence-model evaluation. Survey and health measurement are secondary in the lab. UC Davis CS does not accept GRE scores (existing catalog record, not re-verified).",
+    "fitRationale": "His trustworthy multimodal model work overlaps Namit's multimodal sequence-model evaluation. Survey and health measurement are secondary in the lab.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-ml",
@@ -5218,7 +5630,7 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://sites.google.com/view/yuanyuan-lei/recruiting",
     "recruitingEvidence": "The university directory links the faculty website, where Lei advertises funded Fall 2027 Computer Science PhD openings. The PhD application deadline is December 5.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "labUrl": "https://sites.google.com/view/yuanyuan-lei/recruiting",
     "keywords": [
       "LLM safety",
@@ -5237,13 +5649,16 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Hallucination and knowledge-conflict research relates to Namit's LLM-versus-MICE imputation paper and his comparison of LLM outputs with social-media sentiment. Her lab leans toward core LLM engineering rather than measurement, and the December 5 deadline is very close.",
+    "fitRationale": "Hallucination and knowledge-conflict research relates to Namit's LLM-versus-MICE imputation paper and his comparison of LLM outputs with social-media sentiment. Her lab leans toward core LLM engineering rather than measurement.",
     "bridges": [
       {
         "evidenceId": "nonresponse-simulation",
         "facultyWork": "Her work on hallucination mitigation and knowledge conflict in LLMs",
         "angle": "How often do LLMs imputing survey nonresponse in context produce values that conflict with a respondent's other answers, and can knowledge-conflict detection flag them?"
       }
+    ],
+    "authorIds": [
+      "A5057935275"
     ]
   },
   {
@@ -5280,10 +5695,13 @@
         "url": "https://newx.sg/scholar/GXkVYUAAAAAJ"
       }
     ],
+    "authorIds": [
+      "A5011032570"
+    ],
     "recruiting": "unknown",
     "recruitingUrl": "https://ml.ucsb.edu/people/faculty/alexander-franks",
-    "recruitingEvidence": "No recruiting statement was found in search results, and his pages were not opened.",
-    "checkedAt": "2026-12-03",
+    "recruitingEvidence": "No recruiting statement was found on the faculty page. The program's December 16 deadline has passed.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 5,
@@ -5292,7 +5710,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Missing data, measurement error and sensitivity analysis map directly onto Namit's LLM-versus-MICE item-nonresponse study and his missingness and equivalence analyses across cohorts. Spatiotemporal panel methods connect to his tract-level geospatial epidemiology at Michigan ISR. PSTAT does not require the GRE and its deadline is December 16, 2026.",
+    "fitRationale": "Missing data, measurement error and sensitivity analysis map directly onto Namit's LLM-versus-MICE item-nonresponse study and his missingness and equivalence analyses across cohorts. Spatiotemporal panel methods connect to his tract-level geospatial epidemiology at Michigan ISR.",
     "bridges": [
       {
         "evidenceId": "nonresponse-simulation",
@@ -5326,7 +5744,7 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://www.icb.ucsb.edu/people/researchers/william-wang",
     "recruitingEvidence": "No Fall 2027 recruiting statement was found in search results.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -5335,13 +5753,16 @@
       "training": 4,
       "environment": 3
     },
-    "fitRationale": "A responsible-ML and NLP center fits Namit's work on LLMs for measurement, including the AAPOR sentiment comparison and PSID question selection. Specific overlap and recruiting status still need checking.",
+    "fitRationale": "A responsible-ML and NLP center fits Namit's work on LLMs for measurement, including the AAPOR sentiment comparison and PSID question selection. The specific overlap still needs checking.",
     "bridges": [
       {
         "evidenceId": "aapor-sentiment",
         "facultyWork": "UCSB Responsible Machine Learning Center research",
         "angle": "Can responsible-ML evaluation detect when LLM-simulated public opinion diverges systematically from survey and social-media measures?"
       }
+    ],
+    "authorIds": [
+      "A5100702488"
     ]
   },
   {
@@ -5368,7 +5789,7 @@
     "recruiting": "general",
     "recruitingUrl": "https://www.cs.uic.edu/~elena/",
     "recruitingEvidence": "Her homepage says prospective students 'need to apply to the CS Ph.D. program' and that admitted students should email their interests and CV. It also says that in 2026-2027 she is on sabbatical, visiting the Health Promotion and Behavioral Science Department at Kyoto University.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -5384,13 +5805,16 @@
         "facultyWork": "Her research on privacy assistants",
         "angle": "How do disclosure-control choices in released social and health data change the causal estimates that downstream analysts can recover?"
       }
+    ],
+    "authorIds": [
+      "A5071079350"
     ]
   },
   {
     "id": "lu-cheng",
-    "programId": "uic-cs",
+    "programId": "psu-cse",
     "name": "Lu Cheng",
-    "title": "Faculty, Department of Computer Science",
+    "title": "Assistant Professor, Department of Computer Science and Engineering; co-hired by the Institute for Computational and Data Sciences",
     "url": "https://lcheng.org/",
     "labUrl": "https://lcheng.org/",
     "research": "Works on responsible and reliable AI, causal AI and foundation world models, and their applications in science and for social good, according to her homepage (CV updated 10/01/26).",
@@ -5408,9 +5832,9 @@
     ],
     "recruiting": "general",
     "recruitingUrl": "https://lcheng.org/",
-    "recruitingEvidence": "Her homepage says: 'We are always looking for curious and self-motivated PhD students and visiting students to join us. If you are interested, please email me your CV and transcript(s). Preference will be given to students who have worked with me before.' No cycle is named.",
+    "recruitingEvidence": "Homepage: 'We are always looking for curious and self-motivated PhD students and visiting students to join us. If you are interested, please email me your CV and transcript(s). Preference will be given to students who have worked with me before.' No intake is named. Cheng moved from UIC to Penn State; apply through Penn State Computer Science and Engineering.",
     "seeking": "Curious and self-motivated students who email a CV and transcripts. She gives preference to students who have worked with her before.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -5431,6 +5855,9 @@
         "facultyWork": "Her causal AI work",
         "angle": "Under what missingness mechanisms does LLM in-context imputation preserve the causal effect estimates that MICE recovers?"
       }
+    ],
+    "authorIds": [
+      "A5040552536"
     ]
   },
   {
@@ -5457,7 +5884,7 @@
     "recruitingUrl": "https://www.natalieparde.com/team.html",
     "recruitingEvidence": "Her team page says she has completed her 2026 PhD recruitment cycle and does 'not plan to review any more applications until the Fall 2027 admissions cycle begins'. On Fall 2027 openings, she writes that because the NLP Lab is very full 'the likelihood of having openings is lower than usual'.",
     "seeking": "Students interested in creative language, multimodal NLP or healthcare applications, who should list her as a potential advisor in the research statement.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -5466,13 +5893,16 @@
       "training": 4,
       "environment": 2
     },
-    "fitRationale": "Healthcare and multimodal NLP fit Namit's multimodal developmental models and his NLP work on survey text. She says Fall 2027 openings are less likely than usual.",
+    "fitRationale": "Healthcare and multimodal NLP fit Namit's multimodal developmental models and his NLP work on survey text.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-ml",
         "facultyWork": "NLP Lab theses on detecting dementia from conversational transcripts",
         "angle": "Can multimodal NLP of caregiver-infant interaction transcripts complement biosignal models for early developmental risk, using subgroup-aware evaluation?"
       }
+    ],
+    "authorIds": [
+      "A5017082574"
     ]
   },
   {
@@ -5490,7 +5920,7 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://datascience.virginia.edu/labs/xies-lab",
     "recruitingEvidence": "The School of Data Science hosts the lab. A current-cycle faculty opening was not verified.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "labUrl": "https://datascience.virginia.edu/labs/xies-lab",
     "keywords": [
       "digital twins",
@@ -5514,6 +5944,11 @@
         "facultyWork": "Xie's Lab cardiac digital twins combining physiological time series",
         "angle": "How should physiological streams from different study protocols be aligned and quality-checked before they feed mechanistic or digital-twin models?"
       }
+    ],
+    "authorIds": [
+      "A5100337725",
+      "A5138132825",
+      "A5137867249"
     ]
   },
   {
@@ -5541,7 +5976,7 @@
     "recruitingUrl": "https://datascience.virginia.edu/labs/hd3-lab",
     "recruitingEvidence": "The lab page lists 'Open Lab Positions: BSDS, Ph.D.' without naming a cycle.",
     "seeking": "'We welcome collaborative individuals who want to work with big, messy, real-world data'",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -5562,6 +5997,9 @@
         "facultyWork": "HD3 Lab statistical methods for wearable and clinical health data",
         "angle": "Which interpretable statistical summaries of biosignals keep the predictive signal that deep sequence models exploit, and how should subgroup uncertainty be reported?"
       }
+    ],
+    "authorIds": [
+      "A5016353777"
     ]
   },
   {
@@ -5589,7 +6027,7 @@
     "recruitingUrl": "https://humanaidesign.org",
     "recruitingEvidence": "The lab site says: 'We are looking for PhD students interested in Human-AI Interaction for Fall 2027 (fully funded)' and 'Our lab has fully funded PhD positions for the Fall 2027 application cycle (application deadline: January 5, 2027).' Applicants apply to the UVA SDS PhD and mention Dr. Yildirim. The lab's January 5 date conflicts with the school's official January 8, 2027 deadline.",
     "seeking": "Students interested in Human-AI Interaction. The site invites contact in advance with a CV, a brief background and your interest in the lab's work.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 2,
@@ -5605,6 +6043,9 @@
         "facultyWork": "Human + AI Design Lab design guidelines for AI in healthcare",
         "angle": "Which interface and workflow designs help research staff catch AI-assisted errors in clinical and behavioral instrument scoring and study metadata?"
       }
+    ],
+    "authorIds": [
+      "A5049197458"
     ]
   },
   {
@@ -5630,7 +6071,7 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://datascience.virginia.edu/research/labs",
     "recruitingEvidence": "The School of Data Science lab listing shows no open-position label for netLab, and his contact page returned no readable recruiting text.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -5646,12 +6087,18 @@
         "facultyWork": "netLab network and dynamical methods for psychopathology",
         "angle": "Can dynamic network models of infant and caregiver behavioral measures separate coder disagreement and measurement noise from real developmental change?"
       }
+    ],
+    "authorIds": [
+      "A5087304346"
     ]
   },
   {
     "id": "tom-hartvigsen",
     "programId": "uva-ds",
     "name": "Tom Hartvigsen",
+    "aliases": [
+      "Thomas Hartvigsen"
+    ],
     "title": "Faculty, School of Data Science (lead, RAVE Lab)",
     "url": "https://datascience.virginia.edu/research/labs",
     "labUrl": "https://www.tomhartvigsen.com/research-group",
@@ -5671,7 +6118,7 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://www.tomhartvigsen.com/research-group",
     "recruitingEvidence": "His research-group page says: 'I am recruiting a PhD student to join Fall 2027.' Applicants should apply to the UVA Data Science PhD and also fill out his form. He is not recruiting through UVA's CS PhD, though he is willing to co-advise, and he does not promise email replies.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -5680,7 +6127,7 @@
       "training": 4,
       "environment": 5
     },
-    "fitRationale": "His focus on how models behave when data environments change matches Namit's USC evaluation of CNN-LSTM and transformer models with ablations, subgroup checks and bootstrap intervals, and his cross-cohort comparisons. The LLM-versus-MICE nonresponse paper adds a reliability question about LLMs. UVA does not review GRE scores and the deadline is January 8, 2027.",
+    "fitRationale": "His focus on how models behave when data environments change matches Namit's USC evaluation of CNN-LSTM and transformer models with ablations, subgroup checks and bootstrap intervals, and his cross-cohort comparisons. The LLM-versus-MICE nonresponse paper adds a reliability question about LLMs.",
     "bridges": [
       {
         "evidenceId": "usc-developmental-ml",
@@ -5692,6 +6139,9 @@
         "facultyWork": "RAVE Lab research on responsible NLP and LLMs in healthcare",
         "angle": "When LLMs impute missing clinical or survey items in context, how stable are the imputations under distribution shift compared with MICE?"
       }
+    ],
+    "authorIds": [
+      "A5075881948"
     ]
   },
   {
@@ -5716,7 +6166,7 @@
     "recruiting": "general",
     "recruitingUrl": "https://yyahn.com/ylab/",
     "recruitingEvidence": "His lab page says: 'I'm currently recruiting graduate students and a research scientist. Apply for our PhD program and send an inquiry via this form.' No cycle is named.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -5732,6 +6182,9 @@
         "facultyWork": "Y Lab network-science and AI research on social systems",
         "angle": "Does the network position of posters explain the gap between LLM-generated and observed social-media sentiment about electric vehicles?"
       }
+    ],
+    "authorIds": [
+      "A5059236838"
     ]
   },
   {
@@ -5756,7 +6209,7 @@
     "recruiting": "closed",
     "recruitingUrl": "https://www.anamarasovic.com/",
     "recruitingEvidence": "Her homepage says: 'I am NOT recruiting new PhD students in the 2026/27 or 2027/28 admissions cycles', which covers Fall 2027 and Fall 2028 entry. It asks people not to email her about joining the group.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 3,
@@ -5765,13 +6218,16 @@
       "training": 4,
       "environment": 0
     },
-    "fitRationale": "Human-centered interpretability and evaluation of NLP would suit Namit's work on LLMs for measurement, but she is explicitly not recruiting for Fall 2027.",
+    "fitRationale": "Human-centered interpretability and evaluation of NLP would suit Namit's work on LLMs for measurement.",
     "bridges": [
       {
         "evidenceId": "psid-question-selection",
         "facultyWork": "Her interpretability and human-centered AI research",
         "angle": "Can model explanations make NLP-driven survey question selection auditable for survey designers?"
       }
+    ],
+    "authorIds": [
+      "A5087098432"
     ]
   },
   {
@@ -5796,7 +6252,7 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://medicine.utah.edu/dbmi/academics-education/phd-program/translational-research-informatics",
     "recruitingEvidence": "No recruiting statement was found. According to search results, the track page tells applicants to contact him for more information.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -5805,7 +6261,7 @@
       "training": 3,
       "environment": 4
     },
-    "fitRationale": "Namit's schema-validated, audit-logged pipelines and REDCap metadata governance at USC, his cross-study harmonization and his CKAN catalog automation are strong preparation for a track built around research data integration, quality and reproducibility. The final deadline is December 31 and the GRE is optional.",
+    "fitRationale": "Namit's schema-validated, audit-logged pipelines and REDCap metadata governance at USC, his cross-study harmonization and his CKAN catalog automation are strong preparation for a track built around research data integration, quality and reproducibility.",
     "bridges": [
       {
         "evidenceId": "usc-metadata-governance",
@@ -5817,6 +6273,9 @@
         "facultyWork": "Clinical Research Informatics track focus on data integration",
         "angle": "How should tract-level social and environmental exposures be integrated with clinical cohorts while tracking missingness and temporal completeness?"
       }
+    ],
+    "authorIds": [
+      "A5086938371"
     ]
   },
   {
@@ -5842,7 +6301,7 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://www.vumc.org/dbmi/person/bradley-malin-phd",
     "recruitingEvidence": "His DBMI profile page, fetched 2026-12-03, has no recruiting statement, and no Fall 2027 statement was found. The DBMI PhD's December 1 deadline has passed; late applications are considered only if positions remain.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -5851,7 +6310,7 @@
       "training": 4,
       "environment": 3
     },
-    "fitRationale": "Namit TA'd graduate instruction in disclosure control, differential privacy and synthetic data, and he built REDCap metadata governance tooling. Both line up with privacy-preserving sharing of health research data. The DBMI deadline has passed, so the timing is a constraint.",
+    "fitRationale": "Namit TA'd graduate instruction in disclosure control, differential privacy and synthetic data, and he built REDCap metadata governance tooling. Both line up with privacy-preserving sharing of health research data.",
     "bridges": [
       {
         "evidenceId": "privacy-instruction",
@@ -5863,13 +6322,16 @@
         "facultyWork": "His work on policy for biomedical data sharing",
         "angle": "Can metadata-governance tooling flag privacy-sensitive fields and linkage risks automatically when REDCap instruments change across studies?"
       }
+    ],
+    "authorIds": [
+      "A5090647314"
     ]
   },
   {
     "id": "brian-keegan",
     "programId": "colorado-info",
     "name": "Brian Keegan",
-    "title": "Faculty, Department of Information Science",
+    "title": "Associate Professor, Department of Information Science",
     "url": "https://www.brianckeegan.com/",
     "research": "A computational social scientist whose research has focused on online collaboration and peer production. His homepage news for October 2026 highlights public-facing analysis of local civic data, including op-eds in Boulder Reporting Lab. The research summary was not re-verified in this run.",
     "themeIds": [
@@ -5885,7 +6347,7 @@
     "recruiting": "closed",
     "recruitingUrl": "https://www.brianckeegan.com/",
     "recruitingEvidence": "His homepage says: 'Note: I am not accepting Ph.D. students for Fall 2027 admission.'",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 3,
@@ -5894,13 +6356,16 @@
       "training": 3,
       "environment": 0
     },
-    "fitRationale": "His computational social science overlaps with Namit's social-media and open-data catalog work, but he is not taking Fall 2027 students.",
+    "fitRationale": "His computational social science overlaps with Namit's social-media and open-data catalog work.",
     "bridges": [
       {
         "evidenceId": "umd-ckan",
         "facultyWork": "His public civic-data analyses (Boulder Reporting Lab, 2026)",
         "angle": "How do the metadata and taxonomy choices in open civic-data catalogs shape which local analyses get done?"
       }
+    ],
+    "authorIds": [
+      "A5044409132"
     ]
   },
   {
@@ -5917,7 +6382,7 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://www.colorado.edu/cmdi/phd-information-science",
     "recruitingEvidence": "The program listed Lucas as recruiting for Fall 2027. Its published December 1 application deadline has passed.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "keywords": [
       "multilingual NLP",
       "low-resource languages",
@@ -5933,13 +6398,16 @@
       "training": 4,
       "environment": 2
     },
-    "fitRationale": "Multilingual evaluation of NLP measurement extends Namit's AAPOR LLM-versus-social-media sentiment comparison. The Information Science deadline has passed.",
+    "fitRationale": "Multilingual evaluation of NLP measurement extends Namit's AAPOR LLM-versus-social-media sentiment comparison.",
     "bridges": [
       {
         "evidenceId": "aapor-sentiment",
         "facultyWork": "His research on safety evaluation across languages and dialects",
         "angle": "Do LLM-based opinion and sentiment measures stay valid across languages and dialects in multilingual survey populations?"
       }
+    ],
+    "authorIds": [
+      "A5060378653"
     ]
   },
   {
@@ -5957,7 +6425,7 @@
     "recruiting": "confirmed",
     "recruitingUrl": "https://www.colorado.edu/cmdi/phd-information-science",
     "recruitingEvidence": "The program listed Zong as recruiting for Fall 2027. Its published December 1 application deadline has passed.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "keywords": [
       "accessible visualization",
       "data ethics",
@@ -5973,13 +6441,16 @@
       "training": 4,
       "environment": 2
     },
-    "fitRationale": "Namit's researcher-facing metadata dashboard and data catalog work fit interactive data-systems design, but his methods are statistical rather than design-based. The deadline has passed.",
+    "fitRationale": "Namit's researcher-facing metadata dashboard and data catalog work fit interactive data-systems design, but his methods are statistical rather than design-based.",
     "bridges": [
       {
         "evidenceId": "usc-metadata-governance",
         "facultyWork": "Data & Design Group interactive data systems",
         "angle": "How can metadata dashboards be designed so that non-technical study staff can read data provenance and quality flags correctly?"
       }
+    ],
+    "authorIds": [
+      "A5080248408"
     ]
   },
   {
@@ -5988,7 +6459,6 @@
     "name": "Maria Antoniak",
     "title": "Faculty, Department of Computer Science (CLS Lab)",
     "url": "https://www.colorado.edu/cs/maria-antoniak",
-    "labUrl": "https://maria-antoniak.github.io/antoniak-lab",
     "research": "Uses and evaluates NLP methods to study human culture. Current work covers evaluating the reliability and biases of NLP tools and models, personal storytelling in online communities, and LLM applications for person-focused healthcare, especially maternal and reproductive health. She also studies how people actually use LLMs and does critical work on datasets and ethics.",
     "themeIds": [
       "responsible-ai",
@@ -6012,11 +6482,14 @@
         "url": "https://maria-antoniak.github.io/"
       }
     ],
+    "authorIds": [
+      "A5001225581"
+    ],
     "recruiting": "confirmed",
     "recruitingUrl": "https://maria-antoniak.github.io/work-with-me",
     "recruitingEvidence": "Her work-with-me page says: 'Now recruiting: I'm looking for 1–2 PhD students to join the CLS Lab at CU Boulder for Fall 2027. No need to email me; please apply directly to the CS PhD program and list me as a potential advisor.' The CS department's Fall 2027 active-recruitment page also lists the Antoniak Lab.",
     "seeking": "Skills and experience in (1) natural language processing, (2) programming and software engineering and (3) academic research. She values strong interests in the humanities, social sciences or healthcare and time spent in industry, and welcomes non-traditional backgrounds.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 4,
@@ -6025,7 +6498,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Her agenda on how reliable and biased NLP and LLM measurements are is very close to Namit's AAPOR study, which compared transformer sentiment on social media with LLM outputs, and to his PSID question-selection and LLM-versus-MICE work. Her healthcare focus also fits his clinical and developmental data experience. The CU CS route is open until Dec. 15 and does not review GRE scores.",
+    "fitRationale": "Her agenda on how reliable and biased NLP and LLM measurements are is very close to Namit's AAPOR study, which compared transformer sentiment on social media with LLM outputs, and to his PSID question-selection and LLM-versus-MICE work. Her healthcare focus also fits his clinical and developmental data experience.",
     "bridges": [
       {
         "evidenceId": "aapor-sentiment",
@@ -6044,7 +6517,7 @@
     "programId": "colorado-cs",
     "name": "Sidney D'Mello",
     "title": "Faculty lead, Emotive Computing Lab (listed by CU Boulder Computer Science)",
-    "url": "https://www.colorado.edu/cs/admissions/graduate-admissions/see-who-recruiting",
+    "url": "https://www.colorado.edu/cs/admissions/graduate-admissions/discover-graduate-programs",
     "research": "The Emotive Computing Lab investigates 'the complex interplay between thoughts and feelings while people engage in complex real-world activities'. CU Boulder CS lists it under human-centered computing.",
     "themeIds": [
       "health",
@@ -6058,9 +6531,9 @@
       "real-world activities"
     ],
     "recruiting": "confirmed",
-    "recruitingUrl": "https://www.colorado.edu/cs/admissions/graduate-admissions/see-who-recruiting",
-    "recruitingEvidence": "CU Boulder CS's 'Active Faculty Recruitment - Fall 2027' page lists the Emotive Computing Lab (D'Mello) among labs 'actively recruiting new students for Fall 2027'. The page does not say whether each lab is recruiting PhD or MS students.",
-    "checkedAt": "2026-12-03",
+    "recruitingUrl": "https://www.colorado.edu/cs/admissions/graduate-admissions/discover-graduate-programs",
+    "recruitingEvidence": "CU Boulder CS's 'Discover Graduate Programs & Active Faculty Recruitment - Fall 2027' page lists the Emotive Computing Lab (D'Mello) among labs 'actively recruiting new students for Fall 2027'. The page does not say whether each lab is recruiting PhD or MS students.",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 3,
       "methods": 4,
@@ -6076,12 +6549,18 @@
         "facultyWork": "Emotive Computing Lab research on thoughts and feelings in real-world activities",
         "angle": "Can multimodal affect and engagement models be validated against human behavioral coding, with explicit reliability and subgroup analyses?"
       }
+    ],
+    "authorIds": [
+      "A5008316506"
     ]
   },
   {
     "id": "yannis-paschalidis",
     "programId": "bu-ds",
     "name": "Yannis Paschalidis",
+    "aliases": [
+      "Ioannis Paschalidis"
+    ],
     "title": "Distinguished Professor and Founding Professor of Computing & Data Sciences",
     "url": "https://www.bu.edu/cds-faculty/profile/yannisp/",
     "research": "Robust learning, optimization, and stochastic systems for computational medicine. His work on health informatics fits a research direction in validated predictions from clinical and longitudinal records.",
@@ -6093,7 +6572,10 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://www.bu.edu/cds-faculty/profile/yannisp/",
     "recruitingEvidence": "Boston University lists Paschalidis on its Computing & Data Sciences faculty. A current-cycle opening was not verified.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-23",
+    "authorIds": [
+      "A5075696701"
+    ]
   },
   {
     "id": "emily-berg",
@@ -6115,7 +6597,7 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://www.stat.iastate.edu/people/emily-berg",
     "recruitingEvidence": "Her department profile, fetched 2026-12-03, has no recruiting statement, and no Fall 2027 statement was found.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -6131,6 +6613,9 @@
         "facultyWork": "Her small area estimation research",
         "angle": "Can small-area models produce reliable tract-level broadband and health indicators where rural survey data are sparse or missing?"
       }
+    ],
+    "authorIds": [
+      "A5074923676"
     ]
   },
   {
@@ -6155,7 +6640,7 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://www.stat.iastate.edu/people/jae-kwang-kim",
     "recruitingEvidence": "His department profile, fetched 2026-12-03, has no recruiting statement, and no Fall 2027 statement was found.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 5,
       "methods": 5,
@@ -6164,7 +6649,7 @@
       "training": 4,
       "environment": 4
     },
-    "fitRationale": "Namit's working paper benchmarking LLM in-context learning against MICE for item nonresponse sits at the center of imputation methodology. His multistage area-probability design for Detroit and his JPSM training in total survey error add depth. Iowa State Statistics does not require the GRE and its priority deadline is January 15.",
+    "fitRationale": "Namit's working paper benchmarking LLM in-context learning against MICE for item nonresponse sits at the center of imputation methodology. His multistage area-probability design for Detroit and his JPSM training in total survey error add depth.",
     "bridges": [
       {
         "evidenceId": "nonresponse-simulation",
@@ -6176,6 +6661,9 @@
         "facultyWork": "His work on survey sampling and on integrating probability and non-probability samples",
         "angle": "How can a probability area sample like the Detroit design be combined with cheaper non-probability or web samples without biasing the key estimates?"
       }
+    ],
+    "authorIds": [
+      "A5100652681"
     ]
   },
   {
@@ -6200,7 +6688,7 @@
     "recruiting": "unknown",
     "recruitingUrl": "https://www.stat.iastate.edu/people/zhengyuan-zhu",
     "recruitingEvidence": "His department profile, fetched 2026-12-03, has no recruiting statement, and no Fall 2027 statement was found.",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-23",
     "fitBreakdown": {
       "question": 4,
       "methods": 4,
@@ -6216,6 +6704,9 @@
         "facultyWork": "His survey and spatio-temporal statistics research",
         "angle": "How should spatially correlated nonresponse be modeled when tract-level survey and administrative data are combined?"
       }
+    ],
+    "authorIds": [
+      "A5048337026"
     ]
   }
 ]

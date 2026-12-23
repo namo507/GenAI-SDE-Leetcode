@@ -283,7 +283,7 @@ export function factIntegrity({ text, works = [], recruiting, profileEvidence = 
     if (DISPUTED.test(line)) { claims.push({ text: line, kind: 'self', status: 'disputed', note: 'This figure is disputed. Remove it.' }); continue; }
     const about = anchors ? anchorHits(line, anchors, true).hits.length > 0 : false;
     if (RECRUIT_CLAIM.test(line) || (about && /\b(?:recruit|opening|position)\w*\b/i.test(line))) {
-      claims.push(recruiting?.state === 'current'
+      claims.push(recruiting?.state === 'current' && !recruiting.limited
         ? { text: line, kind: 'pi', status: 'sourced', source: { label: `“${recruiting.statement.text}”`, url: recruiting.statement.url, date: recruiting.checkedAt } }
         : { text: line, kind: 'pi', status: 'unsourced', note: `No current opening is verified for ${piName || 'this PI'}. Check their page before saying they are recruiting.` });
       continue;

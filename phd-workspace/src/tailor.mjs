@@ -389,9 +389,12 @@ export function buildBrief({ profile, target, settings = {}, context = {} }) {
   const days = target ? daysUntil(target.program.deadline, today) : null;
 
   const risks = [];
-  if (target?.deadlineClosed) risks.push({ level: 'high', text: `The ${target.program.cycle || 'listed'} deadline has passed. Keep this target for a later cycle or confirm a late route with the program.` });
+  if (target?.paused) risks.push({ level: 'high', text: `Admissions to this program are paused for ${target.program.cycle || 'this cycle'}. Keep this target for a later cycle.` });
+  else if (target?.deadlineClosed) risks.push({ level: 'high', text: `The ${target.program.cycle || 'listed'} deadline has passed. Keep this target for a later cycle or confirm a late route with the program.` });
+  else if (target?.late) risks.push({ level: 'high', text: `The main deadline (${target.program.deadline}) has passed. The program still considers late applications${target.program.lateNotes ? `: ${target.program.lateNotes}` : ''} Ask the program first, then submit as soon as you can.` });
   else if (days !== null && days <= 14) risks.push({ level: 'high', text: `Deadline in ${days} ${days === 1 ? 'day' : 'days'} (${target.program.deadline}). Finish the SOP and CV for this route first.` });
-  if (target?.recruiting === 'closed') risks.push({ level: 'high', text: `${faculty.name} says they are not recruiting this cycle. Name other advisers in the program or deprioritize this target.` });
+  if (faculty?.movedTo) risks.push({ level: 'high', text: `${faculty.name} works at ${faculty.movedTo} now. Do not name them as an adviser in this application. Choose other advisers in the program.` });
+  else if (target?.recruiting === 'closed') risks.push({ level: 'high', text: `${faculty.name} is not taking new students here this cycle, according to the source in the tracker. Name other advisers in the program or deprioritize this target.` });
   if (faculty && ['unknown', 'review'].includes(target.recruiting)) risks.push({ level: 'medium', text: 'No current recruiting statement was verified. Send the outreach email before applying, and name a second adviser in the SOP.' });
   if (target && !['notAccepted', 'notRequired', 'optional'].includes(target.gre)) risks.push({ level: 'high', text: 'The GRE policy is not verified as optional for this cycle. Confirm it on the official page before investing time.' });
   if (target && fit.ratings && fit.ratings.methods < 2.5) risks.push({ level: 'medium', text: `Methods overlap looks thin in the public text${fit.complementary.length ? ` (it emphasizes ${list(fit.complementary.slice(0, 3))})` : ''}. Present those methods as training you want, and point to coursework in probability, statistics, and machine learning.` });
@@ -618,9 +621,10 @@ function outreach(brief, settings, profile, limit) {
     ? work ? `your ${work.year} paper “${shortTitle(work.title)}” is close to a question from my own work` : `your work on ${topic} is close to the questions in my own work`
     : 'faculty in the program work on the questions I want to study';
   const committee = expectations?.rules?.some(rule => rule.id === 'committeeDecides');
+  const recruits = expectations?.recruiting?.state === 'current' && !expectations.recruiting.limited;
   const ask = !faculty ? `Could you tell me whether faculty in the program are considering new students for ${brief.cycle} in this area? I have attached my CV and a one-page research summary.`
-    : committee || expectations?.recruiting?.state === 'current'
-      ? `${expectations?.recruiting?.state === 'current' ? `I saw that your group is recruiting for ${brief.cycle}, and I plan to apply. ` : ''}Would this direction be worth developing further with your group, or is there a part of it you would approach differently?`
+    : committee || recruits
+      ? `${recruits ? `I saw that your group is recruiting for ${brief.cycle}, and I plan to apply. ` : ''}Would this direction be worth developing further with your group, or is there a part of it you would approach differently?`
       : `Are you considering new PhD students for ${brief.cycle}? If so, I would be grateful for a brief conversation about whether this direction could fit your group. I have attached my CV and a one-page research summary.`;
   // One thread: who I am, one or two pieces of work, the question they lead to, a small ask.
   // When the email runs long, the second story goes before the question does.

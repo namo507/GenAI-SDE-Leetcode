@@ -48,6 +48,9 @@ function easternToday(now) {
   return `${part('year')}-${part('month')}-${part('day')}`;
 }
 
+/** What a refresh found, unless the catalog has been brought in line with the page since. */
+const findingFor = (finding, value) => (finding?.status === 'review' && finding.value !== undefined && finding.value === value ? null : finding ?? null);
+
 /**
  * Join faculty, custom targets, and programs into tracker rows with eligibility, recruiting, and fit.
  * `live` carries scraped observations (recent works by faculty id) that refine fit without changing verified facts.
@@ -83,26 +86,39 @@ export function matchesFor(data, state, checks = {}, now = new Date(), live = {}
     const recruitingCheck = faculty && checks[`faculty:${faculty.id}`];
     const keyedCycle = /^Fall \d{4}/i.exec(program.cycle ?? '')?.[0];
     const cycleMismatch = keyedCycle && keyedCycle.toLowerCase() !== state.preferredCycle.toLowerCase();
-    const gre = greCheck?.status === 'review' ? 'review' : cycleMismatch ? 'unknown' : program.gre;
+    const greScan = findingFor(live.observations?.[`program:${program.id}`], program.gre);
+    const deadlineScan = findingFor(live.observations?.[`deadline:${program.id}`], program.paused ? 'paused' : program.closed ? 'closed' : program.lateNotes && program.deadline < today ? 'late' : program.deadline);
+    const gre = [greCheck, greScan].some(check => check?.status === 'review') ? 'review' : cycleMismatch ? 'unknown' : program.gre;
+    // A program that takes no applications this cycle, or says its application has closed, is as closed as one whose
+    // deadline has passed.
+    const paused = !cycleMismatch && (Boolean(program.paused) || deadlineScan?.value === 'paused');
+    const applicationsClosed = !cycleMismatch && (Boolean(program.closed) || deadlineScan?.value === 'closed');
     const recruitmentCycle = faculty?.recruitingEvidence?.match(/(?:Fall|Spring) 20\d\d/i)?.[0];
-    const deadlineClosed = !cycleMismatch && /^\d{4}-\d{2}-\d{2}$/.test(program.deadline ?? '') && program.deadline < today;
+    const passed = !cycleMismatch && /^\d{4}-\d{2}-\d{2}$/.test(program.deadline ?? '') && program.deadline < today;
+    // Past its date, but the program says it still considers late applications: neither open nor closed.
+    const late = passed && !paused && !applicationsClosed && (Boolean(program.lateNotes) || deadlineScan?.value === 'late');
+    const deadlineClosed = paused || applicationsClosed || (passed && !late);
     let recruiting = recruitingCheck?.status === 'review' ? 'review'
       : recruitmentCycle && recruitmentCycle.toLowerCase() !== state.preferredCycle.toLowerCase() ? 'unknown'
       : faculty?.recruiting ?? 'unknown';
     // A refresh that read the PI's own pages outranks the catalog: an explicit opening for the chosen intake confirms,
-    // a stated closure closes (or sends a catalog-confirmed opening to review), an undated invitation counts as general.
+    // a stated closure closes (or sends a catalog-confirmed opening to review), an undated invitation or an opening they
+    // only hope for counts as general.
     const record = faculty ? (faculty.custom ? live.custom?.[faculty.id] : live.pi?.[faculty.id]) : null;
-    const opening = record?.checkedAt ? recruitingFor(record.recruiting?.statements ?? [], state.preferredCycle) : null;
+    // Someone who works elsewhere now is not an adviser here, whatever their pages say about openings.
+    const moved = faculty?.movedTo ? 'closed' : record?.elsewhere ? 'review' : '';
+    const opening = record?.checkedAt && !moved ? recruitingFor(record.recruiting?.statements ?? [], state.preferredCycle) : null;
     let recruitingSource = faculty ? 'catalog' : '';
-    if (opening?.state === 'current') { recruiting = 'confirmed'; recruitingSource = 'live'; }
+    if (moved) recruiting = moved;
+    else if (opening?.state === 'current' && !opening.limited) { recruiting = 'confirmed'; recruitingSource = 'live'; }
     else if (opening && ['closed', 'closedUndated'].includes(opening.state)) {
       recruiting = faculty.recruiting === 'confirmed' && recruiting !== 'unknown' ? 'review' : 'closed';
       recruitingSource = 'live';
-    } else if (opening && ['undated', 'general'].includes(opening.state) && recruiting === 'unknown') { recruiting = 'general'; recruitingSource = 'live'; }
+    } else if (opening && ['current', 'undated', 'general'].includes(opening.state) && recruiting === 'unknown') { recruiting = 'general'; recruitingSource = 'live'; }
     return {
-      ...match, overlap, evidence, gre, recruiting, recruitingSource, opening, live: record, greCheck, recruitingCheck, deadlineClosed, fit, works,
+      ...match, overlap, evidence, gre, recruiting, recruitingSource, opening, live: record, greCheck, recruitingCheck, deadlineClosed, late, paused, fit, works,
       family: familyFor(program), score: fit.score, saved: state.saved?.[id], custom: Boolean(faculty?.custom),
-      scan: live.observations?.[faculty ? `faculty:${faculty.id}` : `program:${program.id}`] ?? null,
+      greScan, deadlineScan, recruitingScan: (faculty && live.observations?.[`faculty:${faculty.id}`]) ?? null,
     };
   });
 

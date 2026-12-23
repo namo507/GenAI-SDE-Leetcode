@@ -1,7 +1,8 @@
 // Research-fit coach. It turns a PI's stated expectations, their recent papers and the applicant's verified record into
 // reading prompts, idea seeds, transfer frames, scaffolds and checklists. It is not a ghostwriter: in Coach Mode every
 // prose field stays empty until the applicant writes it, and Draft Mode marks generated text for rewriting.
-import { generalGuidance, recruitingFor, recruitingStateLabels } from './expectations.mjs';
+import { aiTextWarning, contactQuote, generalGuidance, openingFor, recruitingLabel } from './expectations.mjs';
+import { combinePolicies } from './aipolicy.mjs';
 import { stems, wordCount } from './audit.mjs';
 
 const clip = (text, max = 160) => {
@@ -23,35 +24,30 @@ export function migrateStage(stage) {
 
 // ---------- policies on applicants' AI use ----------
 
-const RESTRICTIVE = { prohibited: 3, conflicting: 2, conditional: 1, allowed: 0 };
-
 /** The program's and university's stated rules on AI use, the most restrictive rule winning for each capability. */
 export function policyFor(program, live = {}, policies = []) {
   if (!program) return { level: 'unknown', capabilities: {}, disclosure: false, attestation: false, sources: [], known: false };
   const sources = [];
+  const quoted = snippets => (snippets ?? []).map(item => (typeof item === 'string' ? { text: item } : { text: item.text, rule: item.rule }));
   const scraped = live.programs?.[program.id];
   if (scraped && scraped.level && scraped.level !== 'unknown') {
-    sources.push({ scope: `${program.name} admissions pages`, url: scraped.pages?.[0], checkedAt: scraped.checkedAt, level: scraped.level,
-      capabilities: scraped.capabilities ?? {}, disclosure: scraped.disclosure, snippets: (scraped.snippets ?? []).map(item => item.text ?? item) });
+    sources.push({ scope: `${program.name} admissions pages`, url: scraped.snippets?.find(item => item.url)?.url ?? scraped.pages?.[0], checkedAt: scraped.checkedAt, level: scraped.level,
+      capabilities: scraped.capabilities ?? {}, disclosure: scraped.disclosure, attestation: scraped.attestation, snippets: quoted(scraped.snippets) });
   }
-  const entry = policies.find(item => item.universityId === program.universityId);
-  const read = live.policies?.[program.universityId];
-  if (read?.status === 'read' && read.level && read.level !== 'unknown') {
-    sources.push({ scope: entry?.scope ?? 'University policy', url: read.url, checkedAt: read.checkedAt, level: read.level, capabilities: read.capabilities ?? {},
-      disclosure: read.disclosure, snippets: (read.snippets ?? []).map(item => item.text ?? item) });
-  } else if (entry?.reviewed) {
-    sources.push({ scope: entry.scope, url: entry.url, checkedAt: entry.reviewed.checkedAt, level: entry.reviewed.level, capabilities: entry.reviewed.capabilities ?? {},
-      disclosure: entry.reviewed.disclosure, attestation: entry.reviewed.attestation, snippets: entry.reviewed.snippets ?? [], summary: entry.reviewed.summary ?? [],
-      partial: entry.reviewed.partial, reviewed: true, blocked: read?.status === 'blocked' });
+  const entry = policies.find(item => item.universityId === program.universityId && (!item.programIds || item.programIds.includes(program.id)));
+  const read = entry && live.policies?.[program.universityId];
+  const page = read?.status === 'read' ? read : null;
+  if (entry?.reviewed) {
+    // What a person read on the page stands. A refresh can confirm it, and can only make it stricter when the wording changed.
+    const { reviewed } = entry;
+    const now = page?.gone?.length ? combinePolicies([{ snippets: [], ...reviewed }, { snippets: [], ...page }]) : reviewed;
+    sources.push({ scope: entry.scope, url: entry.url, checkedAt: page && !page.gone?.length ? page.checkedAt : reviewed.checkedAt, level: now.level, capabilities: now.capabilities ?? {},
+      disclosure: now.disclosure, attestation: now.attestation, snippets: quoted(reviewed.snippets), changed: Boolean(page?.gone?.length), reviewed: true, blocked: read?.status === 'blocked' });
+  } else if (page?.level && page.level !== 'unknown') {
+    sources.push({ scope: entry.scope, url: page.url, checkedAt: page.checkedAt, level: page.level, capabilities: page.capabilities ?? {}, disclosure: page.disclosure, attestation: page.attestation, snippets: quoted(page.snippets) });
   }
-  const capabilities = {};
-  for (const source of sources) {
-    for (const [key, value] of Object.entries(source.capabilities ?? {})) {
-      if (!(key in capabilities) || (RESTRICTIVE[value] ?? 0) > (RESTRICTIVE[capabilities[key]] ?? 0)) capabilities[key] = value;
-    }
-  }
-  const level = ['prohibited', 'conditional', 'allowed'].find(value => sources.some(source => source.level === value)) ?? 'unknown';
-  return { level, capabilities, disclosure: sources.some(source => source.disclosure), attestation: sources.some(source => source.attestation), sources, known: sources.length > 0 };
+  const { level, capabilities, disclosure, attestation } = combinePolicies(sources);
+  return { level, capabilities, disclosure, attestation, sources, known: sources.length > 0 };
 }
 
 // ---------- the PI Expectations Profile ----------
@@ -82,8 +78,8 @@ export function expectationsFor(row, live = {}, policies = [], cycle = 'Fall 202
   const faculty = row?.faculty ?? null;
   const record = faculty ? (faculty.custom ? live.custom?.[faculty.id] : live.pi?.[faculty.id]) ?? null : null;
   const papers = papersFor(row);
-  const recruiting = record?.recruiting ? { ...recruitingFor(record.recruiting.statements ?? [], cycle) } : { state: 'none', statement: null };
-  recruiting.label = recruitingStateLabels[recruiting.state];
+  const recruiting = record?.recruiting || faculty?.movedTo ? { ...openingFor(faculty, record, cycle) } : { state: 'none', statement: null };
+  recruiting.label = recruitingLabel(recruiting);
   recruiting.deadline = record?.recruiting?.deadline ?? '';
   recruiting.posted = record?.recruiting?.posted ?? '';
   recruiting.checkedAt = record?.checkedAt ?? null;
@@ -94,7 +90,7 @@ export function expectationsFor(row, live = {}, policies = [], cycle = 'Fall 202
   const themes = [...new Set([...(faculty?.keywords ?? []), ...papers.flatMap(work => work.topics ?? [])])].slice(0, 14);
   return {
     name: faculty?.name ?? '', last: surname(faculty?.name), custom: Boolean(faculty?.custom), recruiting,
-    contact: record?.contact ?? { policy: 'unknown', discouraged: [], welcome: [], conditional: [] },
+    contact: { policy: 'unknown', discouraged: [], welcome: [], conditional: [], noReply: [], ...record?.contact },
     ai, policy: policyFor(row?.program, live, policies),
     rules: record?.rules ?? [], steps: pick('steps'), antipatterns: pick('antipatterns'), triggers: pick('triggers'), values: pick('values'),
     archetypes: own('archetypes'), agenda: own('agenda'), questions: own('questions'), special: own('special'), funding: own('funding'),
@@ -123,17 +119,23 @@ export const modeLabels = { compliance: 'Compliance mode', coach: 'Coach Mode', 
 export function modeFor({ expectations, type, prefs = {}, targetKey = 'master' }) {
   if (!PROSE.has(type)) return { mode: 'facts', locked: false, canOutline: true, canDraft: true, reasons: [], notice: 'The CV reorders your verified record for this target. It adds no new sentences.' };
   const policy = expectations?.policy ?? { capabilities: {}, sources: [], level: 'unknown' };
-  const scope = policy.sources[0]?.scope ?? 'This program';
+  // The source that sets the rule is the one to name.
+  const ruling = policy.sources.find(source => source.capabilities?.outlining === 'prohibited') ?? policy.sources.find(source => source.capabilities?.drafting === 'prohibited') ?? policy.sources[0];
+  const scope = ruling?.scope ?? 'This program';
   const reasons = [];
   if (MATERIALS.has(type) && policy.capabilities.outlining === 'prohibited') {
-    reasons.push({ text: `${scope} prohibits AI-generated outlines and drafts.`, quote: policy.sources.find(source => source.capabilities?.outlining === 'prohibited')?.snippets?.[1] ?? '', url: policy.sources[0]?.url });
+    const banned = policy.sources.find(source => source.capabilities?.outlining === 'prohibited');
+    reasons.push({ text: `${scope} prohibits AI-generated outlines and drafts.`, quote: banned?.snippets.find(item => item.rule === 'prohibited' && /\boutlin/i.test(item.text))?.text ?? '', url: banned?.url });
     return { mode: 'compliance', locked: true, canOutline: false, canDraft: false, reasons,
       notice: `${scope} prohibits AI-generated outlines and drafts for application statements. Here I only ask questions and check writing you did yourself.` };
   }
-  const strict = expectations?.ai?.level === 'strict';
-  if (strict) reasons.push({ text: `${expectations.name || 'This PI'} discourages AI-written outreach and applications.`, quote: expectations.ai.snippets?.[0]?.text, url: expectations.ai.snippets?.[0]?.url });
+  // A page that addresses AI assistants is checking who writes the emails it gets.
+  const watched = !MATERIALS.has(type) && expectations?.ai?.directives > 0;
+  const strict = expectations?.ai?.level === 'strict' || watched;
+  if (watched && expectations.ai.level !== 'strict') reasons.push({ text: aiTextWarning, url: expectations.sources?.[0]?.url });
+  else if (strict) reasons.push({ text: `${expectations.name || 'This PI'} discourages AI-written outreach and applications.`, quote: expectations.ai.snippets?.[0]?.text, url: expectations.ai.snippets?.[0]?.url });
   const draftingBlocked = MATERIALS.has(type) && (['prohibited', 'conflicting'].includes(policy.capabilities.drafting) || (policy.level === 'prohibited' && !policy.capabilities.drafting));
-  if (draftingBlocked) reasons.push({ text: `${scope} does not allow AI-drafted application text.`, url: policy.sources[0]?.url });
+  if (draftingBlocked) reasons.push({ text: `${scope} does not allow AI-drafted application text.`, url: ruling?.url });
   const locked = strict || draftingBlocked;
   if (!locked && prefs.draftMode?.[targetKey]) {
     return { mode: 'draft', locked: false, canOutline: true, canDraft: true, reasons, attested: Boolean(prefs.draftAttest?.[targetKey]),
@@ -141,7 +143,7 @@ export function modeFor({ expectations, type, prefs = {}, targetKey = 'master' }
   }
   return {
     mode: 'coach', locked, canOutline: true, canDraft: !locked, reasons,
-    notice: strict ? 'This PI discourages AI-written outreach. I will help you think and structure; the sentences must be yours.'
+    notice: strict ? `${expectations.ai.level === 'strict' ? 'This PI discourages AI-written outreach.' : 'This PI’s page speaks to AI assistants, often a check for AI-written email.'} I will help you think and structure; the sentences must be yours.`
       : draftingBlocked ? `${scope} does not allow AI-drafted statements. I will help you think and structure; the sentences must be yours.`
         : 'Coach Mode: you write every sentence. I ask questions, show what this PI looks for, and check your draft.',
   };
@@ -459,7 +461,7 @@ export function scaffoldFor(type, { expectations, paper, idea, transfer, school,
   const discouraged = expectations?.contact?.policy === 'discouraged';
   if (type === 'outreach') {
     return {
-      range: [150, 250], blocked: discouraged ? `Their page says: “${expectations.contact.discouraged[0]?.text}” Put this thinking into your statement instead of an email.` : '',
+      range: [150, 250], blocked: discouraged ? `Their page says: “${contactQuote(expectations.contact)?.text}” Put this thinking into your statement instead of an email.` : '',
       slots: [
         { id: 'subject', label: 'Subject line', words: [3, 12], want: subjectRule ? `Their instruction: “${subjectRule.text}”` : 'Specific to one idea of theirs. “Prospective PhD student” alone looks like every other email.', prompt: `Name the paper or question in about ten words.` },
         { id: 'spark', label: 'The spark', words: [25, 60], want: wantFrom(expectations?.triggers, 'One idea from their recent work that changed how you think. Skip “My name is” and “I hope this finds you well”.'), prompt: `Which sentence, result or figure in ${paperName} made you stop, and what did it make you wonder?` },
@@ -544,7 +546,7 @@ export function complianceChecklist({ type, expectations, mode, audit, ledger, w
   }
   if (statement) add('whyPhd', 'Answer the Why-PhD interview', why.done, `${why.answered} of 6 answered (4 needed).`);
   if (outreachDoc && expectations?.contact?.policy === 'discouraged') {
-    add('contact', 'Their page asks you not to email about admissions', false, `“${expectations.contact.discouraged[0]?.text}”`, true);
+    add('contact', 'Their page asks you not to email about admissions', false, `“${contactQuote(expectations.contact)?.text}”`, true);
   }
   for (const rule of expectations?.rules ?? []) {
     if (outreachDoc && ['subjectLine', 'includeMaterials', 'formFirst', 'readFirst'].includes(rule.id)) add(`rule-${rule.id}`, `Follow their instruction: ${rule.label.toLowerCase()}`, Boolean(ticks[`rule-${rule.id}`]), `“${rule.text}”`, true, true);
@@ -555,7 +557,7 @@ export function complianceChecklist({ type, expectations, mode, audit, ledger, w
     add('authorship', strict ? 'Every sentence is yours (required here)' : 'Every sentence is yours', audit ? audit.human.ratio >= (strict ? 0.97 : 0.9) && audit.placeholders === 0 && Boolean(ticks.authorship) : false,
       audit && audit.placeholders ? `${audit.placeholders} marker${audit.placeholders === 1 ? '' : 's'} to rewrite remain.` : 'Tick to confirm you wrote this yourself.', true, true);
   }
-  if (statement && expectations?.policy?.disclosure) add('disclosure', 'Add the AI Use Disclosure your program requires', Boolean(ticks.disclosure), `${expectations.policy.sources[0]?.scope}: any GenAI use, even permitted, must be disclosed.`, true, true);
+  if (statement && expectations?.policy?.disclosure) add('disclosure', 'State how you used AI, as your program requires', Boolean(ticks.disclosure), `${expectations.policy.sources.find(source => source.disclosure)?.scope}: any AI use, even a permitted one, must be stated.`, true, true);
   if (audit) {
     if (audit.swap?.score != null && (outreachDoc || statement)) add('swap', 'Interchangeability under 20', audit.swap.score < 20, `Now ${audit.swap.score}: fits ${audit.swap.swap} of ${audit.swap.compared} similar professors as well as this one.`);
     if (audit.needDeep && expectations?.name) add('depth', `At least ${audit.needDeep} sentence${audit.needDeep === 1 ? '' : 's'} at depth L3 or L4`, audit.depth.deep >= audit.needDeep, `${audit.depth.deep} so far.`);
@@ -614,19 +616,25 @@ export function radarFlags(row, expectations) {
   const flags = [];
   const push = (tone, text) => flags.push({ tone, text });
   const state = expectations.recruiting.state;
-  if (state === 'current') push('green', expectations.recruiting.inferred ? 'Listed as recruiting for this intake (cycle inferred from the page)' : 'Opening stated for this intake');
+  if (state === 'moved') push('red', row?.faculty?.movedTo ? `Works at ${row.faculty.movedTo} now` : 'Their page places them at another university');
+  else if (state === 'current' && expectations.recruiting.limited) push('amber', 'Says an opening for this intake is possible, not certain');
+  else if (state === 'current') push('green', expectations.recruiting.inferred ? 'Listed as recruiting for this intake (cycle inferred from the page)' : 'Opening stated for this intake');
   else if (['closed', 'closedUndated'].includes(state)) push('red', 'Their page says they are not recruiting');
   else if (state === 'undated') push('amber', 'Opening stated without an intake');
-  else if (state === 'general') push('amber', 'General invitation only');
+  else if (state === 'general') push('amber', expectations.recruiting.limited ? 'Says openings are few or uncertain' : 'General invitation only');
   else if (expectations.hasRecord) push('amber', 'No recruiting statement on their pages');
   if (expectations.contact.policy === 'welcome') push('green', 'Their page welcomes email');
   if (expectations.contact.policy === 'discouraged') push('red', 'Their page asks you not to email about admissions');
+  if (expectations.contact.noReply?.length) push('amber', 'Says they may not be able to reply');
   if (expectations.ai.level === 'strict') push('amber', 'Strict about AI-written messages');
+  if (expectations.ai.directives > 0) push('amber', 'Page has text aimed at AI assistants: write your own email');
   if (expectations.steps.length && !expectations.usesGeneral.steps) push('green', `They list ${expectations.steps.length} steps for applicants`);
   if (expectations.recent.length) push('green', `${expectations.recent.length} paper${expectations.recent.length === 1 ? '' : 's'} from the last four years`);
   else if (row?.faculty) push('amber', 'No papers from the last four years found');
   if (expectations.mentorship.length) push('green', 'Describes how they mentor');
-  if (row?.deadlineClosed) push('red', 'Application deadline has passed');
+  if (row?.paused) push('red', 'Admissions are paused for this intake');
+  else if (row?.deadlineClosed) push('red', 'Application deadline has passed');
+  else if (row?.late) push('amber', 'Main deadline has passed; late applications are considered');
   if (row && !['notAccepted', 'notRequired', 'optional'].includes(row.gre)) push('red', 'GRE policy not verified as optional');
   return flags;
 }

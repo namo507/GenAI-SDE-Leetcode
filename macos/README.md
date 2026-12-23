@@ -42,10 +42,11 @@ TechPrep OS never does. Python and R run inside the app, and links to other site
 
 PhD Workspace does only when you ask it to:
 
-- **Refresh openings** and **Re-read pages** read public university pages and OpenAlex, exactly as the website does.
+- **Refresh openings** and **Re-read pages** read public university pages and OpenAlex, exactly as the website does. A few
+  dozen university sites refuse the website's reader and accept the app, so a refresh here covers more pages.
 - **Check sources now** reads the official pages in the catalog. The hourly check is off until you switch it on.
 
-Requests carry no cookies and nothing about you, follow each site's robots.txt, and go to one page per site at a time.
+Requests carry no cookies and nothing about you, follow each site's robots.txt, and read one page of a university at a time.
 Everything else works offline. **AI-assisted draft** uses the language model that is part of macOS, so the text stays on
 the Mac. It needs Apple Intelligence to be switched on, and the button is hidden otherwise.
 

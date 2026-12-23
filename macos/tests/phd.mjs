@@ -646,6 +646,14 @@ parts.monitoring = async ({ check, saved }) => {
     for (const { host, gap } of gaps) truthy(gap > (slow(host) ? 1900 : 900), `${host} was read again after ${gap} ms`);
     return `${gaps.length} repeat visits`;
   });
+  await check("the sites of one university are read in turn", async () => {
+    const pages = web.requests.filter(({ url }) => !url.endsWith("/robots.txt"));
+    const visits = Object.entries(Object.groupBy(pages, ({ host }) => host.split(".").slice(-2).join(".")));
+    for (const [university, list] of visits) {
+      list.slice(1).forEach((item, index) => truthy(item.at - list[index].at > 900, `${university} was read again after ${item.at - list[index].at} ms`));
+    }
+    return `${visits.filter(([, list]) => new Set(list.map(({ host }) => host)).size > 1).length} universities with several sites`;
+  });
   await check("the hourly check is off until switched on, and is remembered", async () => {
     const box = () => app.run(async () => (await one("#main .check-field input")).checked);
     same(await box(), false, "hourly at first");

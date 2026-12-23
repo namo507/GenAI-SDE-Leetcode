@@ -1,22 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle, BadgeCheck, BookOpenCheck, Bot, Brain, Check, ChevronDown, CircleHelp, Clock3, Eye, FileWarning, Flag, Gauge,
-  Lightbulb, LockKeyhole, Mail, Pause, Play, Quote, RefreshCw, ShieldAlert, Sparkles, Trash2, X,
+  Lightbulb, LockKeyhole, Mail, Pause, Play, RefreshCw, ShieldAlert, Sparkles, Trash2, X,
 } from 'lucide-react';
 import { depthLabels, wordCount } from './audit.mjs';
 import {
   echoCheck, lenses, modeLabels, paperKey, pipelineStages, probesFor, readingQuestions, whyPhdQuestions,
 } from './coach.mjs';
-import { formatDate, SourceLink } from './ui.jsx';
+import { aiTextWarning, contactLabel, contactQuote } from './expectations.mjs';
+import { formatDate, PolicyBlock, Quoted, SourceLink } from './ui.jsx';
 import { desktop, here } from './platform.mjs';
 
 const toneIcon = { green: BadgeCheck, amber: CircleHelp, red: AlertTriangle, neutral: Clock3 };
-
-function Quoted({ text, url, date }) {
-  if (!text) return null;
-  return <blockquote className="quote"><Quote size={13} aria-hidden="true" /><span>{text}</span>
-    {(url || date) && <footer>{url && <SourceLink url={url}>Source</SourceLink>}{date && <small>Read {formatDate(date)}</small>}</footer>}</blockquote>;
-}
 
 function Words({ text, range }) {
   const count = wordCount(text);
@@ -66,9 +61,10 @@ export function PiRadar({ row, expectations, flags, risks = [], refresher, cycle
       <p className="muted">{expectations.hasRecord ? `Their pages were read ${formatDate(expectations.verifiedAt)}.` : 'Their pages have not been read yet: the radar uses the catalog and general guidance.'}</p>
       <div className="flag-list">{flags.map(flag => { const Icon = toneIcon[flag.tone]; return <span key={flag.text} className={`flag ${flag.tone}`}><Icon size={13} />{flag.text}</span>; })}</div>
       {recruiting.statement && <><small className="radar-label">RECRUITING · {recruiting.label}</small><Quoted text={recruiting.statement.text} url={recruiting.statement.url} date={recruiting.checkedAt} /></>}
-      {contact.policy !== 'unknown' && <><small className="radar-label"><Mail size={12} /> CONTACT</small>
-        <Quoted text={(contact.discouraged[0] ?? contact.conditional[0] ?? contact.welcome[0])?.text} url={(contact.discouraged[0] ?? contact.conditional[0] ?? contact.welcome[0])?.url} /></>}
+      {contact.policy !== 'unknown' && <><small className="radar-label"><Mail size={12} /> CONTACT · {contactLabel(contact)}</small>
+        <Quoted text={contactQuote(contact)?.text} url={contactQuote(contact)?.url} /></>}
       {ai.level !== 'unknown' && <><small className="radar-label"><Bot size={12} /> AI STANCE · {ai.level}</small><Quoted text={ai.snippets?.[0]?.text} url={ai.snippets?.[0]?.url} /></>}
+      {ai.directives > 0 && <p className="field-hint">{aiTextWarning}</p>}
       {refresher?.available && <button type="button" className="btn outline" disabled={refresher.running || (row.custom && !row.faculty.url)} onClick={refreshOne}>
         <RefreshCw size={15} /> {refresher.running ? 'Refresh running…' : 'Re-read their pages'}</button>}
     </div>
@@ -96,18 +92,6 @@ export function PiRadar({ row, expectations, flags, risks = [], refresher, cycle
       {risks.length > 0 && <div className="radar-list"><small>WATCH-OUTS</small><ul>{risks.map(risk => <li key={risk.text}>{risk.text}</li>)}</ul></div>}
     </div>
   </div>;
-}
-
-function PolicyBlock({ policy }) {
-  if (!policy) return null;
-  if (!policy.known) return <div className="radar-list"><small>PROGRAM AI POLICY</small><p className="muted">No AI policy was found for this program. Unknown is not permission: check its admissions pages.</p></div>;
-  return <div className="radar-list"><small>PROGRAM AI POLICY · {policy.level}</small>{policy.sources.map(source => <div key={source.scope} className="policy-source">
-    <p><strong>{source.scope}</strong>{source.checkedAt ? ` · checked ${formatDate(source.checkedAt)}` : ''}{source.blocked ? ' · page refuses automated reading' : ''}</p>
-    <div className="badges">{Object.entries(source.capabilities ?? {}).map(([key, value]) => <span key={key} className={`status ${value === 'allowed' ? 'green' : value === 'prohibited' ? 'red' : 'amber'}`}><span className="status-dot" />{key}: {value}</span>)}
-      {source.disclosure && <span className="status amber"><span className="status-dot" />disclosure required</span>}{source.attestation && <span className="status amber"><span className="status-dot" />attestation required</span>}</div>
-    {(source.snippets ?? []).slice(0, 2).map(text => <Quoted key={text} text={text} />)}
-    {(source.summary ?? []).map(text => <p key={text} className="field-hint">Summary: {text}</p>)}
-    <SourceLink url={source.url}>Read the policy</SourceLink></div>)}</div>;
 }
 
 // ---------- Read & Think ----------
@@ -187,7 +171,8 @@ export function ReadThink({
     <section className="coach-panel"><h3><Lightbulb size={17} /> Idea forge</h3>
       <p className="muted">Starting questions built from your own projects and matched to this PI’s recent work. They are seeds for your thinking: rewrite the one you would defend as your own question.</p>
       {brainstorm === 'conditional' && <p className="notice">This program does not let you present AI-generated ideas as your own. Use these only as prompts for your own reading; your question must come from you.</p>}
-      {policy?.disclosure && <p className="field-hint">This program requires an AI Use Disclosure for any GenAI use, including brainstorming.</p>}
+      {brainstorm === 'prohibited' && <p className="notice">This program does not let AI develop your application. Form the question from your own reading and notes, and keep AI out of it.</p>}
+      {policy?.disclosure && <p className="field-hint">This program asks you to state any use of AI in your application, including for brainstorming.</p>}
       <div className="lens-row" role="group" aria-label="Research lens">{[['all', 'All lenses'], ...Object.entries(lenses)].map(([id, label]) =>
         <button type="button" key={id} className={lens === id ? 'active' : ''} aria-pressed={lens === id} onClick={() => setLens(id)}>{label}</button>)}</div>
       {ideas.map(idea => <article className="idea-card" key={idea.id}>

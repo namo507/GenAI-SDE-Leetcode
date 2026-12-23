@@ -29,9 +29,16 @@ ln -s "$PWD/.vscode/phd-workspace-preview" ~/.vscode/extensions/local.phd-worksp
 
 ## Research coverage
 
-The catalog covers 50 ranked universities, 134 doctoral routes, and 128 faculty in computer science, information science, data science, statistics, biostatistics, public health, survey methodology, HCI, and related disciplines. Researched faculty records carry a six-part fit rating (research question 30, methods 25, domain 15, your evidence 15, new training 10, environment 5), the reasoning behind it, and research bridges that link a specific piece of your evidence to their work. Other records are scored from their public text and recent papers. The names and ranks use EduRank’s March 2026 U.S. Data Science research-performance list. [Ranking and methodology](https://edurank.org/cs/data-science/us/)
+The catalog covers 50 ranked universities, 135 doctoral routes, and 129 faculty in computer science, information science, data science, statistics, biostatistics, public health, survey methodology, HCI, and related disciplines. Researched faculty records carry a six-part fit rating (research question 30, methods 25, domain 15, your evidence 15, new training 10, environment 5), the reasoning behind it, and research bridges that link a specific piece of your evidence to their work. Other records are scored from their public text and recent papers. The names and ranks use EduRank’s March 2026 U.S. Data Science research-performance list. [Ranking and methodology](https://edurank.org/cs/data-science/us/)
 
 The tracker checks the specific program's GRE policy and displays separate evidence for faculty recruiting and application deadlines. GRE-optional routes allow an application without scores. Each hourly Cloudflare job rotates through a bounded batch of cited admissions, recruiting, and directory pages. It flags material differences and newly linked faculty for review. A changed page or a newly linked profile needs human review before it can support an eligibility or recruiting claim.
+
+What the catalog keeps apart, each with its source and the date it was read:
+
+- **Deadlines:** the last day to apply, with priority or funding dates in the note beside it. A program can also be paused for the intake, closed, or past its date while it still considers late applications. The tracker shows each of these differently.
+- **Professors who moved:** someone who now works at another university stays listed, marked “Now at …”, and does not count as an adviser for the old program.
+- **Papers:** each professor is linked to their OpenAlex author record by ID, checked by hand, so papers by someone with the same name stay out.
+- **AI in applications:** eight graduate schools and several programs state what applicants may do with AI. The detail panel and the Studio quote each rule and say whether it bans, limits or allows something. Where a program and its graduate school differ, the stricter rule applies. “No policy found” is not permission.
 
 The tracker uses [progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/) to put eligibility and recruitment in search results, with research fit, evidence, and source dates in the detail panel. The monitor surfaces freshness and failed checks alongside the underlying sources. [Visibility of system status](https://www.nngroup.com/articles/visibility-system-status/)
 
@@ -41,7 +48,7 @@ The tracker uses [progressive disclosure](https://www.nngroup.com/articles/progr
 
 - **Quick:** confirmed openings and a sample of admissions pages, in about a minute.
 - **Standard:** every PI page plus one linked “join us” page, faculty directories and recent papers.
-- **Deep:** every PI page with up to three linked pages each, all admissions and AI-policy pages, directories, new leads, and recent papers with abstracts. It takes ten minutes or more.
+- **Deep:** every PI page with up to three linked pages each, all admissions and AI-policy pages, directories, new leads, and recent papers with abstracts. It takes about five to ten minutes.
 - **Scope:** all PIs, your shortlist, or only the selected PI. Each detail panel and PI Radar also has **Re-read their pages** for one PI.
 
 The scraper reads each PI's profile, homepage, lab site and recruiting pages, and it follows only links that belong to that person. A page that lists many people (a lab directory or a program's “who is recruiting” roster) is read only where it names the PI, so another lab's opening is never attributed to them. Every finding keeps the exact sentence, its page and the time it was read:
@@ -49,13 +56,15 @@ The scraper reads each PI's profile, homepage, lab site and recruiting pages, an
 - recruiting statements, sorted into an opening for the chosen intake, an opening with no intake, a general invitation, or a closure
 - rules for contacting the PI
 - the steps they list for applicants
-- their stance on AI-written email
-- program AI policies
+- their stance on AI-written email, and a warning where a page carries text aimed at AI assistants (that text is left out)
+- what the program and graduate school let applicants do with AI
+- the GRE rule and the PhD deadline on each admissions page, compared with the catalog
 - recent papers from OpenAlex
+- faculty in the official directories who fit and are not in the tracker yet; a deep refresh reads earlier leads again after a week
 
-An opening stated for the chosen intake confirms the PI's recruiting status. A stated closure sends a catalog opening to review. Results appear under **Openings**, in each detail panel, and in the Studio.
+An opening stated for the chosen intake confirms the PI's recruiting status. A stated closure sends a catalog opening to review, and so does a page that places the PI at another university. An opening the PI only hopes for counts as a general invitation. A GRE rule or deadline that no longer matches the catalog is flagged for review and never changed by itself. Results appear under **Openings**, in each detail panel, and in the Studio.
 
-The scraper respects robots.txt and its Crawl-delay, reads one page at a time per site, and never bypasses a login, a 403 or a CAPTCHA. A page that fails to load never replaces findings that were verified earlier. Results go to `data/live/live.json` and a readable `data/live/CHANGES.md`. Findings for custom targets stay in the gitignored `private/live-custom.json`. The curated catalog is never edited. The same refresh runs from the terminal:
+The scraper respects robots.txt and its Crawl-delay, reads one page at a time per university, and never bypasses a login, a 403 or a CAPTCHA. Some university sites refuse the terminal's reader but accept the Mac app, which uses macOS networking under the same name. Pages that show their text only in a browser are listed as unreadable, with a link. A page that fails to load never replaces findings that were verified earlier, and the tracker says when the last try failed. A page that no longer exists does replace them. Results go to `data/live/live.json` and a readable `data/live/CHANGES.md`. Findings for custom targets stay in the gitignored `private/live-custom.json`. The curated catalog is never edited. The same refresh runs from the terminal:
 
 ```sh
 node phd-workspace/scripts/scrape.mjs --deep            # what the Deep button runs

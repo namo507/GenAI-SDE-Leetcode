@@ -6,9 +6,9 @@ import {
   matchesFor, peersFor, starterState, targetName,
 } from '../src/model.mjs';
 import {
-  academicTitle, bodySections, inspectDirectory, inspectGre, inspectRecruiting, isSectionPath, looksLikePersonName,
-  monitorStatus, recruitingSignal, runSweep,
+  academicTitle, bodySections, inspectDirectory, inspectOpening, isSectionPath, looksLikePersonName, monitorStatus, runSweep,
 } from '../src/watch.mjs';
+import { inspectGreRule } from '../src/admissions.mjs';
 import { computeFit, fitWeights } from '../src/fit.mjs';
 import {
   aboutPerson, cycleYears, extractPage, findPersonalLinks, homeHostsFor, isAggregator, personalHost, recruitingFor, recruitingStatement, rosterStatement,
@@ -24,6 +24,7 @@ function loadData(name) {
 
 const data = Object.fromEntries(['ranking', 'programs', 'faculty', 'profile'].map(name => [name, loadData(name)]));
 const { ranking, programs, faculty, profile } = data;
+const policies = loadData('policies');
 const programsById = new Map(programs.map(program => [program.id, program]));
 const snapshotTime = new Date('2026-12-03T17:00:00Z');
 
@@ -84,6 +85,23 @@ test('catalog has a traceable 50-school ranking, valid record shape, and complet
       assertIsoDate(program.deadline, `${program.id} deadline`);
       assertHttps(program.deadlineUrl || program.url, `${program.id} deadline source URL`);
     }
+    if (program.lateNotes) assert.ok(program.deadline, `${program.id} accepts late applications after which date?`);
+    if (program.aiPolicyUrl) assertHttps(program.aiPolicyUrl, `${program.id} AI-policy URL`);
+    for (const id of program.jointWith ?? []) assert.ok(schoolIds.has(id) && id !== program.universityId, `${program.id} is joint with an unknown school`);
+  }
+  for (const policy of policies) {
+    assert.ok(schoolIds.has(policy.universityId), `${policy.universityId} has an AI policy but no school`);
+    assertTextFields(policy, ['scope', 'url'], policy.universityId);
+    assertHttps(policy.url, `${policy.universityId} AI-policy URL`);
+    for (const id of policy.programIds ?? []) assert.equal(programsById.get(id)?.universityId, policy.universityId, `${id} is not a program of ${policy.universityId}`);
+    if (!policy.reviewed) continue;
+    assertIsoDate(policy.reviewed.checkedAt, `${policy.universityId} AI-policy date`);
+    assert.ok(['prohibited', 'conditional', 'allowed'].includes(policy.reviewed.level), `${policy.universityId} AI-policy level`);
+    assert.ok(policy.reviewed.snippets.length, `${policy.universityId} AI policy needs the page’s own words`);
+    for (const item of policy.reviewed.snippets) {
+      assertTextFields(item, ['text', 'rule'], `${policy.universityId} AI-policy quote`);
+      assert.ok(['prohibited', 'required', 'conditional', 'allowed'].includes(item.rule), `${policy.universityId} quote has an unknown rule`);
+    }
   }
 
   for (const person of faculty) {
@@ -95,6 +113,8 @@ test('catalog has a traceable 50-school ranking, valid record shape, and complet
     assertHttps(person.url, `${person.id} faculty profile URL`);
     assertHttps(person.recruitingUrl, `${person.id} recruiting source URL`);
     assertIsoDate(person.checkedAt, `${person.id} verification date`);
+    if (person.movedTo) assert.equal(person.recruiting, 'closed', `${person.id} works at ${person.movedTo} and advises nobody here`);
+    assert.ok((person.authorIds ?? []).every(id => /^A\d+$/.test(id)), `${person.id} has a malformed OpenAlex author ID`);
     if (person.recruiting === 'confirmed') {
       const program = programsById.get(person.programId);
       assert.equal(program.cycle, 'Fall 2027', `${person.id} verified route intake`);
@@ -225,10 +245,13 @@ test('bundled profile contains sourced public data and default drafts omit priva
 });
 
 test('official-source monitoring checks contradictory wording and makes new leads reviewable', async () => {
-  assert.equal(inspectGre(['The GRE General Test is optional.'], 'optional').flag, '');
-  assert.match(inspectGre(['The GRE General Test is required.'], 'optional').flag, /conflict/i);
-  assert.match(inspectRecruiting(['We are not recruiting PhD students for Fall 2027.'], 'confirmed', 'Fall 2027').flag, /closed/i);
-  assert.match(inspectRecruiting(['We are recruiting PhD students for Fall 2028.'], 'confirmed', 'Fall 2027').flag, /cycle-specific/i);
+  const optional = { name: 'PhD in Data Science', gre: 'optional' };
+  assert.equal(inspectGreRule(['The GRE General Test is optional.'], optional, 'Fall 2027').flag, '');
+  assert.match(inspectGreRule(['The GRE General Test is required.'], optional, 'Fall 2027').flag, /required for this PhD\. The tracker says it is optional/);
+  const opening = text => inspectOpening([{ ...recruitingStatement(text), url: 'https://lab.example.edu/join' }], { name: 'Rita Example', named: true, expected: 'confirmed', cycle: 'Fall 2027' });
+  assert.equal(opening('We are recruiting PhD students for Fall 2027.').flag, '');
+  assert.ok(opening('We are not recruiting PhD students for Fall 2027.').flag, 'a closure must reopen a confirmed opening');
+  assert.ok(opening('We are recruiting PhD students for Fall 2028.').flag, 'another intake must reopen a confirmed opening');
 
   const greUrl = 'https://grad.example.edu/admissions';
   const directoryUrl = 'https://grad.example.edu/people';
@@ -340,10 +363,11 @@ test('scraper output has a safe, joinable shape', () => {
 });
 
 test('scraper helpers classify recruiting language and isolate page text', () => {
-  assert.equal(recruitingSignal(['We are not recruiting PhD students this year.']), 'closed');
-  assert.equal(recruitingSignal(['I am recruiting PhD students for Fall 2027.']), 'open');
-  assert.equal(recruitingSignal(['Prospective PhD students should apply through the department.']), 'general');
-  assert.equal(recruitingSignal(['Our lab studies survey measurement.']), '');
+  const type = text => recruitingStatement(text)?.type ?? null;
+  assert.equal(type('We are not recruiting PhD students this year.'), 'closed');
+  assert.equal(type('I am recruiting PhD students for Fall 2027.'), 'open');
+  assert.equal(type('Prospective PhD students should apply through the department.'), 'general');
+  assert.equal(type('Our lab studies survey measurement.'), null);
   const sections = bodySections('<nav><p>Menu</p></nav><main><p>Research interests: survey methodology.</p></main>', true);
   assert.deepEqual(sections, ['Research interests: survey methodology.']);
 });
@@ -361,6 +385,15 @@ test('directory leads are people with an academic rank, not program or event pag
   assert.equal(academicTitle(['02/28/2025 – Distinguished Lecturer Dan Weld University of Washington “Intelligence Augmentation for Scientific Researchers”']), '');
   const listing = ['Professor of Computer Science', 'Associate Professor of Statistics', 'Assistant Professor of Sociology', 'Max Palevsky Professor of Sociology; Director, Knowledge Lab'];
   assert.equal(academicTitle(listing), '', 'a page listing several ranked people is not a profile');
+  for (const post of ['Research Scientist Emeritus, Survey Center', 'Professor of Statistics Emerita', 'Teaching Professor, Innovation Fellow', 'Assistant Professor of Practice', 'Professor of the Practice',
+    'Associate Adjunct Professor', 'CV Adjunct Associate Professor rita@example.edu', 'Visiting Assistant Professor']) {
+    assert.equal(academicTitle([post]), '', `${post} takes no PhD students`);
+  }
+  assert.equal(academicTitle(['Adjunct Professor of Computer Science', 'Professor of Statistics']), 'Professor of Statistics');
+  assert.equal(academicTitle(['Professor of Statistics and Adjunct Professor of Computer Science']), 'Professor of Statistics and Adjunct Professor of Computer Science');
+  assert.equal(academicTitle(['Distinguished Teaching Professor of Mathematics']), 'Distinguished Teaching Professor of Mathematics', 'an honor, not a teaching post');
+  assert.equal(academicTitle(['Title(s) Associate Professor, Medicine']), 'Associate Professor, Medicine');
+  assert.equal(academicTitle(['Assistant Professor ,']), 'Assistant Professor');
   assert.ok(isSectionPath('/research/human-computer-interaction') && isSectionPath('/events/events-archive'));
   assert.ok(!isSectionPath('/people/irfan-essa') && !isSectionPath('/research/faculty/jane-doe') && !isSectionPath('/~jdoe'));
   const html = ['/phd-program">PhD Program', '/events/events-archive">Events Archive', '/events/jane-doe-lecture">Jane Doe',
@@ -448,7 +481,6 @@ test('audits catch generic openers, name-drops, swappable text and unsourced cla
 });
 
 test('Coach Mode is the default; program bans and strict PIs lock drafting', () => {
-  const policies = loadData('policies');
   const rows = matchesFor(data, starterState, {}, snapshotTime);
   const pick = universityId => rows.find(row => row.faculty && row.program.universityId === universityId);
   const cornell = pick('cornell');
@@ -461,7 +493,11 @@ test('Coach Mode is the default; program bans and strict PIs lock drafting', () 
   assert.equal(modeFor({ expectations: cornellExp, type: 'outreach' }).mode, 'coach');
   assert.equal(modeFor({ expectations: cornellExp, type: 'cv' }).mode, 'facts');
   const umichMode = modeFor({ expectations: expectationsFor(umich, {}, policies, 'Fall 2027'), type: 'sop', prefs: draftFor(umich), targetKey: umich.id });
-  assert.deepEqual([umichMode.mode, umichMode.locked], ['coach', true]);
+  assert.deepEqual([umichMode.mode, umichMode.locked], ['compliance', true]);
+  assert.match(umichMode.reasons[0].quote, /\boutline\b/);
+  const ucla = pick('ucla');
+  const uclaMode = modeFor({ expectations: expectationsFor(ucla, {}, policies, 'Fall 2027'), type: 'sop', prefs: draftFor(ucla), targetKey: ucla.id });
+  assert.deepEqual([uclaMode.mode, uclaMode.locked], ['coach', true], 'outlines are allowed there, AI-written text is not');
   const open = expectationsFor(other, {}, policies, 'Fall 2027');
   assert.equal(modeFor({ expectations: open, type: 'sop' }).mode, 'coach', 'an unknown policy is not permission');
   assert.equal(modeFor({ expectations: open, type: 'sop', prefs: draftFor(other), targetKey: other.id }).mode, 'draft');

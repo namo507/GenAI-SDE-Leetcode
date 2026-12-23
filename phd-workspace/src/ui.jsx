@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Check, CircleHelp, Clock3, Hourglass, SearchX, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Check, CircleHelp, Clock3, Hourglass, Quote, SearchX, ShieldCheck } from 'lucide-react';
 import { daysLeft, eligibleGRE, fitLabels, fitWeights, greLabels, recruitingLabels } from './model.mjs';
 
 export function SourceLink({ url, children }) {
@@ -54,6 +54,31 @@ export function formatDate(date) {
   });
 }
 
+/** Words from a page, with where and when they were read. `label` says what kind of rule they state. */
+export function Quoted({ text, url, date, label }) {
+  if (!text) return null;
+  return <blockquote className="quote"><Quote size={13} aria-hidden="true" /><span>{label && <strong>{label}: </strong>}{text}</span>
+    {(url || date) && <footer>{url && <SourceLink url={url}>Source</SourceLink>}{date && <small>Read {formatDate(date)}</small>}</footer>}</blockquote>;
+}
+
+const policyLevels = { prohibited: 'AI-written text not allowed', conditional: 'allowed with limits', allowed: 'allowed' };
+const policyUses = { brainstorming: 'Brainstorming', outlining: 'Outlines', drafting: 'Drafting', editing: 'Grammar check' };
+const policyRules = { prohibited: ['not allowed', 'red'], conflicting: ['unclear', 'amber'], conditional: ['with limits', 'amber'], allowed: ['allowed', 'green'] };
+const quoteLabels = { prohibited: 'Not allowed', required: 'Required', conditional: 'With limits', allowed: 'Allowed' };
+
+/** What the program and the graduate school let applicants do with AI, each rule in the page's own words. */
+export function PolicyBlock({ policy }) {
+  if (!policy) return null;
+  if (!policy.known) return <div className="radar-list"><small>PROGRAM AI POLICY</small><p className="muted">No AI policy was found for this program. Unknown is not permission: check its admissions pages.</p></div>;
+  return <div className="radar-list"><small>PROGRAM AI POLICY · {policyLevels[policy.level] ?? policy.level}</small>{policy.sources.map(source => <div key={source.scope} className="policy-source">
+    <p><strong>{source.scope}</strong>{source.checkedAt ? ` · checked ${formatDate(source.checkedAt)}` : ''}{source.blocked ? ' · page refuses automated reading' : ''}</p>
+    {source.changed && <div className="check-note caution"><CircleHelp size={14} />The page’s wording changed since then. Open it before you rely on these quotes. The stricter reading applies until then.</div>}
+    <div className="badges">{Object.entries(source.capabilities ?? {}).map(([key, value]) => <span key={key} className={`status ${policyRules[value]?.[1] ?? 'amber'}`}><span className="status-dot" />{policyUses[key] ?? key}: {policyRules[value]?.[0] ?? value}</span>)}
+      {source.disclosure && <span className="status amber"><span className="status-dot" />AI use must be disclosed</span>}{source.attestation && <span className="status amber"><span className="status-dot" />You sign that the text is yours</span>}</div>
+    {source.snippets.slice(0, 5).map(item => <Quoted key={item.text} text={item.text} label={quoteLabels[item.rule]} />)}
+    <SourceLink url={source.url}>Read the policy</SourceLink></div>)}</div>;
+}
+
 export function CheckNote({ check, date }) {
   if (check?.status === 'review') return <div className="check-note caution"><CircleHelp size={14} />{check.message}</div>;
   if (check?.status === 'unreachable') return <div className="check-note caution"><Clock3 size={14} />{check.message}</div>;
@@ -83,9 +108,17 @@ export function FitBreakdown({ fit }) {
   </div>;
 }
 
-export function DeadlinePill({ deadline, closed }) {
+/** A professor's status: whether they recruit, or where they work now. */
+export function RecruitingStatus({ row }) {
+  if (!row.faculty.movedTo) return <Status value={row.recruiting} kind="recruiting" />;
+  return <span className="status red"><span className="status-dot" />Now at {row.faculty.movedTo}</span>;
+}
+
+export function DeadlinePill({ deadline, closed, paused = false, late = false }) {
   const days = daysLeft(deadline);
-  if (closed) return <span className="status red"><span className="status-dot" />Deadline passed</span>;
+  if (paused) return <span className="status red"><span className="status-dot" />Admissions paused</span>;
+  if (closed) return <span className="status red"><span className="status-dot" />{deadline ? 'Deadline passed' : 'Applications closed'}</span>;
+  if (late) return <span className="status amber"><Hourglass size={11} />Late applications considered</span>;
   if (days === null || days < 0 || days > 30) return null;
   const tone = days <= 7 ? 'red' : days <= 14 ? 'amber' : 'neutral';
   return <span className={`status ${tone}`}><Hourglass size={11} />{days === 0 ? 'Due today' : `Due in ${days} ${days === 1 ? 'day' : 'days'}`}</span>;
