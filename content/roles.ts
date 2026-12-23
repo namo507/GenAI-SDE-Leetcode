@@ -1,7 +1,7 @@
 import type { Role } from "@/lib/curriculum";
 
-/** Roles added to existing topics, for example the data analyst track. Merged by content/raw.ts. */
-export const ROLE_PATCHES: Record<string, Role[]> = {
+/** Roles added to existing topics, for example the data analyst track. */
+const TOPIC_PATCHES: Record<string, Role[]> = {
   "w01-d01-python-r-idioms": ["data-analyst"],
   "w01-d03-testing-reproducibility": ["data-analyst"],
   "w02-d01-joins-and-keys": ["data-analyst"],
@@ -23,3 +23,106 @@ export const ROLE_PATCHES: Record<string, Role[]> = {
   "w16-d02-behavioral-star": ["data-analyst"],
   "w16-d03-remediation-planning": ["data-analyst"],
 };
+
+/** Foundations every research-track role (people, social, public health, informatics) studies before its specialist lessons. */
+const RESEARCH_CORE = [
+  "w01-d01-python-r-idioms",
+  "w01-d03-testing-reproducibility",
+  "w01-d04-dataframe-wrangling",
+  "w02-d01-joins-and-keys",
+  "w02-d01-sql-query-order",
+  "w02-d02-window-functions",
+  "w05-d01-probability-distributions",
+  "w05-d01-descriptive-stats-clt",
+  "w05-d02-hypothesis-testing",
+  "w05-d02-confidence-intervals-bootstrap",
+  "w05-d05-sampling-selection-bias",
+  "w06-d01-data-quality-eda",
+  "w06-d04-visualization-storytelling",
+  "w07-d02-linear-logistic-regression",
+  "w08-d03-causal-inference",
+  "w16-d01-capstone-scoping",
+  "w16-d02-behavioral-star",
+  "w16-d03-remediation-planning",
+];
+
+/** Existing lessons each research-track role studies beyond the shared core; its specialist lessons carry the role themselves. */
+const RESEARCH_TRACKS: Partial<Record<Role, string[]>> = {
+  "people-data-scientist": [
+    ...RESEARCH_CORE,
+    "w02-d03-scd2-dimensions",
+    "w05-d03-ab-test-power",
+    "w05-d03-multiple-testing",
+    "w06-d02-kpi-root-cause",
+    "w06-d03-cohort-retention",
+    "w07-d01-splits-and-leakage",
+    "w07-d01-feature-engineering",
+    "w07-d03-classification-metrics",
+    "w07-d04-trees-boosting",
+    "w07-d05-imbalanced-data",
+    "w08-d04-kaplan-meier-survival",
+    "w08-d04-causal-identification",
+    "w08-d04-model-interpretability",
+    "w13-d01-prompt-engineering",
+    "w13-d05-llm-evaluation",
+  ],
+  "people-analyst": [
+    ...RESEARCH_CORE,
+    "w02-d03-scd2-dimensions",
+    "w05-d03-multiple-testing",
+    "w06-d02-metrics-funnels",
+    "w06-d02-kpi-root-cause",
+    "w06-d03-cohort-retention",
+    "w07-d03-classification-metrics",
+    "w08-d04-kaplan-meier-survival",
+    "w11-d04-data-quality-orchestration",
+  ],
+  "social-data-scientist": [
+    ...RESEARCH_CORE,
+    "w04-d02-graph-traversal",
+    "w05-d03-multiple-testing",
+    "w07-d01-splits-and-leakage",
+    "w07-d02-bias-variance-regularization",
+    "w07-d03-classification-metrics",
+    "w07-d03-cross-validation-tuning",
+    "w08-d01-clustering-pca",
+    "w08-d04-causal-identification",
+    "w13-d01-tokenization-embeddings",
+    "w13-d01-prompt-engineering",
+    "w13-d05-llm-evaluation",
+  ],
+  "public-health-data-scientist": [
+    ...RESEARCH_CORE,
+    "w05-d03-ab-test-power",
+    "w05-d03-multiple-testing",
+    "w07-d01-splits-and-leakage",
+    "w07-d03-classification-metrics",
+    "w08-d02-anomaly-forecasting",
+    "w08-d04-kaplan-meier-survival",
+    "w08-d04-causal-identification",
+    "w11-d01-etl-elt-cdc",
+    "w11-d04-data-quality-orchestration",
+    "w13-d01-prompt-engineering",
+  ],
+  "informatics-scientist": [
+    ...RESEARCH_CORE,
+    "w02-d03-scd2-dimensions",
+    "w02-d04-indexes-query-plans",
+    "w02-d05-transactions-normalization",
+    "w07-d01-splits-and-leakage",
+    "w07-d03-classification-metrics",
+    "w08-d04-kaplan-meier-survival",
+    "w11-d01-etl-elt-cdc",
+    "w11-d01-warehouse-lakehouse",
+    "w11-d04-data-quality-orchestration",
+    "w12-d03-cloud-networking-iam",
+    "w13-d01-prompt-engineering",
+    "w13-d05-llm-evaluation",
+  ],
+};
+
+/** Every role patch, merged into topics by content/raw.ts. */
+export const ROLE_PATCHES: Record<string, Role[]> = Object.fromEntries(Object.entries(TOPIC_PATCHES).map(([id, roles]) => [id, [...roles]]));
+for (const [role, ids] of Object.entries(RESEARCH_TRACKS) as [Role, string[]][]) {
+  for (const id of ids) ROLE_PATCHES[id] = [...new Set([...(ROLE_PATCHES[id] ?? []), role])];
+}

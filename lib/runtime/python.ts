@@ -1,12 +1,16 @@
 "use client";
 
 import { PYTHON_PACKAGE_ALLOWLIST } from "@/lib/curriculum";
+import { LOCAL_RUNTIME, RUNTIME_HELP } from "@/lib/platform";
 import { DEFAULT_MAX_OUTPUT, DEFAULT_TIMEOUT_MS, type RunOptions, type RunResult, type Runtime, type RuntimeSnapshot } from "./types";
 
 /** Import name -> Pyodide package name, for the allowlisted packages. */
 const IMPORT_ALLOWLIST: Record<string, string> = Object.fromEntries(
   PYTHON_PACKAGE_ALLOWLIST.map((pkg) => [pkg === "scikit-learn" ? "sklearn" : pkg, pkg]),
 );
+
+/** Builds that ship Pyodide tell the worker which folder to load it from. */
+const WORKER_URL = LOCAL_RUNTIME ? `/workers/pyodide-worker.mjs?runtime=${LOCAL_RUNTIME.pyodide}` : "/workers/pyodide-worker.mjs";
 
 type WorkerMessage =
   | { type: "status"; state: "loading" | "ready" | "running" | "error"; detail: string }
@@ -42,10 +46,10 @@ export class PythonRuntime implements Runtime {
 
   private spawn(): Worker {
     if (this.worker) return this.worker;
-    const worker = new Worker("/workers/pyodide-worker.mjs", { type: "module" });
+    const worker = new Worker(WORKER_URL, { type: "module" });
     worker.onmessage = (e: MessageEvent<WorkerMessage>) => this.onMessage(e.data);
     worker.onerror = () => {
-      this.set({ state: "error", detail: "The Python worker failed to start. Check your connection and try again." });
+      this.set({ state: "error", detail: `The Python worker failed to start. ${RUNTIME_HELP}` });
       this.active?.finish({ ok: false, error: "The Python worker stopped unexpectedly." });
       this.dispose();
     };
@@ -105,7 +109,7 @@ export class PythonRuntime implements Runtime {
       let timer: ReturnType<typeof setTimeout> | null = null;
       // A safety net for runtime download and package loading, before the execution clock starts.
       const setupTimer = setTimeout(() => {
-        finish({ ok: false, error: "The Python runtime took too long to load. Check your connection and try again.", terminated: true });
+        finish({ ok: false, error: `The Python runtime took too long to load. ${RUNTIME_HELP}`, terminated: true });
         this.terminate();
       }, 120_000);
 

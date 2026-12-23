@@ -1,6 +1,7 @@
 import type { PracticeSetInput } from "@/lib/content-types";
 import { codingSet } from "./coding";
 import { conceptSet } from "./concepts";
+import { researchNumericDrills, researchSqlDrills } from "./practice-research";
 
 /** Shared SQLite schema and data for every SQL drill. Small enough to reason about by hand. */
 export const SQL_SETUP = `CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, country TEXT NOT NULL, signup_date TEXT NOT NULL);
@@ -17,7 +18,7 @@ export const practiceSets: PracticeSetInput[] = [
     id: "sql",
     title: "SQL drills",
     description:
-      "Write queries against a small store database (customers, orders, promotions, events). Your query runs in SQLite in your browser and is compared with the expected result.",
+      "Write queries against a small store database (customers, orders, promotions, events), plus small HR, cohort, clinical and survey databases for the research roles. Your query runs in SQLite in your browser and is compared with the expected result.",
     items: [
       {
         kind: "sql",
@@ -392,6 +393,7 @@ ORDER BY category`,
         expectedRows: [["books", 4, 1, 25], ["electronics", 2, 2, 100], ["games", 2, 0, 0]],
         orderMatters: true,
       },
+      ...researchSqlDrills,
     ],
   },
   {
@@ -547,6 +549,7 @@ ORDER BY category`,
         solution: "(0.7 - 0.5) ln(0.7 / 0.5) + (0.3 - 0.5) ln(0.3 / 0.5) = 0.0673 + 0.1022, about 0.17: moderate shift by the usual rule of thumb.",
         verifyPython: "from math import log\ne, a = [0.5, 0.5], [0.7, 0.3]\nprint(sum((ai - ei) * log(ai / ei) for ei, ai in zip(e, a)))",
       },
+      ...researchNumericDrills,
     ],
   },
   {

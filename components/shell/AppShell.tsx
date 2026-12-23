@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Menu, Moon, Search, Sun, WifiOff, X } from "lucide-react";
 import { actions, useProgress } from "@/lib/progress/store";
+import { DESKTOP, STORED_HERE } from "@/lib/platform";
 import { CommandPalette } from "./CommandPalette";
 import { NAV_PAGES, NAV_SECTIONS, isCurrent } from "./nav";
 
@@ -17,7 +18,8 @@ function subscribeOnline(cb: () => void) {
     window.removeEventListener("offline", cb);
   };
 }
-const useOnline = () => useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
+/** The Mac app works the same without a connection, so it never reports being offline. */
+const useOnline = () => useSyncExternalStore(subscribeOnline, () => DESKTOP || navigator.onLine, () => true);
 
 function subscribeScheme(cb: () => void) {
   const mq = window.matchMedia("(prefers-color-scheme: dark)");
@@ -26,8 +28,8 @@ function subscribeScheme(cb: () => void) {
 }
 
 const subscribeNoop = () => () => {};
-/** "⌘" on Apple platforms, "Ctrl" elsewhere; decided on the client only. */
-const useModKey = () => useSyncExternalStore(subscribeNoop, () => (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl"), () => "Ctrl");
+/** "⌘" on Apple platforms, "Ctrl" elsewhere. The website finds out on the client only. */
+const useModKey = () => useSyncExternalStore(subscribeNoop, () => (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl"), () => (DESKTOP ? "⌘" : "Ctrl"));
 
 function ThemeToggle() {
   const { settings } = useProgress();
@@ -197,7 +199,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <SettingsIcon className="tp-icon" aria-hidden />
               Settings
             </Link>
-            <p className="px-2.5 pt-1 t-caption tp-muted">Progress stays in this browser.</p>
+            <p className="px-2.5 pt-1 t-caption tp-muted">Progress stays {STORED_HERE}.</p>
           </div>
         </aside>
 

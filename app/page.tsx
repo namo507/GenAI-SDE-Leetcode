@@ -1,10 +1,23 @@
 import Link from "next/link";
-import { Code, Gauge, Repeat, Workflow } from "lucide-react";
+import { Clapperboard, Code, FlaskConical, Gauge, Repeat, Workflow } from "lucide-react";
 import { TRACK_LABELS } from "@/lib/curriculum";
-import { catalog, contentCounts } from "@/lib/site";
+import { LeetCodeAtlasSection } from "@/components/practice/LeetCodeAtlasSection";
+import { catalog, contentCounts, practiceSets } from "@/lib/site";
 import { Onboarding } from "@/components/onboarding/Onboarding";
+import { films } from "@/content/watch";
+import { RUNS_HERE } from "@/lib/platform";
 
 const FEATURES = [
+  {
+    icon: Clapperboard,
+    title: "Watch every idea move",
+    body: `${films.length} narrated, animated lessons, one per topic. Each builds the intuition, works the mechanism through with real numbers, then covers theory, trade-offs, mistakes and an interview answer, with captions, chapters and slides.`,
+  },
+  {
+    icon: FlaskConical,
+    title: "Predict, experiment and explain",
+    body: "Change a threshold, a join, a watermark or an attention mask. Inspect the calculation, compare a counterexample and rehearse the explanation for your target role in the Learning Studio.",
+  },
   {
     icon: Workflow,
     title: "ELI5 and Senior, side by side",
@@ -13,7 +26,7 @@ const FEATURES = [
   {
     icon: Code,
     title: "Python and R that really run",
-    body: `${contentCounts.pairedExamples} paired programs run in your browser through Pyodide and webR. Both print identical output, and CI checks that on every change.`,
+    body: `${contentCounts.pairedExamples} paired programs run ${RUNS_HERE} through Pyodide and webR. Both print identical output, and CI checks that on every change.`,
   },
   {
     icon: Repeat,
@@ -59,6 +72,17 @@ export default function Home() {
             </Link>{" "}
             without setting anything up.
           </p>
+          <div className="flex flex-wrap gap-2">
+            <Link className="tp-btn tp-btn--secondary w-fit" href="/watch">
+              Watch an animated lesson
+            </Link>
+            <Link className="tp-btn tp-btn--secondary w-fit" href="/labs">
+              Open the Learning Studio
+            </Link>
+            <Link className="tp-btn tp-btn--ghost w-fit" href="#leetcode-atlas">
+              Jump to LeetCode Solution Atlas
+            </Link>
+          </div>
         </div>
         <Onboarding />
       </section>
@@ -77,6 +101,8 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      <LeetCodeAtlasSection topics={catalog.topics} sets={practiceSets} />
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { DESKTOP } from "@/lib/platform";
+
 export type RuntimeState = "idle" | "loading" | "ready" | "running" | "error";
 
 export type RunOptions = {
@@ -30,5 +32,6 @@ export interface Runtime {
   terminate(reason?: string): void;
 }
 
-export const DEFAULT_TIMEOUT_MS = 10_000;
+/** Counted on the clock, so a busy computer uses it up faster. The Mac app allows more: Stop is always at hand there and nothing else shares the page. */
+export const DEFAULT_TIMEOUT_MS = DESKTOP ? 30_000 : 10_000;
 export const DEFAULT_MAX_OUTPUT = 20_000;

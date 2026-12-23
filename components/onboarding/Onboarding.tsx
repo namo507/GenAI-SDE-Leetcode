@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { ROLES, ROLE_LABELS, type Language, type Role } from "@/lib/curriculum";
 import { todayIso } from "@/lib/progress/schema";
 import { actions, isStorageAvailable, useHydrated, useProgress } from "@/lib/progress/store";
+import { STORED_HERE } from "@/lib/platform";
 import { Callout } from "@/components/ui/primitives";
 
 const readableDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
@@ -65,7 +66,7 @@ export function Onboarding() {
         <h2 id="onboarding-title" className="t-heading">
           Set up your plan
         </h2>
-        <p className="t-body-sm tp-muted">Takes ten seconds. Everything stays in this browser and can be changed later.</p>
+        <p className="t-body-sm tp-muted">Takes ten seconds. Everything stays {STORED_HERE} and can be changed later.</p>
       </div>
       {!isStorageAvailable() && (
         <Callout tone="limit" title="Browser storage is blocked">

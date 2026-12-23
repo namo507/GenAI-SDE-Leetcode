@@ -105,7 +105,7 @@ export const ProjectSchema = z.object({
   weeks: z.number().int().min(1).max(4),
 });
 
-export const ROUND_KINDS = ["coding", "sql", "statistics", "ml", "product-case", "system-design", "genai", "behavioral"] as const;
+export const ROUND_KINDS = ["coding", "sql", "statistics", "ml", "product-case", "system-design", "genai", "behavioral", "research-design"] as const;
 export type RoundKind = (typeof ROUND_KINDS)[number];
 
 export const ROUND_KIND_LABELS: Record<RoundKind, string> = {
@@ -117,6 +117,7 @@ export const ROUND_KIND_LABELS: Record<RoundKind, string> = {
   "system-design": "System design",
   genai: "GenAI",
   behavioral: "Behavioral",
+  "research-design": "Research design",
 };
 
 export const MockLoopSchema = z.object({
@@ -169,4 +170,10 @@ export const ROUND_RUBRICS: Record<RoundKind, string[]> = {
   "system-design": ["Clarified requirements and estimated load", "Clear high-level design", "Deep dive with trade-offs", "Reliability, security and cost"],
   genai: ["Grounded the design in evaluation", "Retrieval or tool design with trade-offs", "Guardrails and failure handling", "Cost and latency estimates"],
   behavioral: ["Situation and task in under 30 seconds", "Specific actions in the first person", "Measured, honest result", "Reflection without blame"],
+  "research-design": [
+    "Stated the estimand, population and time frame before choosing a method",
+    "Chose a design or comparison that identifies it and named the main threats",
+    "Planned measurement, missing data, weighting and privacy before looking at results",
+    "Stated limitations, a sensitivity check and what evidence would change the conclusion",
+  ],
 };

@@ -21,6 +21,10 @@ export const SettingsSchema = z.object({
   motion: z.enum(["system", "reduce", "full"]),
   autoplayFlows: z.boolean(),
   onboarded: z.boolean(),
+  /** Animated lessons. Defaults keep exports made before these settings existed valid. */
+  narration: z.boolean().default(true),
+  lessonSpeed: z.number().min(0.5).max(2).default(1),
+  autoplayNext: z.boolean().default(true),
 });
 
 /** Confidence levels shown to the learner with the probability each one claims. */
@@ -91,6 +95,26 @@ export const ProgressSchema = z.object({
   reviews: z.record(z.string(), ReviewCardSchema),
   reviewLog: z.array(ReviewLogSchema),
   mocks: z.array(MockResultSchema),
+  /** Optional additions default safely when importing an older v1 export. */
+  reflections: z.record(z.string(), z.object({
+    explanation: z.string().max(6000),
+    assumption: z.string().max(3000),
+    counterexample: z.string().max(3000),
+    updatedAt: z.string(),
+  })).default({}),
+  labNotes: z.record(z.string(), z.object({
+    parameters: z.record(z.string(), z.number().finite()),
+    baseline: z.record(z.string(), z.number().finite()).nullable(),
+    note: z.string().max(6000),
+    updatedAt: z.string(),
+  })).default({}),
+  /** Animated lessons: where each one was left (milliseconds) and whether it was watched to the end. */
+  watched: z.record(z.string(), z.object({
+    position: z.number().min(0),
+    duration: z.number().min(0),
+    done: z.boolean(),
+    updatedAt: z.string(),
+  })).default({}),
 });
 
 export type Settings = z.infer<typeof SettingsSchema>;
@@ -120,11 +144,17 @@ export function defaultProgress(today: string = todayIso()): Progress {
       motion: "system",
       autoplayFlows: false,
       onboarded: false,
+      narration: true,
+      lessonSpeed: 1,
+      autoplayNext: true,
     },
     days: {},
     attempts: [],
     reviews: {},
     reviewLog: [],
     mocks: [],
+    reflections: {},
+    labNotes: {},
+    watched: {},
   };
 }

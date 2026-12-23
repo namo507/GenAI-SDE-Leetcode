@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Check, Clock, Repeat, Search, Target } from "lucide-react";
+import { ArrowRight, Check, Clapperboard, Clock, Repeat, Search, Target } from "lucide-react";
 import { CATEGORIES, DAY_KIND_LABELS, ROLE_LABELS, categoryOf } from "@/lib/curriculum";
 import type { Catalog } from "@/lib/catalog";
 import { TOTAL_DAYS, averageConfidence, completion, dueReviews, overallMastery, planPace, retention, todaysDay, topicMastery, weakAreas } from "@/lib/progress/metrics";
@@ -13,6 +13,7 @@ import { actions } from "@/lib/progress/store";
 import { Callout, Meter, pct } from "@/components/ui/primitives";
 import { DayTile } from "@/components/roadmap/DayTile";
 import { CATEGORY_ICONS } from "@/components/topics/categoryIcons";
+import { watchHref } from "@/lib/watch/href";
 
 const longDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
 
@@ -46,6 +47,9 @@ export function DashboardView({ catalog }: { catalog: Catalog }) {
   const due = dueReviews(progress, catalog, today);
   const weak = weakAreas(progress, catalog, today, 4);
   const topicsById = new Map(catalog.topics.map((t) => [t.id, t]));
+  // The first of today's topics whose animated lesson is not finished, else the first topic.
+  const todayTopics = current.topicIds.map((id) => topicsById.get(id)).filter((t) => t !== undefined);
+  const lessonTopic = todayTopics.find((t) => !progress.watched[t.slug]?.done) ?? todayTopics[0];
   const doneCount = Object.values(progress.days).filter((d) => d.status === "done").length;
   const pace = planPace(doneCount, offset);
   const conf = averageConfidence(progress);
@@ -72,10 +76,7 @@ export function DashboardView({ catalog }: { catalog: Catalog }) {
             </Link>
           </p>
         </div>
-        <Link href="/topics" className="tp-btn tp-btn--secondary">
-          <Search className="tp-icon" aria-hidden />
-          Browse all topics
-        </Link>
+        <div className="flex flex-wrap gap-2"><Link href="/labs" className="tp-btn tp-btn--primary">Try a concept experiment<ArrowRight className="tp-icon" aria-hidden /></Link><Link href="/topics" className="tp-btn tp-btn--secondary"><Search className="tp-icon" aria-hidden />Browse all topics</Link></div>
       </motion.header>
 
       {!settings.onboarded && (
@@ -136,6 +137,13 @@ export function DashboardView({ catalog }: { catalog: Catalog }) {
             Start the day
             <ArrowRight className="tp-icon" aria-hidden />
           </Link>
+          {lessonTopic && (
+            <Link className="tp-btn tp-btn--secondary" href={watchHref(lessonTopic.slug)}>
+              <Clapperboard className="tp-icon" aria-hidden />
+              {progress.watched[lessonTopic.slug]?.done ? "Watch again" : progress.watched[lessonTopic.slug] ? "Resume lesson" : "Watch the lesson"}
+              <span className="tp-sr-only">: {lessonTopic.title}</span>
+            </Link>
+          )}
           {status === "done" ? (
             <button
               type="button"

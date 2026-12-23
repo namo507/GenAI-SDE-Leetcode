@@ -16,5 +16,6 @@ import { w13 } from "./w13";
 import { w14 } from "./w14";
 import { w15 } from "./w15";
 import { w16 } from "./w16";
+import { researchWeeks } from "./research";
 
-export const extraWeeks: ExtraWeek[] = [w01, w02, w03, w04, w05, w06, w07, w08, w09, w10, w11, w12, w13, w14, w15, w16];
+export const extraWeeks: ExtraWeek[] = [w01, w02, w03, w04, w05, w06, w07, w08, w09, w10, w11, w12, w13, w14, w15, w16, ...researchWeeks];

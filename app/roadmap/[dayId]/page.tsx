@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clapperboard, Clock } from "lucide-react";
 import { DAY_KIND_LABELS, DOMAIN_LABELS, TRACK_LABELS } from "@/lib/curriculum";
 import { topicHref } from "@/lib/catalog";
 import { catalog, getDay, getTopic, neighbors } from "@/lib/site";
+import { lessonFor, runtimeLabel, watchHref } from "@/lib/watch/catalog";
 import { DayControls } from "@/components/roadmap/DayControls";
 import { Callout, SectionHeading } from "@/components/ui/primitives";
 
@@ -38,7 +39,7 @@ export default async function DayPage({ params }: Params) {
       {ids.map((id) => {
         const t = getTopic(id)!;
         return (
-          <li key={id}>
+          <li key={id} className="grid gap-1.5">
             <Link href={topicHref(t)} className="tp-card grid gap-1">
               <span className="t-caption tp-muted">
                 {DOMAIN_LABELS[t.domain]} · {t.minutes} min{t.implementation ? " · Python and R" : ""}
@@ -46,6 +47,13 @@ export default async function DayPage({ params }: Params) {
               <span className="t-subheading">{t.title}</span>
               <span className="t-body-sm tp-muted">{t.summary}</span>
             </Link>
+            <p className="flex flex-wrap items-center gap-1.5 px-1 t-body-sm">
+              <Link href={watchHref(t.slug)} className="tp-link inline-flex items-center gap-1.5">
+                <Clapperboard className="tp-icon" aria-hidden />
+                Watch the animated lesson<span className="tp-sr-only">: {t.title}</span>
+              </Link>
+              <span className="tp-muted">· {runtimeLabel(lessonFor(t).ms)}</span>
+            </p>
           </li>
         );
       })}

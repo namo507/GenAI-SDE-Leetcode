@@ -5,7 +5,9 @@
  *   out: { type: "status", state, detail } | { type: "stdout" | "stderr", id, text } | { type: "done", id, ok, error? }
  */
 const PYODIDE_VERSION = "314.0.7";
-const INDEX_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+/* Builds that ship the runtime name its folder in ?runtime=. Only a path on this origin is accepted. */
+const bundled = /^\/(?!\/)/.exec(new URL(self.location.href).searchParams.get("runtime") ?? "")?.input;
+const INDEX_URL = bundled ? new URL(bundled, self.location.href).href : `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 
 let ready = null;
 let stdlib = null;
@@ -18,7 +20,7 @@ function post(msg) {
 function boot() {
   if (!ready) {
     ready = (async () => {
-      post({ type: "status", state: "loading", detail: "Downloading the Python runtime (Pyodide)" });
+      post({ type: "status", state: "loading", detail: `${bundled ? "Starting" : "Downloading"} the Python runtime (Pyodide)` });
       const { loadPyodide } = await import(`${INDEX_URL}pyodide.mjs`);
       const pyodide = await loadPyodide({ indexURL: INDEX_URL });
       const version = pyodide.runPython("import sys; sys.version.split()[0]");
@@ -51,7 +53,7 @@ self.onmessage = async (event) => {
   try {
     pyodide = await boot();
   } catch {
-    post({ type: "done", id, ok: false, error: "The Python runtime is not available. Check your connection and try again." });
+    post({ type: "done", id, ok: false, error: `The Python runtime is not available. ${bundled ? "Run again, or quit and reopen the app." : "Check your connection and try again."}` });
     return;
   }
 

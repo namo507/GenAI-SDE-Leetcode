@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Clock, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clapperboard, Clock, ExternalLink } from "lucide-react";
 import { DAY_KIND_LABELS, ROLE_LABELS, categoryOf } from "@/lib/curriculum";
 import { topicHref } from "@/lib/catalog";
 import { anchorDayId, curriculum, findTopic, getDay, getTopic, glossary, neighbors } from "@/lib/site";
@@ -13,6 +13,11 @@ import { TableOfContents, type TocItem } from "@/components/learn/TableOfContent
 import { PracticeCard } from "@/components/practice/PracticeCard";
 import { CodeBlock } from "@/components/ui/CodeBlock";
 import { Callout, SectionHeading } from "@/components/ui/primitives";
+import { TeachBack } from "@/components/learn/TeachBack";
+import { labsForTopic } from "@/lib/labs";
+import { DESKTOP } from "@/lib/platform";
+import { Stage } from "@/components/watch/Stage";
+import { lessonFor, runtimeLabel, sceneFrame, watchHref } from "@/lib/watch/catalog";
 
 type Params = { params: Promise<{ domain: string; slug: string }> };
 
@@ -40,13 +45,20 @@ export default async function LearnPage({ params }: Params) {
   const index = curriculum.topics.indexOf(topic);
   const { prev, next } = neighbors(curriculum.topics, index);
   const impl = topic.implementation;
+  const experiments = labsForTopic(topic.id);
   const terms = glossary.filter((g) => g.topicIds.includes(topic.id)).sort((a, b) => a.term.localeCompare(b.term));
+  const lesson = lessonFor(topic);
+  // Scene 2 is the first worked mechanism scene, the most telling single frame of the film.
+  const posterScene = Math.min(2, lesson.scenes.length - 1);
   const toc: TocItem[] = [
+    { id: "animated-lesson", label: "Animated lesson" },
     { id: "explanation", label: "Explanation" },
     { id: "workflow", label: "Workflow animation" },
     ...(impl ? [{ id: "code", label: "Code in Python and R" }] : []),
     ...(topic.referenceSnippet ? [{ id: "reference-code", label: "Reference code" }] : []),
     { id: "practice", label: "Practice" },
+    { id: "teach-back", label: "Explain it back" },
+    ...(experiments.length ? [{ id: "experiments", label: "Interactive experiments" }] : []),
     ...(terms.length ? [{ id: "key-terms", label: "Key terms" }] : []),
     { id: "references", label: "References" },
   ];
@@ -126,9 +138,30 @@ export default async function LearnPage({ params }: Params) {
             )}
           </section>
 
+          <section aria-labelledby="animated-lesson" className="tp-card grid scroll-mt-24 gap-4 md:grid-cols-[minmax(0,300px)_1fr] md:items-center">
+            <div className="overflow-hidden rounded-[var(--radius-lg)] border border-border bg-bg">
+              <Stage className="block h-auto w-full" marks={sceneFrame(lesson, posterScene)} label={`${topic.title}: a frame from the animated lesson`} />
+            </div>
+            <div className="grid content-center gap-2">
+              <h2 id="animated-lesson" className="t-subheading">
+                Watch the animated lesson
+              </h2>
+              <p className="t-body-sm">{lesson.hook}</p>
+              <p className="t-caption tp-muted">
+                {runtimeLabel(lesson.ms)} · {lesson.scenes.length} chapters · narration, captions, slides and a checkpoint question
+              </p>
+              <Link className="tp-btn tp-btn--primary mt-1 w-fit" href={watchHref(topic.slug)}>
+                <Clapperboard className="tp-icon" aria-hidden />
+                Play the lesson
+              </Link>
+            </div>
+          </section>
+
           <div id="explanation" className="scroll-mt-24">
             <Explainer topic={topic} />
           </div>
+
+          {experiments.length > 0 && <section aria-labelledby="experiments" className="grid gap-3"><SectionHeading id="experiments" title="Make the concept move">Predict an outcome, change the mechanism and inspect a counterexample before returning to the full implementation.</SectionHeading><ul className="grid gap-3">{experiments.map((lab) => <li key={lab.id}><Link className="tp-card grid gap-2" href={`/labs/${lab.id}`}><h3 className="t-subheading text-brand">{lab.title}</h3><p className="t-body-sm tp-muted">{lab.summary}</p><span className="t-caption">Open experiment · {lab.minutes} min</span></Link></li>)}</ul></section>}
 
           <section aria-labelledby="workflow" className="grid gap-4">
             <SectionHeading id="workflow" title="Workflow animation">
@@ -207,7 +240,7 @@ export default async function LearnPage({ params }: Params) {
                 {impl ? undefined : topic.referenceSnippet.label}
               </SectionHeading>
               <Callout tone="note" title="Read-only">
-                This code uses a library that does not run in the browser, so it is shown for reference and not executed here. Library APIs change between versions; check the version you install.
+                This code uses a library that does not run {DESKTOP ? "in this app" : "in the browser"}, so it is shown for reference and not executed here. Library APIs change between versions; check the version you install.
               </Callout>
               <CodeBlock code={topic.referenceSnippet.code} language={topic.referenceSnippet.language} label={topic.referenceSnippet.language} />
             </section>
@@ -247,6 +280,8 @@ export default async function LearnPage({ params }: Params) {
               </dl>
             </section>
           )}
+
+          <div id="teach-back" className="scroll-mt-24"><TeachBack topic={topic} /></div>
 
           <section aria-labelledby="references" className="grid gap-3">
             <SectionHeading id="references" title="References" />

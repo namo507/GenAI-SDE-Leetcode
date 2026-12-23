@@ -12,6 +12,7 @@ import { pct } from "@/components/ui/primitives";
 import { PracticeCard } from "./PracticeCard";
 import { ChoiceDrillCard, DesignDrillCard, DIFFICULTY, NumericDrillCard, SqlDrillCard, type TopicIndex } from "./Drills";
 import { CodeProblemCard } from "./CodeProblemCard";
+import { LeetCodeAtlasSection } from "./LeetCodeAtlasSection";
 import { ReviewSession } from "./ReviewSession";
 
 const TABS = [
@@ -19,6 +20,7 @@ const TABS = [
   { id: "topic-drills", label: "Topic drills" },
   { id: "sql", label: "SQL" },
   { id: "coding", label: "Coding" },
+  { id: "leetcode", label: "LeetCode" },
   { id: "concepts", label: "Concepts" },
   { id: "statistics", label: "Statistics" },
   { id: "system-design", label: "System design" },
@@ -206,6 +208,7 @@ export function PracticeView({ topics, sets }: { topics: CatalogTopic[]; sets: P
   const topicIndex: TopicIndex = Object.fromEntries(topics.map((t) => [t.id, { title: t.title, href: t.href }]));
   const set = (id: string) => sets.find((s) => s.id === id);
   const count = (id: string) => set(id)?.items.length;
+  const leetcodeCount = (set("coding")?.items.filter((d) => d.kind === "code").length ?? 0) + (set("sql")?.items.filter((d) => d.kind === "sql").length ?? 0);
 
   const items = (id: string) =>
     (set(id)?.items ?? []).map((d) => {
@@ -230,7 +233,11 @@ export function PracticeView({ topics, sets }: { topics: CatalogTopic[]; sets: P
           idBase={idBase}
           label="Practice sets"
           className="w-max min-w-full"
-          tabs={TABS.map((t) => ({ id: t.id, label: count(t.id) ? `${t.label} (${count(t.id)})` : t.label }))}
+          tabs={TABS.map((t) => {
+            if (t.id === "leetcode") return { id: t.id, label: `${t.label} (${leetcodeCount})` };
+            const n = count(t.id);
+            return { id: t.id, label: n ? `${t.label} (${n})` : t.label };
+          })}
           value={tab}
           onChange={setTab}
         />
@@ -239,7 +246,8 @@ export function PracticeView({ topics, sets }: { topics: CatalogTopic[]; sets: P
         {tab === "review" && <ReviewSession topics={topics} />}
         {tab === "topic-drills" && <TopicDrills topics={topics} />}
         {tab === "coding" && <CodingBank set={set("coding")} topics={topics} topicIndex={topicIndex} />}
-        {tab !== "review" && tab !== "topic-drills" && tab !== "coding" && (
+        {tab === "leetcode" && <LeetCodeAtlasSection topics={topics} sets={sets} />}
+        {tab !== "review" && tab !== "topic-drills" && tab !== "coding" && tab !== "leetcode" && (
           <>
             <SetIntro set={set(tab)} />
             <div className="grid gap-4">{items(tab)}</div>

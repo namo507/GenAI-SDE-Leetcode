@@ -1,16 +1,17 @@
 /** The command palette's index: built at build time and served as a static JSON file. */
-export type SearchKind = "page" | "topic" | "day" | "term" | "problem";
+export type SearchKind = "page" | "topic" | "lesson" | "day" | "term" | "problem";
 export type SearchEntry = { kind: SearchKind; title: string; href: string; meta: string; keywords: string };
 
 export const SEARCH_KIND_LABELS: Record<SearchKind, string> = {
   page: "Pages",
   topic: "Topics",
+  lesson: "Animated lessons",
   day: "Days",
   term: "Glossary",
   problem: "Practice",
 };
 
-const KIND_ORDER: SearchKind[] = ["page", "topic", "term", "problem", "day"];
+const KIND_ORDER: SearchKind[] = ["page", "topic", "lesson", "term", "problem", "day"];
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
 /** True when the query's words start a run of words in `text`, ignoring punctuation, so "week 3 day 2" finds "Week 3 · Day 2". */

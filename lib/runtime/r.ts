@@ -2,6 +2,7 @@
 
 import type { WebR } from "webr";
 import { R_PACKAGE_ALLOWLIST } from "@/lib/curriculum";
+import { LOCAL_RUNTIME, RUNTIME_HELP } from "@/lib/platform";
 import { DEFAULT_MAX_OUTPUT, DEFAULT_TIMEOUT_MS, type RunOptions, type RunResult, type Runtime, type RuntimeSnapshot } from "./types";
 
 const BASE_PACKAGES = new Set(["base", "stats", "utils", "methods", "datasets", "graphics", "grDevices", "tools", "grid", "splines", "stats4"]);
@@ -113,13 +114,17 @@ export class RRuntime implements Runtime {
   ensure(): Promise<void> {
     if (this.starting) return this.starting;
     if (this.webR && (this.state.state === "ready" || this.state.state === "running")) return Promise.resolve();
-    this.set({ state: "loading", detail: "Downloading the R runtime (webR)" });
+    this.set({ state: "loading", detail: `${LOCAL_RUNTIME ? "Starting" : "Downloading"} the R runtime (webR)` });
     const gen = ++this.generation;
     this.starting = (async () => {
       try {
         const { WebR } = await import("webr");
         if (gen !== this.generation) return;
-        const webR = new WebR({ interactive: false });
+        const webR = new WebR({
+          interactive: false,
+          // webR resolves these inside its worker, so they must be absolute.
+          ...(LOCAL_RUNTIME && { baseUrl: new URL(LOCAL_RUNTIME.webr, window.location.href).href, repoUrl: new URL(LOCAL_RUNTIME.rPackages, window.location.href).href }),
+        });
         // Retain the instance before init so Stop can close a downloading worker.
         this.webR = webR;
         await webR.init();
@@ -182,7 +187,7 @@ export class RRuntime implements Runtime {
       const error = outcome === "output-limit"
         ? `Output limit of ${maxOutput.toLocaleString("en-US")} characters reached; the run was stopped.`
         : outcome === "setup-timeout"
-        ? "The R runtime took too long to load. Check your connection and try again."
+        ? `The R runtime took too long to load. ${RUNTIME_HELP}`
         : timedOut
           ? `Stopped after ${timeoutMs / 1000} s. The runtime was restarted; check for an infinite loop.`
           : "Run stopped. The R runtime will reload on the next run.";
@@ -197,7 +202,7 @@ export class RRuntime implements Runtime {
 
       const extra = pkgs.filter((p) => !BASE_PACKAGES.has(p));
       if (extra.length) {
-        this.set({ state: "loading", detail: `Installing ${extra.join(", ")}` });
+        this.set({ state: "loading", detail: `${LOCAL_RUNTIME ? "Loading" : "Installing"} ${extra.join(", ")}` });
         const installed = await Promise.race([webR.installPackages(extra, { quiet: true }).then(() => "ready" as const), stopped, setupTimeout]);
         if (installed !== "ready") return cancelled(installed);
       }
